@@ -229,6 +229,7 @@ const ParamDesc MasterParams[master::COUNT] = {
     { "tilt", "Tilt", "dB", -12.0f, 12.0f, 10.0f, CurveE::LINEAR },   // fitted: +10.5 (Erg. 2, MixParams)
     { "cut", "Vinyl Cut", "", 0.0f, 1.0f, 0.0f, CurveE::TOGGLE },
     { "resonance", "Resonance", "", 0.0f, 1.0f, 0.4f, CurveE::LINEAR },   // moderate: a dense mix's own peaks
+    { "image", "Image", "", 0.0f, 1.0f, 1.0f, CurveE::LINEAR },   // the width per band toward the references
 };
 
 /**

@@ -285,6 +285,8 @@ enum : int
     CUT,
     // 20.10.2026: the resonance suppressor (fx/Resonance.h), between the cut and the clipper.
     RESONANCE,
+    // 20.10.2026: the image (fx/Image.h): the width per band into the techno references' range, the mono guard.
+    IMAGE,
     COUNT
 };
 }
