@@ -230,6 +230,7 @@ const ParamDesc MasterParams[master::COUNT] = {
     { "cut", "Vinyl Cut", "", 0.0f, 1.0f, 0.0f, CurveE::TOGGLE },
     { "resonance", "Resonance", "", 0.0f, 1.0f, 0.4f, CurveE::LINEAR },   // moderate: a dense mix's own peaks
     { "image", "Image", "", 0.0f, 1.0f, 1.0f, CurveE::LINEAR },   // the width per band toward the references
+    { "balance", "Balance", "", 0.0f, 1.0f, 1.0f, CurveE::LINEAR },   // 21.10.2026: the tonal balance toward them
 };
 
 /**

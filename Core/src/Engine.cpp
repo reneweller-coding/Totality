@@ -86,6 +86,15 @@ void Engine::prepare( double sampleRate, int maxBlock )
     static const float ImageHi[ImageMatch::Bands] = { -16.4f, -6.8f, -4.0f, -3.6f, -5.7f };
     m_image.prepare( sampleRate );
     m_image.setRanges( ImageLo, ImageHi );
+    // The tonal balance's range (21.10.2026): each band's share of the whole in dB, the first and third quartile of
+    // 28 techno records (Family/tools/mix_audit.py, their third-octave curves folded).
+    static const float BalanceLo[BalanceMatch::Bands] = { -31.7f, -2.4f, -9.0f, -16.3f, -20.3f, -23.5f };
+    static const float BalanceHi[BalanceMatch::Bands] = { -19.8f, -1.3f, -5.9f, -10.8f, -12.5f, -14.7f };
+    m_balance.prepare( sampleRate );
+    m_balance.setRanges( BalanceLo, BalanceHi );
+    m_balance.setTiming( 30.0f, 0.1f, 3.0f, 1.0f, 3.0f );   // a composed piece: learnt on its loudest passages and held
+    m_balance.setNeutral( true );                   // and the whole's power kept: the stems keep their place
+    m_balance.setLowEdge( 35.6f );                  // the sub as the references measure it (from 35.6 Hz)
     m_limiter.prepare( sampleRate );
     for ( BandLimit &b : m_cutLp ) b.prepare( sampleRate, 16000.0f );
     for ( int c = 0; c < 2; ++c )
@@ -337,6 +346,7 @@ void Engine::updateCell()
     m_cut = m_params.get( m_params.id( ModuleE::MASTER, 0, master::CUT ) ) >= 0.5f;
     m_resonance.set( m_params.get( m_params.id( ModuleE::MASTER, 0, master::RESONANCE ) ) );
     m_image.set( m_params.get( m_params.id( ModuleE::MASTER, 0, master::IMAGE ) ) );
+    m_balance.set( m_params.get( m_params.id( ModuleE::MASTER, 0, master::BALANCE ) ) );
     const float monoKnob = m_params.get( m_params.id( ModuleE::MASTER, 0, master::MONO_BELOW ) );
     const float mono = m_cut ? std::max( monoKnob, 150.0f ) : monoKnob;
     m_sideHp1.setK( mono, 1.8477590f, fs );   // fourth-order Butterworth
@@ -525,6 +535,7 @@ void Engine::mix( float *L, float *R, int n )
     }
     m_resonance.process( L, R, n );   // the mix's own resonances, before the clipper meets them
     m_image.process( L, R, n );       // the width per band (fx/Image.h)
+    m_balance.process( L, R, n );     // the tonal balance (fx/Balance.h, 21.10.2026)
     TOT_PROF_END( MASTER_TONE );
     TOT_PROF_BEGIN( Clipper );
     const float gd = m_clipDrive, t = ClipCeiling;

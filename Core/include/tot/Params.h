@@ -287,6 +287,8 @@ enum : int
     RESONANCE,
     // 20.10.2026: the image (fx/Image.h): the width per band into the techno references' range, the mono guard.
     IMAGE,
+    // 21.10.2026: the tonal balance (fx/Balance.h): six bands' shares into the techno references' range.
+    BALANCE,
     COUNT
 };
 }
