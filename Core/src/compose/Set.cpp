@@ -43,6 +43,8 @@ uint64_t hashName( const std::string &s )
 /**
  * @brief The profile at energy @p e on the ladder Dub, Hypnotic, Ostgut, Raw (morphed between neighbours), centred on the
  *        knobs' style: energy 0.5 is that style, the set's energy moves it up to about a rung and a fifth either way.
+ *        With set.journey at All (22.10.2026: a mix of the styles, not one of them) the energy walks the whole ladder,
+ *        Dub at its lowest and Raw at its highest.
  * @param[in] e  the energy, 0..1
  * @param[in] p  the knobs
  * @return the style profile at that energy
@@ -55,7 +57,8 @@ StyleProfile ladderProfile( float e, const ParamStore &p )
                                : base == static_cast<int>( StyleE::HYPNOTIC ) ? 1
                                : base == static_cast<int>( StyleE::OSTGUT )   ? 2
                                                                               : 3;
-    const float         x = std::clamp( static_cast<float>( rung ) + ( e - 0.5f ) * 2.4f, 0.0f, 3.0f );
+    const bool          all = p.getInt( p.id( ModuleE::SET, 0, set::JOURNEY ) ) >= 2;
+    const float         x = std::clamp( all ? 3.0f * e : static_cast<float>( rung ) + ( e - 0.5f ) * 2.4f, 0.0f, 3.0f );
     const int           i = std::min( 2, static_cast<int>( x ) );
     StyleProfile        s =
         morphProfile( styleProfile( Ladder[i] ), styleProfile( Ladder[i + 1] ), x - static_cast<float>( i ), p );
@@ -235,6 +238,16 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
 {
     const DramaturgyE dram = static_cast<DramaturgyE>( p.getInt( p.id( ModuleE::SET, 0, set::DRAMATURGY ) ) );
     const bool        wander = p.getInt( p.id( ModuleE::SET, 0, set::JOURNEY ) ) != 0;
+    // All (22.10.2026): the arc's own range of energy stretched over the whole ladder -- its quietest point Dub, its
+    // loudest Raw Peak -- since a DJ set's arc seldom falls under the middle; a flat arc walks the ladder by time.
+    const bool        all = p.getInt( p.id( ModuleE::SET, 0, set::JOURNEY ) ) >= 2;
+    float             eLow = 1.0f, eHigh = 0.0f;
+    for ( int k = 0; k <= 100; ++k )
+    {
+        const float ek = setEnergy( dram, 0.01f * static_cast<float>( k ) );
+        eLow = std::min( eLow, ek );
+        eHigh = std::max( eHigh, ek );
+    }
     const float       loopChance = p.get( p.id( ModuleE::SET, 0, set::LOOPS ) );
     const float       breakChance = p.get( p.id( ModuleE::SET, 0, set::FX_BREAKS ) );
     const int         blendBars = p.getInt( p.id( ModuleE::SET, 0, set::BLEND_BARS ) ) == 0 ? 16 : 32;
@@ -258,7 +271,8 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         if ( i > 0 && stop && stop() ) break;   // (a newer set is wanted)
         const float        t = static_cast<float>( std::min( 1.0, seconds / totalSeconds ) );
         const float        e = setEnergy( dram, t );
-        const StyleProfile prof = wander ? ladderProfile( e, p ) : fixed;
+        const float        eAll = eHigh - eLow > 0.05f ? ( e - eLow ) / ( eHigh - eLow ) : t;
+        const StyleProfile prof = wander ? ladderProfile( all ? eAll : e, p ) : fixed;
         float              bpm = std::round( 2.0f * setTempo( dram, t ) ) * 0.5f;
         if ( i > 0 ) bpm = std::clamp( bpm, bpmPrev - 1.0f, bpmPrev + 1.0f );
         // The key: a Camelot neighbour (a fifth either way), the same, or any; drawn every time so the stream stays put.

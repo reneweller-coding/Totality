@@ -389,12 +389,13 @@ const ParamDesc DjFxParams[djfx::COUNT] = {
 const char *const DramaturgyChoiceNames[] = {
     "Warm-up", "Peak", "Closing", "Sunday", "Flat", "Cruise", "Marathon"
 };   ///< set.dramaturgy: the set's arc
-const char *const JourneyNames[] = { "Stay", "Wander" };     ///< set.journey: the key stays or wanders
+const char *const JourneyNames[] = { "Stay", "Wander", "All" };   ///< set.journey: the style stays, wanders round the
+                                                                   ///< knobs' or walks the whole ladder (22.10.2026)
 const char *const BlendNames[] = { "16 bars", "32 bars" };   ///< set.blend: how long two tracks overlap
 /** The set (PLAN 7.1, 7.7). */
 const ParamDesc SetParams[set::COUNT] = {
     { "dramaturgy", "Dramaturgy", "", 0.0f, 6.0f, 1.0f, CurveE::CHOICE, DramaturgyChoiceNames },
-    { "journey", "Styles", "", 0.0f, 1.0f, 1.0f, CurveE::CHOICE, JourneyNames },
+    { "journey", "Styles", "", 0.0f, 2.0f, 1.0f, CurveE::CHOICE, JourneyNames },
     { "loops", "Live Loops", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },
     { "fx_breaks", "FX Breaks", "", 0.0f, 1.0f, 0.3f, CurveE::LINEAR },
     { "blend", "Blend", "", 0.0f, 1.0f, 1.0f, CurveE::CHOICE, BlendNames },
