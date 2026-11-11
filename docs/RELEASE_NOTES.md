@@ -19,6 +19,13 @@ ratings is on, as the instrument composes), levelled, rendered offline. The fami
 the same in all six instruments; Empyrean has Empyrean Journeys, Noctuary has Noctuary Journeys); `--list`, `--render`,
 `--catalog` (what it offers as JSON, for Heliacal), and a self-test of every format and the queue (ctest `renderapp`).
 
+**The tonal balance, corrected** (11.11.2026). The master's Balance had aimed at ranges worked out from the reference
+recordings' third-octave curves read two thirds of an octave too high: a sub far under the records' (-32 to -20 dB of
+the whole where 28 techno records keep -7 to -3), the bass over them. The table now comes from the tool that measures
+the recordings (Family/tools/mix_audit.py --balance-ranges), and the sub counts from 22 Hz as theirs does (35.6 Hz
+before). In the four demos the sub stands about 1 dB higher and the bass 1 dB lower than before; loudness and peaks are
+as they were.
+
 ## 1.3.0 (15.10.2026): the family plays together
 
 **The family jam** (Settings > Family jam: Off, Lead or Follow; in the plugin and in the standalone). The five

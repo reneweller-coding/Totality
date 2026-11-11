@@ -87,14 +87,18 @@ void Engine::prepare( double sampleRate, int maxBlock )
     m_image.prepare( sampleRate );
     m_image.setRanges( ImageLo, ImageHi );
     // The tonal balance's range (21.10.2026): each band's share of the whole in dB, the first and third quartile of
-    // 28 techno records (Family/tools/mix_audit.py, their third-octave curves folded).
-    static const float BalanceLo[BalanceMatch::Bands] = { -31.7f, -2.4f, -9.0f, -16.3f, -20.3f, -23.5f };
-    static const float BalanceHi[BalanceMatch::Bands] = { -19.8f, -1.3f, -5.9f, -10.8f, -12.5f, -14.7f };
+    // 28 techno records (Family/tools/mix_audit.py --balance-ranges techno).
+    // Corrected 11.11.2026: the first table (-31.7 .. -19.8, -2.4 .. -1.3, -9.0 .. -5.9, -16.3 .. -10.8,
+    // -20.3 .. -12.5, -23.5 .. -14.7) was worked out with the recordings' third-octave curve read as if it began
+    // at 40 Hz; it begins at 24.8 Hz, so every band stood two thirds of an octave too low -- the sub's aim far under
+    // the recordings', the bands above it over them.
+    static const float BalanceLo[BalanceMatch::Bands] = { -6.9f, -6.7f, -11.2f, -18.8f, -22.0f, -25.2f };
+    static const float BalanceHi[BalanceMatch::Bands] = { -2.9f, -2.9f, -7.8f, -11.6f, -14.6f, -16.9f };
     m_balance.prepare( sampleRate );
     m_balance.setRanges( BalanceLo, BalanceHi );
     m_balance.setTiming( 30.0f, 0.1f, 3.0f, 1.0f, 3.0f );   // a composed piece: learnt on its loudest passages and held
     m_balance.setNeutral( true );                   // and the whole's power kept: the stems keep their place
-    m_balance.setLowEdge( 35.6f );                  // the sub as the references measure it (from 35.6 Hz)
+    m_balance.setLowEdge( 22.1f );                  // the sub as the references measure it (from 22.1 Hz)
     m_limiter.prepare( sampleRate );
     for ( BandLimit &b : m_cutLp ) b.prepare( sampleRate, 16000.0f );
     for ( int c = 0; c < 2; ++c )
