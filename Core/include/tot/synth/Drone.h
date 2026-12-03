@@ -12,7 +12,11 @@
  *  - vinyl crackle: clicks at random times (a Poisson process of some ten a second at Crackle 1), each a short decaying
  *    burst of noise through a band pass at 2.5 kHz, their sizes heavy-tailed (a few loud pops among many ticks), and a
  *    faint surface hiss under them;
- *  - mains hum at Hum Freq with its second, third and fifth harmonic (a transformer's), a whisper of its level wandering;
+ *  - mains hum near Hum Freq with its second, third and fifth harmonic (a transformer's), a whisper of its level
+ *    wandering. Since 03.12.2026 (the harmony check) on a note of the key: the octave of its root -- or of its fifth
+ *    where no octave of the root lies in 41 .. 62 Hz, the kick's rule (Kick::tuneToKey) -- nearest to Hum Freq. At
+ *    the mains' 49 to 51 Hz the hum and its harmonics stood on G whatever the key, at 50 Hz a third of a semitone
+ *    sharp (G1 +35 cents, D3 +37, B3 +21), in the register of the kick and the bass;
  *  - eroded noise: noise band-passed at 900 Hz whose level a slow random walk moves, the "Rausch-Erosion".
  * Left and right from their own random streams, blended towards mono by Width. It fades in and out with its notes (the
  * score marks where it plays) over two seconds.
@@ -100,10 +104,12 @@ public:
     /** @brief Silence: the streams and filters started again, the gate closed. */
     void reset();
     /**
-     * @brief Reads the effective parameter values (indexed by texture::).
-     * @param[in] v  the effective parameter values, indexed by texture::
+     * @brief Reads the effective parameter values (indexed by texture::) and the key the hum is tuned to.
+     * @param[in] v        the effective parameter values, indexed by texture::
+     * @param[in] keyRoot  pitch class of the key (0 = C): the hum sits on its root or fifth nearest to Hum Freq
+     * @author Rene Weller
      */
-    void update( const float *v );
+    void update( const float *v, int keyRoot );
     /**
      * @brief Fades in (@p on) or out over two seconds.
      * @param[in] on  true to fade in, false to fade out
@@ -140,7 +146,7 @@ private:
     float  m_hum = 0.2f;        ///< the hum's amount
     float  m_erosion = 0.4f;    ///< the eroded noise's amount
     float  m_width = 0.8f;      ///< the width: 0 mono, 1 the sides apart
-    double m_humHz = 50.0;      ///< the hum's frequency (Hum Freq), Hz
+    double m_humHz = 50.0;      ///< the hum's frequency (Hum Freq tuned to the key), Hz
 };
 
 }   // namespace tot

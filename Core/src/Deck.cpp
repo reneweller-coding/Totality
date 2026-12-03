@@ -385,7 +385,7 @@ void Deck::updateCell( int64_t sample )
     m_drone.at( beat );
     m_droneSends = Sends{ v[drone::ROOM_SEND], 0.0f, v[drone::PLATE_SEND] };
     readPlayed( ModuleE::TEXTURE, 0, v );
-    m_texture.update( v );
+    m_texture.update( v, m_keyRoot );
     readPlayed( ModuleE::DUB, 0, v );
     m_dub.update( v, bpm );
     m_pingEcho = v[dub::PING_SEND];

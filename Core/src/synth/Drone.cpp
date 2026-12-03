@@ -5,6 +5,7 @@
  */
 #include "tot/synth/Drone.h"
 #include "tot/Params.h"
+#include "tot/synth/Kick.h"
 #include <algorithm>
 #include <cmath>
 
@@ -117,12 +118,13 @@ void Texture::reset()
     m_on = false;
 }
 
-void Texture::update( const float *v )
+void Texture::update( const float *v, int keyRoot )
 {
     m_level = v[texture::LEVEL] <= -59.9f ? 0.0f : dbToGain( v[texture::LEVEL] );
     m_crackle = v[texture::CRACKLE];
     m_hum = v[texture::HUM];
-    m_humHz = v[texture::HUM_HZ];
+    // 03.12.2026: on the kick's note, not at the mains' 50 Hz, G1 +35 cents in every key (Drone.h).
+    m_humHz = Kick::tuneToKey( keyRoot, static_cast<int>( KickTuneE::KEY ), v[texture::HUM_HZ] );
     m_erosion = v[texture::EROSION];
     m_width = v[texture::WIDTH];
 }
