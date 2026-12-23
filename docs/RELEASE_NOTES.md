@@ -19,6 +19,9 @@ ratings is on, as the instrument composes), levelled, rendered offline. The fami
 the same in all six instruments; Empyrean has Empyrean Journeys, Noctuary has Noctuary Journeys); `--list`, `--render`,
 `--catalog` (what it offers as JSON, for Heliacal), and a self-test of every format and the queue (ctest `renderapp`).
 
+**Filters wide open** (23.12.2026). The diode ladder, the Polivoks and the Wasp no longer run away when their cutoff is
+swept to the very top.
+
 **The tonal balance, corrected** (11.11.2026). The master's Balance had aimed at ranges worked out from the reference
 recordings' third-octave curves read two thirds of an octave too high: a sub far under the records' (-32 to -20 dB of
 the whole where 28 techno records keep -7 to -3), the bass over them. The table now comes from the tool that measures

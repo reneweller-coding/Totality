@@ -1106,6 +1106,9 @@ auch die Klangfarbe (Cutoff, Decay, Drive), damit lautstärkekonstante Layer sic
 - **Bass-Synth:** Säge oder Puls (SH-101/303-Idiom), HP 65 Hz, LP 350 Hz, Release etwa 300 ms, Phosphenes Bite für die
   Hörbarkeit auf kleinen Lautsprechern; Filter aus Ephemeris (Moog-Leiter, Diode für 303). 303-Linien als eigene Rolle
   im Ostgut- und Raw-Profil (Dettmann arbeitet mit 808, 909, SH-101, TB-303, Dok. 3).
+  **Weit offene Filter (23.12.2026, wie Ephemeris ac54ce8):** Diodenleiter, Polivoks und Wasp laufen zwischen 30 und
+  40 kHz Grenzfrequenz (im Oversampling erreichbar) nicht mehr davon; die Stufenverstärkung ist dort auf 1,3 begrenzt
+  (`MaxStageGain`), Test `testFilterTop`.
 - **Rhythmus:** 16tel-Ostinato aus der Matrix von Dok. 8.2 (keine Onsets auf 1/5/9/13), Formen Root-Ostinato mit
   Ersatzton auf Step 15/16, Oktavsprünge 1–5–8, 1–7–8, 1–5–9, 1–3–7.
 - **Sidechain:** ereignisgesteuert, Attack 1 bis 10 ms, Release 150 bis 350 ms, 6 bis 12 dB, nur das Band unter 150 Hz.
