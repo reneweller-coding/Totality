@@ -26,6 +26,19 @@ the recordings (Family/tools/mix_audit.py --balance-ranges), and the sub counts 
 before). In the four demos the sub stands about 1 dB higher and the bass 1 dB lower than before; loudness and peaks are
 as they were.
 
+## 1.3.1 (25.12.2026): faults put right
+
+**Tracks that start where they should** (a fault in every version up to 1.3.0). In the plugin a track's lifts of its
+leading voice (percussion, chord, 303, ping) added up with every new track: after ten of them the percussion could be
+13 dB too loud. They now start from the knob's default. And what one style had set and the next one does not mention --
+a delay, a drive, a width -- stayed for the next track: a Dub track after a Raw one was not the Dub track the same seed
+gives by itself. Now it is.
+
+**Filters wide open.** The diode ladder, the Polivoks and the Wasp no longer run away when their cutoff is taken past
+30 kHz: a sound could jump to a multiple of its level there.
+
+Nothing else has changed since 1.3.0.
+
 ## 1.3.0 (15.10.2026): the family plays together
 
 **The family jam** (Settings > Family jam: Off, Lead or Follow; in the plugin and in the standalone). The five
