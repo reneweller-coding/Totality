@@ -7,6 +7,7 @@
  * user's rule for Ephemeris, 24.09.2026).
  * @author Rene Weller
  */
+#include "tot/synth/Filters.h"
 #include "tot/Clock.h"
 #include "tot/Cue.h"
 #include "tot/Engine.h"
@@ -3109,6 +3110,84 @@ void testMidi()
     check( ons == s.m_notes.size(), "a note-on for every note", fmt( "%zu of %zu", ons, s.m_notes.size() ) );
 }
 
+/**
+ * Wide open none of the filter models runs away (23.12.2026): a square wave of 0.8 through each at the synths' highest
+ * cutoff (0.42 of twice the rate), over the resonance and with the cutoff swept down from there and back.
+ */
+void testFilterTop()
+{
+    section( "the filter models wide open" );
+    constexpr double Sr2 = 96000.0;
+    float            loudest = 0.0f;
+    std::string      peaks;
+    for ( int m = 0; m < static_cast<int>( FilterModelE::COMB ); ++m )
+    {
+        const auto model = static_cast<FilterModelE>( m );
+        float      peak = 0.0f;
+        for ( const float res : { 0.35f, 0.6f, 0.9f } )
+            for ( const double semis : { 0.0, 12.0, 24.0 } )
+            {
+                FilterLane  lane;
+                const float k = FilterVoicing::feedback( model, res );
+                for ( int i = 0; i < 48000; ++i )
+                {
+                    const double t = i / Sr2;
+                    const double fc = 0.42 * Sr2 * std::pow( 2.0, -1.5 * std::fabs( std::sin( 25.0 * t ) ) );
+                    const float  x = std::fmod( 220.0 * std::pow( 2.0, semis / 12.0 ) * t, 1.0 ) < 0.5 ? 0.8f : -0.8f;
+                    const float  y = lane.tick( model, x, static_cast<float>( std::tan( PiD * fc / Sr2 ) ), k, 0.0f );
+                    peak = std::max( peak, std::isfinite( y ) ? std::fabs( y ) : 1e9f );
+                }
+            }
+        loudest = std::max( loudest, peak );
+        peaks += fmt( " %d:%.1f", m, static_cast<double>( peak ) );
+    }
+    check( loudest < 4.0f, "no filter model runs away at the highest cutoff", "peak" + peaks );
+}
+
+/**
+ * The knobs from track to track (25.12.2026): in the plugin the engine writes a track's settings on the knobs and the next
+ * track is composed from them. Composed so or from fresh knobs, a track sets the same -- what an archetype lifts (the
+ * percussion, the chord, the acid line ...) started from the last track's knob until then and added up.
+ */
+void testComposeAgain()
+{
+    section( "the knobs from track to track" );
+    auto        fresh = std::make_unique<ParamStore>(), shown = std::make_unique<ParamStore>();
+    int         differ = 0, settings = 0;
+    std::string first;
+    for ( uint64_t seed = 1; seed <= 12; ++seed )
+    {
+        auto start = []( const Score &s )
+        {
+            std::map<int, float> m;
+            for ( const KnobSet &k : s.m_knobs )
+                if ( k.m_beat <= 1e-9 ) m[k.m_param] = k.m_value;
+            return m;
+        };
+        const int style = fresh->id( ModuleE::COMPOSE, 0, compose::STYLE );
+        fresh->set( style, static_cast<float>( seed % 4 ) );
+        shown->set( style, static_cast<float>( seed % 4 ) );
+        const Score a = composeTrack( *fresh, seed, TrackRequest{} ), b = composeTrack( *shown, seed, TrackRequest{} );
+        const std::map<int, float> ka = start( a ), kb = start( b );
+        bool                       same = ka.size() == kb.size() && a.m_notes.size() == b.m_notes.size() &&
+                                          a.m_gestures.size() == b.m_gestures.size();
+        for ( const auto &[id, v] : ka )
+        {
+            ++settings;
+            const auto it = kb.find( id );
+            if ( it != kb.end() && std::fabs( it->second - v ) <= 1e-4f * ( 1.0f + std::fabs( v ) ) ) continue;
+            same = false;
+            if ( first.empty() )
+                first = fmt( "; first: seed %d, %s", static_cast<int>( seed ), fresh->key( id ).c_str() );
+        }
+        differ += same ? 0 : 1;
+        for ( const auto &[id, v] : kb ) shown->set( id, v );
+    }
+    check( differ == 0, "a track composed after others sets the same as one composed from fresh knobs",
+           fmt( "%d of 12 tracks differ, %d settings compared%s", differ, settings, first.c_str() ) );
+
+}
+
 /** @brief A section of the tests, as main() can run it alone. */
 struct TestSection
 {
@@ -3118,6 +3197,8 @@ struct TestSection
 
 /** @brief Every section, in the order they run. */
 const TestSection Sections[] = {
+    { "testFilterTop", testFilterTop },
+    { "testComposeAgain", testComposeAgain },
     { "testTempoMap", testTempoMap },
     { "testParams", testParams },
     { "testKickPhase", testKickPhase },

@@ -1021,9 +1021,17 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     knobs.m_value[pid( ModuleE::COMPOSE, 0, compose::KEY )] = static_cast<float>( key );
     knobs.m_value[pid( ModuleE::COMPOSE, 0, compose::SCALE )] = static_cast<float>( scale );
     knobs.m_value[pid( ModuleE::COMPOSE, 0, compose::LOW_OWNER )] = subOwns ? 1.0f : 0.0f;
-    // Every knob any style sets, set by every track -- its own value or the knob as it stands -- so no track on a deck
-    // plays on with the last one's, and the knobs always show the whole of what plays.
-    for ( const int id : managedKnobs( p ) ) knobs.m_value.emplace( id, p.get( id ) );
+    // Every knob any style sets, set by every track -- its own value or the knob's default -- so no track on a deck plays
+    // on with the last one's, and the knobs always show the whole of what plays. The default, not the knob as it stands:
+    // in the plugin that still shows the last track, and what one style had set stayed for the next, while an archetype's
+    // lifts added up (found 25.12.2026: the percussion 13 dB up after ten tracks). The sounds alone stay as they stand
+    // where the composer does not choose them (compose.pick_sounds off).
+    for ( const int id : managedKnobs( p ) )
+    {
+        const ModuleE m = p.moduleOf( id );
+        const bool    sound = hasPresets( m ) && !presetLeaves( m, p.indexOf( id ) );
+        knobs.m_value.emplace( id, sound ? p.get( id ) : p.defaultValue( id ) );
+    }
     // Phase 13: the archetype's mix -- the Roller's and the Tribal track's percussion up, the figure's voice up.
     {
         const auto lift = [&]( const char *key, float by )
