@@ -7,8 +7,10 @@
  * lag and no dependence on the kick's level. The curve is attack (linear, from wherever it is),
  * hold, and a raised-cosine release back to unity -- continuous in value everywhere, and in slope
  * at both ends of the release.
- * @note Copied from Phosphene `Core/include/phos/Ducker.h` at 76f7100 (27.09.2026); namespace tot. Added: amount(), the
+ * @note Copied from Phosphene `Core/include/phos/Ducker.h` at 76f7100 (27.09.2026); namespace parh. Added: amount(), the
  *       curve itself, which the rumble uses to gate its sub (Rumble.h).
+ * @note Copied from Totality `Core/include/tot/mix/Ducker.h` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

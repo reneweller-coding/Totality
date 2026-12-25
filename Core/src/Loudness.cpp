@@ -1,7 +1,7 @@
 /**
  * @file Loudness.cpp
  * @brief EBU R128 loudness, true peak and the stereo figures, offline.
- * @note Copied from Ephemeris `Core/src/Loudness.cpp` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Shared by the generators; its home is in Ephemeris: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/Loudness.h"

@@ -1,7 +1,7 @@
 /**
  * @file Plate.cpp
  * @brief Dattorro's plate (Plate.h).
- * @note Copied from Ephemeris `Core/src/fx/Plate.cpp` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Shared by the generators; its home is in Ephemeris: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/fx/Plate.h"

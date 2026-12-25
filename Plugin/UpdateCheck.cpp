@@ -1,6 +1,7 @@
 /**
  * @file UpdateCheck.cpp
  * @brief The update check (UpdateCheck.h).
+ * @note Shared by the generators; its home is in Ephemeris: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "UpdateCheck.h"
@@ -10,17 +11,17 @@ namespace
 {
 const char *const Releases =
     "https://api.github.com/repos/reneweller-coding/Totality/releases/latest";   ///< GitHub's API for the latest release
-constexpr juce::int64 Day = 24 * 60 * 60 * 1000;                                 ///< a day, ms
+constexpr juce::int64 Day = 24 * 60 * 60 * 1000;                                  ///< a day, ms
 
 /**
- * @brief The check's settings file: Totality.updates beside the standalone's settings.
+ * @brief The check's settings file: Ephemeris.updates beside the standalone's settings.
  * @return the settings file's options
  */
 juce::PropertiesFile::Options options()
 {
     juce::PropertiesFile::Options o;
     o.applicationName = "Totality";
-    o.filenameSuffix = ".updates";   // its own file: the standalone keeps its window and audio in Totality.settings
+    o.filenameSuffix = ".updates";   // its own file: the standalone keeps its window and audio in Ephemeris.settings
     o.folderName = "Totality";
     o.osxLibrarySubFolder = "Application Support";
     return o;

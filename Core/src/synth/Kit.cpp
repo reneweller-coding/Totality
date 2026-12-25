@@ -2,6 +2,8 @@
  * @file Kit.cpp
  * @brief Percussion kit: coefficients, hits, the metal table and rendering.
  * @note Adapted from Phosphene `Core/src/Perc.cpp` at 76f7100 (27.09.2026); see Kit.h for what changed.
+ * @note Copied from Totality `Core/src/synth/Kit.cpp` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/synth/Kit.h"

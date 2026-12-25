@@ -43,6 +43,8 @@
  * @note Adapted from Phosphene `Core/include/phos/Kick.h` at 76f7100 (27.09.2026): the sweep and resonator engines,
  *       the phase trim, the tail limit and the click are Phosphene's; the 909 engine, the top layer, the EQ, the
  *       tuning rules and asymptoticPhase() are Totality's.
+ * @note Copied from Totality `Core/include/tot/synth/Kick.h` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

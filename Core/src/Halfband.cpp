@@ -7,7 +7,7 @@
  * theta-function series. Correctness is not taken on trust: Tests/selftest.cpp measures the
  * passband and the image rejection of the designed filters.
  * @note Copied from Phosphene `Core/src/Halfband.cpp` at 9a2f615 (24.09.2026); namespace eph, prefix EPH_.
- * @note Copied from Ephemeris `Core/src/Halfband.cpp` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Shared by the generators; its home is in Ephemeris: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/Halfband.h"

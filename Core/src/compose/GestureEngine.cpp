@@ -2,6 +2,8 @@
  * @file GestureEngine.cpp
  * @brief The player's hands.
  * @note Copied from Ephemeris `Core/src/compose/GestureEngine.cpp` (namespace eph) at d047d79 (27.09.2026); the grid added.
+ * @note Copied from Totality `Core/src/compose/GestureEngine.cpp` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/compose/GestureEngine.h"

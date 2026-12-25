@@ -37,11 +37,13 @@
  * own, the vector sum reads only samples written a call or more ago, and the line runs down a
  * buffer and jumps back to its top every 64 samples instead of wrapping.
  *
- * @note Copied from Noctuary `Core/include/ambient/Oversample.h` at 7a48fdd (27.09.2026); namespace tot. One change:
+ * @note Copied from Noctuary `Core/include/ambient/Oversample.h` at 7a48fdd (27.09.2026); namespace parh. One change:
  *       dot() is the four-accumulator scalar sum on every path, so the desktop and the Quest compute the same bits (the
  *       vector sums of Noctuary's Simd.h would move the last bit between paths). Totality uses the oversampler on the
  *       kick's shaper, the rumble's clip and the master's clipper -- a few channels, where the scalar sum costs
  *       about ninety multiply-adds a sample.
+ * @note Copied from Totality `Core/include/tot/Oversample.h` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

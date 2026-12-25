@@ -11,7 +11,7 @@
  * @note SyncDiv copied from Noctuary `Core/include/ambient/Clock.h` at b60a2fe (15.09.2026); the
  *       tempo map is new.
  * @note Copied from Phosphene `Core/include/phos/Clock.h` at 9a2f615 (24.09.2026); namespace eph, prefix EPH_.
- * @note Copied from Ephemeris `Core/include/eph/Clock.h` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Shared by the generators; its home is in Ephemeris: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

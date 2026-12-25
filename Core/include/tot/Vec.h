@@ -27,7 +27,7 @@
  * @note Written for Phosphene (15.09.2026) after the pattern of Noctuary's Simd.h, whose NEON test
  *       shim it extends.
  * @note Copied from Phosphene `Core/include/phos/Vec.h` at 9a2f615 (24.09.2026); namespace eph, prefix EPH_.
- * @note Copied from Ephemeris `Core/include/eph/Vec.h` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Shared by the generators; its home is in Ephemeris: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  *
  * @par Compile Flags:

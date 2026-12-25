@@ -17,6 +17,8 @@
  *
  * **Low end** (PLAN 5.2): where the rumble owns the band under the split, the engine raises the voice's Low Cut to at
  * least 100 Hz, so the bass carries its harmonics above the kick's fundamental and never its own fundamental under it.
+ * @note Copied from Totality `Core/include/tot/synth/Synth.h` at edbe38a (21.10.2026); namespace skybreak, prefix BRK_.
+ * @note Shared by the generators; its home is in Skybreak: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

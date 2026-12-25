@@ -1,6 +1,8 @@
 /**
  * @file Synth.cpp
  * @brief The mono synth.
+ * @note Copied from Totality `Core/src/synth/Synth.cpp` at edbe38a (21.10.2026); namespace skybreak, prefix BRK_.
+ * @note Shared by the generators; its home is in Skybreak: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/synth/Synth.h"
@@ -136,7 +138,7 @@ void MonoSynth::process( float *L, float *R, int n )
             const float g = static_cast<float>( std::tan( PiD * fc / sr2 ) );
             // The knee: transparent under 1, then towards 2, for a filter ringing at full resonance; at 2x, so its
             // harmonics are filtered by the downsampler. The peaks of 27 it was built for are cured where they arose
-            // (MaxStageGain, Filters.h, 23.12.2026).
+            // (MaxStageGain, Filters.h, 24.12.2026).
             const float f = m_filt.tick( m_model, x * 0.5f, g, k, 0.0f );
             const float a = std::fabs( f );
             pair[h] = a <= 1.0f ? f : std::copysign( 1.0f + std::tanh( a - 1.0f ), f );

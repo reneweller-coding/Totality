@@ -27,6 +27,8 @@
  *
  * @note Adapted from Phosphene `Core/include/phos/Perc.h` and `Core/src/Perc.cpp` at 76f7100 (27.09.2026): roles,
  *       lane outputs and the metal table are Totality's; the coefficients, triggers and the kernel are Phosphene's.
+ * @note Copied from Totality `Core/include/tot/synth/Kit.h` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

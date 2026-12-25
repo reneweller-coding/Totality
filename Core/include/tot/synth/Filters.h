@@ -28,6 +28,8 @@
  * MS-20 (a Sallen-Key low pass whose feedback runs through a diode limiter), the Polivoks (integrators whose op-amps
  * are slew-limited on purpose), the EDP Wasp (CMOS inverters as integrators, asymmetric), and a comb filter.
  * @note Copied from Ephemeris `Core/include/eph/synth/Filters.h` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Copied from Totality `Core/include/tot/synth/Filters.h` at edbe38a (21.10.2026); namespace skybreak, prefix BRK_.
+ * @note Shared by the generators; its home is in Skybreak: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  *
  * @par Compile Flags:

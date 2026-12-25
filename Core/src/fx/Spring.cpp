@@ -1,7 +1,9 @@
 /**
  * @file Spring.cpp
  * @brief Two dispersive springs.
- * @note Copied from Ephemeris `Core/src/fx/Spring.cpp` at d047d79 (27.09.2026); namespace tot, prefix TOT_.
+ * @note Copied from Ephemeris `Core/src/fx/Spring.cpp` at 8305bb2 (19.10.2026); namespace cine, prefix CINE_.
+ * @note Copied from Nacreous `Core/src/fx/Spring.cpp` at 3f5f341 (21.10.2026); namespace skybreak, prefix BRK_.
+ * @note Shared by the generators; its home is in Skybreak: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/fx/Spring.h"

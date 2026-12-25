@@ -14,6 +14,8 @@
  * **Duck** event-driven (Ducker.h): 6 to 12 dB, a short hold, a raised-cosine return of 150 to 350 ms (Dok. 8.7).
  * **Envelope:** Dsp.h's ADSR with the sub-sample onset of Phosphene; the release never shorter than half a period
  * (Phosphene's release floor), so a note's end does not click.
+ * @note Copied from Totality `Core/include/tot/synth/SubBass.h` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once

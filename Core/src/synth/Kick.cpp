@@ -2,6 +2,8 @@
  * @file Kick.cpp
  * @brief Kick drum implementation.
  * @note Adapted from Phosphene `Core/src/Kick.cpp` at 76f7100 (27.09.2026); see Kick.h for what is new.
+ * @note Copied from Totality `Core/src/synth/Kick.cpp` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #include "tot/synth/Kick.h"

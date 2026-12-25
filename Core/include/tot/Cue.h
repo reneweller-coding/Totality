@@ -2,14 +2,15 @@
  * @file Cue.h
  * @brief Score cues for a visualiser (PLAN 10.3): what the score knows, sent over OSC at the moment it is heard.
  *
- * Kaleidoscope guesses beat and section from the audio it is fed. Totality does not have to guess: it wrote the score.
- * So it says so, over UDP as OSC 1.0:
+ * Kaleidoscope guesses beat and section from the audio it is fed. Parhelion does not have to guess: it wrote the score.
+ * So it says so, over UDP as OSC 1.0 -- the breakdown and the drop above all, the most rewarding moments for a visual
+ * (PLAN 8):
  * @code
- *   /tot/beat i f      beat number, tempo in BPM                         on every beat
- *   /tot/bar i         bar number                                         on every bar
- *   /tot/block s       the block's name ("Intro", "Block 3", "Reduction", "Return", "Outro", a set's track)   at its start
- *   /tot/op s          the form's operation ("add ride", "remove chord", "kick out")                         where it acts
- *   /tot/key s         the track's key as a Camelot label ("8A")                                            where a track begins
+ *   /parh/beat i f      beat number, tempo in BPM                         on every beat
+ *   /parh/bar i         bar number                                         on every bar
+ *   /parh/block s       the section ("Intro", "Groove", "Breakdown", "Build", "Drop", "Outro", a set's track)   at its start
+ *   /parh/op s          a change of the layer matrix ("add lead", "filter pluck")                             where it acts
+ *   /parh/key s         the track's key as a Camelot label ("8A")                                            where a track begins
  * @endcode
  *
  * **Where a cue comes from** (after Phosphene's and Ephemeris' Cue.h): not from the composer but from the play position.
@@ -21,6 +22,8 @@
  *
  * @note Copied from Ephemeris `Core/include/eph/Cue.h` (namespace eph, prefix EPH_) at d047d79 (27.09.2026); the
  *       messages are Totality's.
+ * @note Copied from Totality `Core/include/tot/Cue.h` at 4d3c0d2 (29.09.2026); namespace parh, prefix PARH_.
+ * @note Shared by the generators; its home is in Parhelion: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
 #pragma once
@@ -52,7 +55,7 @@ struct CueMark
     CueKindE m_kind = CueKindE::BLOCK;   ///< what
     int32_t  m_a = 0;                    ///< unused for marks (a beat's or a bar's number in a cue)
     float    m_b = 0.0f;                 ///< unused for marks
-    char     m_text[24] = {};            ///< Block: its name; Op: "add ride"; Key: "8A"
+    char     m_text[24] = {};            ///< Block: the section; Op: "add ride", "filter pluck"; Key: "8A"
 };
 
 /** @brief A cue with its instant: what the audio thread hands to the sender. */
