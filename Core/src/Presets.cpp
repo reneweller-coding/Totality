@@ -1,56 +1,45 @@
 /**
  * @file Presets.cpp
- * @brief The factory presets: sixteen groups per engine, sixty-four presets per group (Presets.h).
+ * @brief The factory presets: sixteen groups per engine and those of PresetsMore.cpp, sixty-four presets per group
+ *        (Presets.h).
  * @note The builder is Ephemeris' (Core/src/Presets.cpp at d047d79); the groups, their ranges and their styles are Totality's.
  * @author Rene Weller
  */
 #include "tot/Presets.h"
+
+#include "PresetGroups.h"
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <mutex>
 
 namespace tot
 {
 
+using namespace bank;
+
 namespace
 {
 
-/** @brief A knob's range in a group and the axis that moves it: 'A' the adjective's, 'B' the noun's, 'R' a draw. */
-struct Axis
+/** @brief A bank's level corrections (PresetTrims.inl). */
+struct Trims
 {
-    int   m_k;      ///< the knob (its index in the module)
-    float m_lo;     ///< the low end of its range in the group
-    float m_hi;     ///< the high end
-    char  m_axis;   ///< what moves it: 'A' the adjective, 'B' the noun, 'R' a draw
+    const short *m_tenths;   ///< tenths of a dB, a preset each
+    int          m_count;    ///< how many were measured
 };
 
-/** @brief A group: its name, which of the engine's four adjective rows it uses, its nouns, its knobs, its styles. */
-struct Group
-{
-    const char       *m_name;         ///< the group's name
-    int               m_adjectives;   ///< which of the engine's four adjective rows it uses
-    const char       *m_nouns[8];     ///< its eight nouns
-    std::vector<Axis> m_axes;         ///< its knobs
-    float             m_styles[4];    ///< Hypnotic, Ostgut, Dub, Raw
-    uint32_t          m_roles = 0;    ///< a kit lane's roles (bit PercRole), 0: any
-};
+#include "PresetTrims.inl"
 
-/** @brief An engine: four rows of adjectives, each from dark to bright, and its sixteen groups. */
+/** @brief The engines in the order of the trims' tables. */
+const ModuleE TrimmedModules[] = { ModuleE::KICK, ModuleE::RUMBLE, ModuleE::SUB,   ModuleE::PERC,  ModuleE::PING,
+                                   ModuleE::BASS, ModuleE::ACID,   ModuleE::CHORD, ModuleE::DRONE, ModuleE::TEXTURE };
+
+/** @brief An engine: four rows of adjectives, each from dark to bright, and its first sixteen groups. */
 struct Engine
 {
     const char        *m_adjectives[4][8];   ///< four rows of eight adjectives, each from dark to bright
-    std::vector<Group> m_groups;             ///< its sixteen groups
+    std::vector<Group> m_groups;             ///< its first sixteen groups
 };
-
-/**
- * @brief The bit of role @p r in Group::roles.
- * @param[in] r  the role
- * @return its bit
- */
-constexpr uint32_t bit( PercRoleE r )
-{
-    return 1u << static_cast<int>( r );
-}
 
 // --- The kick ----------------------------------------------------------------------------------------------------------
 /**
@@ -1923,20 +1912,22 @@ const Engine *engineOf( ModuleE m )
 }
 
 /**
- * @brief The 1024 presets of module @p m: per group, the 64 of its adjectives and nouns, their knobs drawn along the
- *        axes.
+ * @brief The presets of module @p m: per group, the 64 of its adjectives and nouns, their knobs drawn along the axes.
  * @param[in] m  the module
  * @param[in] e  its names and groups
- * @return its 1024 presets
+ * @return its presets: the first sixteen groups, then the further ones
  */
 std::vector<SoundPreset> build( ModuleE m, const Engine &e )
 {
-    ParamStore               store;
-    std::vector<SoundPreset> out;
-    out.reserve( e.m_groups.size() * 64 );
-    for ( size_t g = 0; g < e.m_groups.size(); ++g )
+    ParamStore                store;
+    std::vector<SoundPreset>  out;
+    const std::vector<Group> &more = moreGroups( m );
+    const size_t table = static_cast<size_t>( std::find( std::begin( TrimmedModules ), std::end( TrimmedModules ), m ) -
+                                              TrimmedModules );
+    out.reserve( ( e.m_groups.size() + more.size() ) * 64 );
+    for ( size_t g = 0; g < e.m_groups.size() + more.size(); ++g )
     {
-        const Group &grp = e.m_groups[g];
+        const Group &grp = g < e.m_groups.size() ? e.m_groups[g] : more[g - e.m_groups.size()];
         for ( int v = 0; v < 64; ++v )
         {
             const int   a = v / 8, n = v % 8;
@@ -1968,6 +1959,8 @@ std::vector<SoundPreset> build( ModuleE m, const Engine &e )
                 }
                 p.m_values.push_back( { ax.m_k, std::clamp( value, d.m_minValue, d.m_maxValue ) } );
             }
+            if ( table < std::size( PresetTrims ) && static_cast<int>( out.size() ) < PresetTrims[table].m_count )
+                p.m_trimDb = 0.1f * static_cast<float>( PresetTrims[table].m_tenths[out.size()] );
             out.push_back( std::move( p ) );
         }
     }
@@ -2025,6 +2018,24 @@ bool presetLeaves( ModuleE module, int k )
         return k == drone::LEVEL || k == drone::OCTAVE || k == drone::PLATE_SEND || k == drone::ROOM_SEND;
     case ModuleE::TEXTURE: return k == texture::LEVEL;
     default: return true;
+    }
+}
+
+int presetLevel( ModuleE module )
+{
+    switch ( module )
+    {
+    case ModuleE::KICK: return kick::LEVEL;
+    case ModuleE::RUMBLE: return rumble::LEVEL;
+    case ModuleE::SUB: return sub::LEVEL;
+    case ModuleE::PERC: return perc::LEVEL;
+    case ModuleE::PING: return ping::LEVEL;
+    case ModuleE::BASS:
+    case ModuleE::ACID: return synth::LEVEL;
+    case ModuleE::CHORD: return chord::LEVEL;
+    case ModuleE::DRONE: return drone::LEVEL;
+    case ModuleE::TEXTURE: return texture::LEVEL;
+    default: return -1;
     }
 }
 

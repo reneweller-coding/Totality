@@ -6,6 +6,7 @@
  * @author Rene Weller
  */
 #include "tot/Deck.h"
+#include "tot/Presets.h"
 #include "tot/Profile.h"
 #include <algorithm>
 #include <cmath>
@@ -90,6 +91,9 @@ void Deck::clear()
     m_knobCursor = 0;
     m_knobGroup = -1.0;
     m_newGroup = false;
+    m_presetTrims.clear();
+    m_presetCursor = 0;
+    m_trims.assign( static_cast<size_t>( m_params != nullptr ? m_params->count() : 0 ), 0.0f );
     m_evCursor = 0;
 }
 
@@ -102,6 +106,16 @@ void Deck::load( const Score &score )
     m_lateTrims.reserve( m_score.m_levels.size() );
     m_lateBal.reserve( m_score.m_levels.size() );
     m_lateTone.reserve( m_score.m_levels.size() );
+    // The presets' trims, looked up here, off the audio thread.
+    for ( const SoundPick &s : m_score.m_sounds )
+    {
+        const ModuleE                   m = static_cast<ModuleE>( s.m_module );
+        const int                       level = presetLevel( m );
+        const std::vector<SoundPreset> &bank = factoryPresets( m );
+        if ( level < 0 || s.m_preset < 0 || s.m_preset >= static_cast<int>( bank.size() ) ) continue;
+        m_presetTrims.push_back(
+            { s.m_beat, m_params->id( m, s.m_instance, level ), bank[static_cast<size_t>( s.m_preset )].m_trimDb } );
+    }
     // Events on the sample grid: the first sample at or after the ideal time, and how late that is.
     int id = 0;
     for ( const NoteEvent &note : m_score.m_notes )
@@ -198,6 +212,8 @@ void Deck::seek( int64_t sample )
     m_knobCursor = 0;
     m_knobGroup = -1.0;
     m_newGroup = false;
+    m_presetCursor = 0;
+    std::fill( m_trims.begin(), m_trims.end(), 0.0f );
     m_kick.reset();
     m_rumble.reset();
     m_sub.reset();
@@ -232,7 +248,7 @@ void Deck::seek( int64_t sample )
     m_toneState.reset();
 }
 
-float Deck::played( int id ) const
+float Deck::moved( int id ) const
 {
     const float knob = m_params->get( id );
     float       value = knob;
@@ -250,11 +266,23 @@ float Deck::played( int id ) const
                                                       m_params->toNormalised( id, s ) );
         }
     }
-    if ( id < 0 || id >= static_cast<int>( m_trackOf.size() ) || m_trackOf[static_cast<size_t>( id )] < 0 )
-        return value;
-    const float off = m_tracks[static_cast<size_t>( m_trackOf[static_cast<size_t>( id )] )].m_offset;
-    if ( off == 0.0f ) return value;
-    return m_params->fromNormalised( id, m_params->toNormalised( id, value ) + off );
+    if ( id < 0 || id >= static_cast<int>( m_trackOf.size() ) ) return value;
+    if ( const int t = m_trackOf[static_cast<size_t>( id )];
+         t >= 0 && m_tracks[static_cast<size_t>( t )].m_offset != 0.0f )
+        value = m_params->fromNormalised( id, m_params->toNormalised( id, value ) +
+                                                  m_tracks[static_cast<size_t>( t )].m_offset );
+    return value;
+}
+
+float Deck::played( int id ) const
+{
+    const float value = moved( id );
+    if ( id < 0 || id >= static_cast<int>( m_trims.size() ) ) return value;
+    // The preset's loudness on top, off the knob's range (a fader all the way down stays shut).
+    float       trim = m_trims[static_cast<size_t>( id )];
+    const float hand = m_handTrims != nullptr ? m_handTrims[id].load( std::memory_order_relaxed ) : trim;
+    if ( hand == hand ) trim = hand;
+    return trim != 0.0f && value > m_params->desc( id ).m_minValue ? value + trim : value;
 }
 
 void Deck::applyKnobs( double beat )
@@ -271,6 +299,13 @@ void Deck::applyKnobs( double beat )
         }
         if ( k.m_param >= 0 && static_cast<size_t>( k.m_param ) < m_base.size() )
             m_base[static_cast<size_t>( k.m_param )] = k.m_value;
+    }
+    while ( m_presetCursor < m_presetTrims.size() && m_presetTrims[m_presetCursor].m_beat <= beat + 1.0 )
+    {
+        const PresetTrim &s = m_presetTrims[m_presetCursor++];
+        if ( m_presetCursor < 2 || m_presetTrims[m_presetCursor - 2].m_beat != s.m_beat )
+            std::fill( m_trims.begin(), m_trims.end(), 0.0f );   // a new track: the last one's presets are gone
+        if ( s.m_level >= 0 ) m_trims[static_cast<size_t>( s.m_level )] = s.m_trim;
     }
 }
 
@@ -386,6 +421,7 @@ void Deck::updateCell( int64_t sample )
     m_droneSends = Sends{ v[drone::ROOM_SEND], 0.0f, v[drone::PLATE_SEND] };
     readPlayed( ModuleE::TEXTURE, 0, v );
     m_texture.update( v, m_keyRoot );
+    m_texture.at( beat, bpm );
     readPlayed( ModuleE::DUB, 0, v );
     m_dub.update( v, bpm );
     m_pingEcho = v[dub::PING_SEND];

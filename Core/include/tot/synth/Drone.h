@@ -7,6 +7,9 @@
  * Sweep Bars -- the filter ride over 32 to 64 bars of Dok. 8.5 -- with minutes-long envelopes. The sine's phase is the
  * absolute beat, set by the engine on its absolute raster (at()), so a bar alone sounds as the bar in sequence and the
  * span splits of a host's blocks change no bit (a beat carried across a span by beat + i * rate would round differently).
+ * Since 25.12.2026 the saws are one of five tones (DroneWaveE): pulses whose width breathes, eight drawbars with a
+ * formant that Colour moves up, a pair of FM sines, noise ringing on the note; Octave Mix adds the octave above, and
+ * the barber pole (BarberPole.h) lets a comb climb or fall over it without end.
  *
  * **Texture.** Three sounds of the room the record was made in, at -20 to -30 dB (Dok. 8.4):
  *  - vinyl crackle: clicks at random times (a Poisson process of some ten a second at Crackle 1), each a short decaying
@@ -18,14 +21,22 @@
  *    the mains' 49 to 51 Hz the hum and its harmonics stood on G whatever the key, at 50 Hz a third of a semitone
  *    sharp (G1 +35 cents, D3 +37, B3 +21), in the register of the kick and the bass;
  *  - eroded noise: noise band-passed at 900 Hz whose level a slow random walk moves, the "Rausch-Erosion".
+ * and since 25.12.2026 four more, each at 0 unless a preset or a hand asks for it:
+ *  - wind: two bands of noise whose pitch and level the same slow gusts move;
+ *  - rain: drops, some hundreds a second, each a tick through one of four resonances, over a thin hiss;
+ *  - the locked groove: a record caught in its last turn -- the same clicks at the same places of every bar;
+ *  - whispers: noise through two formants that change with every syllable, in phrases with pauses between them.
  * Left and right from their own random streams, blended towards mono by Width. It fades in and out with its notes (the
  * score marks where it plays) over two seconds.
  * @author Rene Weller
  */
 #pragma once
 #include "tot/Dsp.h"
+#include "tot/Params.h"
+#include "tot/fx/BarberPole.h"
 #include "tot/synth/Oscillator.h"
 #include <cstdint>
+#include <vector>
 
 namespace tot
 {
@@ -73,9 +84,32 @@ public:
     bool active() const { return m_amp.isActive(); }
 
 private:
+    /** @brief Sets the oscillators and resonances for the note, the detuning and the wave. */
+    void tune();
+    /**
+     * @brief The next sample of one side before the filter.
+     * @param[in] c  0 the left side, 1 the right
+     * @return the sample
+     */
+    float tone( int c );
+    static constexpr int Bars = 8;    ///< the organ's drawbars
+    static constexpr int Rings = 3;   ///< the breath's resonances: the note, its octave, the twelfth's place above
     double       m_sr = 48000.0;         ///< the sample rate, Hz
-    VaOscillator m_a;                    ///< the saw on the left
-    VaOscillator m_b;                    ///< the saw on the right, Detune cents above
+    VaOscillator         m_osc[2];               ///< the saw or pulse on the left and, Detune cents above, on the right
+    VaOscillator         m_up[2];                ///< the same an octave up (Octave Mix)
+    double               m_phase[2] = {};        ///< the organ's and the FM's phase per side, cycles of the note
+    double               m_step[2] = {};         ///< its step per sample
+    float                m_bar[Bars] = {};       ///< the drawbars' levels
+    float                m_index = 0.0f;         ///< the FM's index, radians
+    float                m_indexMotion = 0.0f;   ///< the index's slow movement, 0..1 (at())
+    Svf                  m_ring[2][Rings];       ///< the breath's resonances per side
+    float                m_ringGain = 0.0f;      ///< their gain: a narrower band lets less noise through
+    Rng                  m_rng[2];               ///< the breath's noise per side
+    BarberPole           m_barber;               ///< the endless comb
+    DroneWaveE           m_wave = DroneWaveE::SAWS;   ///< drone.wave
+    float                m_colour = 0.5f;             ///< drone.colour
+    float                m_octaveMix = 0.0f;          ///< drone.octave_mix
+    float                m_breathe[2] = {};           ///< the pulse widths' slow movement per side (at())
     Envelope     m_amp;                  ///< the envelope, minutes long
     Svf          m_lpL;                  ///< the low pass, left
     Svf          m_lpR;                  ///< the low pass, right
@@ -116,6 +150,12 @@ public:
      */
     void gate( bool on ) { m_on = on; }
     /**
+     * @brief Where in the beat the next samples lie (the locked groove's turn), at every absolute raster cell.
+     * @param[in] beat  the absolute beat of the next sample
+     * @param[in] bpm   the tempo there
+     */
+    void at( double beat, double bpm );
+    /**
      * @brief Renders @p n samples into @p L and @p R (replaced).
      * @param[out] L  receives the left channel (replaced)
      * @param[out] R  receives the right channel (replaced)
@@ -134,7 +174,20 @@ private:
         Svf   m_erosionBand;          ///< the band pass at 900 Hz of the eroded noise
         Svf   m_hissLp;               ///< the surface hiss's low pass at 6 kHz
         float m_walk = 0.0f;          ///< the random walk of the erosion's level
+        // 25.12.2026, from streams of their own: what was there before sounds as it did.
+        Rng                m_more;              ///< the random stream of wind, rain and whispers
+        Svf                m_gust[2];           ///< the wind's two bands
+        Svf                m_drop[4];           ///< the drops' four resonances
+        Svf                m_hush;              ///< the rain's hiss, high-passed
+        Svf                m_formant[2];        ///< the whispers' two formants
+        float              m_dropHit[4] = {};   ///< an impulse waiting for each resonance
+        float              m_turn = 0.0f;       ///< the locked groove's burst as it decays
+        std::vector<float> m_groove;            ///< the locked groove: a click's size at each of its ticks (0: none)
     };
+    /** @brief One step of the slow things every ControlStep samples: the gusts, the whispers' syllables. */
+    void control();
+    static constexpr int ControlStep = 64;    ///< samples between two steps of the slow things
+    static constexpr int GrooveTicks = 960;   ///< the locked groove's places in a bar
     double m_sr = 48000.0;      ///< the sample rate, Hz
     Side   m_s[2];              ///< left, right
     double m_humPhase = 0.0;    ///< the hum's phase, cycles
@@ -147,6 +200,23 @@ private:
     float  m_erosion = 0.4f;    ///< the eroded noise's amount
     float  m_width = 0.8f;      ///< the width: 0 mono, 1 the sides apart
     double m_humHz = 50.0;      ///< the hum's frequency (Hum Freq tuned to the key), Hz
+    float                m_wind = 0.0f;       ///< the wind's amount
+    float                m_rain = 0.0f;       ///< the rain's amount
+    float                m_locked = 0.0f;     ///< the locked groove's amount
+    float                m_whisper = 0.0f;    ///< the whispers' amount
+    Rng                  m_slow;              ///< the slow things' random stream, one for both sides
+    int                  m_count = 0;         ///< samples to the next control step
+    double               m_beat = 0.0;        ///< the beat of the raster cell
+    double               m_beatStep = 0.0;    ///< beats a sample
+    int                  m_since = 0;         ///< samples since the cell began
+    int                  m_tick = -1;         ///< the locked groove's last tick
+    float                m_gustSlow = 0.0f;   ///< the gusts' slow process (some 9 s)
+    float                m_gustFast = 0.0f;   ///< ... and the faster one (1.5 s)
+    float                m_gustGain = 0.0f;   ///< the wind's level from both
+    float                m_syllable = 0.0f;   ///< the whispers' envelope
+    float                m_sylTarget = 0.0f;   ///< where it goes
+    int                  m_sylLeft = 0;        ///< control steps left of the syllable or the pause
+    int                  m_phrase = 0;         ///< syllables left of the phrase
 };
 
 }   // namespace tot

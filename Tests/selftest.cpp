@@ -27,6 +27,7 @@
 #include "tot/fx/Cloud.h"
 #include "tot/fx/Dub.h"
 #include "tot/pattern/Rack.h"
+#include "tot/synth/Drone.h"
 #include "tot/synth/Kick.h"
 #include "tot/synth/Kit.h"
 #include "tot/synth/Rumble.h"
@@ -34,13 +35,20 @@
 #include "tot/synth/Synth.h"
 #include "TestSupport.h"
 #include <algorithm>
+#include <atomic>
 #include <cmath>
+#include <complex>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <functional>
+#include <iterator>
+#include <limits>
+#include <map>
 #include <memory>
 #include <set>
 #include <string>
+#include <thread>
 #include <vector>
 #if defined( _WIN32 )
   #ifndef NOMINMAX
@@ -1022,6 +1030,215 @@ void testComposer()
     check( badLate == 0, "at least two layers enter in the second half", first );
     check( badPool == 0, "at least four layers beside the kick", first );
     check( badLevel == 0, "a loudness mark in the body", first );
+}
+
+/** @brief The drone's five tones are in tune and as loud as the saws, the barber pole wanders; the texture's locked groove
+ *         comes back every bar, its other sounds are heard (25.12.2026). */
+void testDrone()
+{
+    section( "the drone's tones and the texture's sounds" );
+    constexpr double   Fs = 48000.0;
+    const ParamStore   store;
+    std::vector<float> v( drone::COUNT ), w( texture::COUNT );
+    for ( int k = 0; k < drone::COUNT; ++k )
+        v[static_cast<size_t>( k )] = store.get( store.id( ModuleE::DRONE, 0, k ) );
+    for ( int k = 0; k < texture::COUNT; ++k )
+        w[static_cast<size_t>( k )] = store.get( store.id( ModuleE::TEXTURE, 0, k ) );
+    const auto at = [&]( std::vector<float> &x, int k ) -> float & { return x[static_cast<size_t>( k )]; };
+    // One second of a tone after its attack, the left side.
+    const auto play = [&]( double seconds, double from )
+    {
+        auto d = std::make_unique<Drone>();
+        d->prepare( Fs );
+        d->update( v.data() );
+        d->at( 0.0 );
+        d->noteOn( 57, 1.0f );   // A3, 220 Hz
+        std::vector<float> l, a( 32 ), b( 32 );
+        for ( int64_t n = 0; n < static_cast<int64_t>( ( from + seconds ) * Fs ); n += 32 )
+        {
+            d->at( static_cast<double>( n ) / Fs * 2.2 );
+            d->process( a.data(), b.data(), 32 );
+            if ( static_cast<double>( n ) >= from * Fs ) l.insert( l.end(), a.begin(), a.end() );
+        }
+        return l;
+    };
+    const auto power = []( const std::vector<float> &x, double hz, size_t from, size_t n )
+    {
+        double re = 0.0, im = 0.0;
+        for ( size_t i = 0; i < n; ++i )
+        {
+            const double p = 6.283185307179586 * hz * static_cast<double>( i ) / Fs;
+            const double win =
+                0.5 - 0.5 * std::cos( 6.283185307179586 * static_cast<double>( i ) / static_cast<double>( n ) );
+            re += win * x[from + i] * std::cos( p );
+            im += win * x[from + i] * std::sin( p );
+        }
+        return ( re * re + im * im ) / static_cast<double>( n ) / static_cast<double>( n );
+    };
+    at( v, drone::ATTACK ) = 0.01f;
+    at( v, drone::SWEEP ) = 0.0f;
+    at( v, drone::CUTOFF ) = 6000.0f;
+    at( v, drone::DETUNE ) = 0.0f;
+    double      saws = 0.0;
+    std::string levels;
+    int         inTune = 0, asLoud = 0;
+    for ( int wave = 0; wave < static_cast<int>( DroneWaveE::COUNT ); ++wave )
+    {
+        at( v, drone::WAVE ) = static_cast<float>( wave );
+        at( v, drone::COLOUR ) = wave == static_cast<int>( DroneWaveE::BREATH ) ? 0.9f : 0.5f;
+        const std::vector<float> x = play( 1.0, 0.5 );
+        double                   on = 0.0, off = 0.0, rms = 0.0;
+        for ( int h = 1; h <= 8; ++h )
+        {
+            on += power( x, 220.0 * h, 0, 24000 );
+            off += power( x, 220.0 * ( h + 0.5 ), 0, 24000 );
+        }
+        for ( float s : x ) rms += static_cast<double>( s ) * s;
+        rms = 10.0 * std::log10( rms / static_cast<double>( x.size() ) + 1.0e-20 );
+        if ( wave == 0 ) saws = rms;
+        inTune += on > 20.0 * off;
+        asLoud += std::fabs( rms - saws ) < 6.0;
+        levels += fmt( "%.1f dB, %.0f times; ", rms - saws, on / ( off + 1.0e-20 ) );
+    }
+    check( inTune == 5 && asLoud == 5, "all five tones stand on the note's harmonics, within 6 dB of the saws",
+           levels.c_str() );
+    // The comb: a harmonic's level comes and goes while the tone stands; without it, it stays.
+    at( v, drone::WAVE ) = 0.0f;
+    at( v, drone::BARBER_RATE ) = 0.5f;
+    double span[2] = {};
+    for ( int on = 0; on < 2; ++on )
+    {
+        at( v, drone::BARBER ) = static_cast<float>( on );
+        const std::vector<float> x = play( 4.0, 0.5 );
+        double                   lo = 1.0e9, hi = 0.0;
+        for ( size_t k = 0; k < 16; ++k )
+        {
+            const double p = power( x, 880.0, k * 12000, 12000 );
+            lo = std::min( lo, p );
+            hi = std::max( hi, p );
+        }
+        span[on] = 10.0 * std::log10( hi / lo );
+    }
+    check( span[0] < 0.5 && span[1] > 6.0, "the barber pole's notches pass over a standing tone",
+           fmt( "a harmonic moves %.1f dB, without the comb %.1f", span[1], span[0] ) );
+    // The texture, one sound at a time: heard; and the locked groove alike in every bar, the free crackle not.
+    const auto hear = [&]( int knob )
+    {
+        for ( int k : { texture::CRACKLE, texture::HUM, texture::EROSION, texture::WIND, texture::RAIN, texture::LOCKED,
+                        texture::WHISPER } )
+            at( w, k ) = k == knob ? 1.0f : 0.0f;
+        auto t = std::make_unique<Texture>();
+        t->prepare( Fs );
+        t->update( w.data(), 9 );
+        t->gate( true );
+        std::vector<float> l, a( 32 ), b( 32 );
+        for ( int64_t n = 0; n < static_cast<int64_t>( 12.0 * Fs ); n += 32 )
+        {
+            t->at( static_cast<double>( n ) / Fs * 2.0, 120.0 );   // two seconds a bar
+            t->process( a.data(), b.data(), 32 );
+            l.insert( l.end(), a.begin(), a.end() );
+        }
+        return l;
+    };
+    const auto alike = [&]( const std::vector<float> &x )
+    {
+        // The envelopes of two bars in 5 ms steps, correlated.
+        std::vector<double> e[2];
+        for ( int bar = 0; bar < 2; ++bar )
+            for ( size_t k = 0; k < 400; ++k )
+            {
+                double s = 0.0;
+                for ( size_t i = 0; i < 240; ++i )
+                    s +=
+                        std::fabs( static_cast<double>( x[static_cast<size_t>( 4 + 2 * bar ) * 48000 + k * 240 + i] ) );
+                e[bar].push_back( s );
+            }
+        double m0 = 0.0, m1 = 0.0, c = 0.0, p0 = 0.0, p1 = 0.0;
+        for ( size_t k = 0; k < 400; ++k )
+        {
+            m0 += e[0][k] / 400.0;
+            m1 += e[1][k] / 400.0;
+        }
+        for ( size_t k = 0; k < 400; ++k )
+        {
+            c += ( e[0][k] - m0 ) * ( e[1][k] - m1 );
+            p0 += ( e[0][k] - m0 ) * ( e[0][k] - m0 );
+            p1 += ( e[1][k] - m1 ) * ( e[1][k] - m1 );
+        }
+        return c / std::sqrt( p0 * p1 + 1.0e-30 );
+    };
+    int         heard = 0;
+    std::string each;
+    for ( int k : { texture::WIND, texture::RAIN, texture::LOCKED, texture::WHISPER } )
+    {
+        const std::vector<float> x = hear( k );
+        double                   e = 0.0;
+        for ( size_t i = 192000; i < x.size(); ++i ) e += static_cast<double>( x[i] ) * x[i];
+        const double db = 10.0 * std::log10( e / static_cast<double>( x.size() - 192000 ) + 1.0e-20 );
+        heard += db > -60.0 && db < -20.0;
+        each += fmt( "%.1f dB ", db );
+    }
+    const double locked = alike( hear( texture::LOCKED ) ), free = alike( hear( texture::CRACKLE ) );
+    check( heard == 4 && locked > 0.8 && free < 0.5,
+           "wind, rain, groove and whispers sound; the groove repeats its bar",
+           each + fmt( "; two bars alike %.2f, free crackle %.2f", locked, free ) );
+}
+
+/** @brief The five ways back to the kick after a reduction: each happens, and each does what it says. */
+void testReturns()
+{
+    section( "the ways back to the kick" );
+    constexpr int WayCount = static_cast<int>( ReturnE::COUNT );
+    const char   *names[WayCount] = { "swell", "unannounced", "thinned out", "rolling", "one kick too early" };
+    int           seen[WayCount] = {}, reductions = 0, wrong = 0, dubRolls = 0, late = 0;
+    std::string   first;
+    for ( int style = 0; style < 4; ++style )
+    {
+        for ( uint64_t seed = 1; seed <= 24; ++seed )
+        {
+            auto p = std::make_unique<ParamStore>();
+            p->set( p->find( "compose.style" ), static_cast<float>( style ) );
+            TrackInfo   info;
+            const Score s = composeTrack( *p, seed, TrackRequest{}, nullptr, std::string(), &info );
+            for ( size_t k = 0; k < info.m_returnWays.size(); ++k )
+            {
+                const int    way = info.m_returnWays[k], bars = info.m_returns[k] - info.m_reductions[k];
+                const double from = info.m_reductions[k] * 4.0, line = info.m_returns[k] * 4.0;
+                ++reductions;
+                ++seen[way];
+                dubRolls += style == 2 && way == static_cast<int>( ReturnE::ROLL );
+                // The kicks inside the reduction, those of its last bar, and whether the return has its kick.
+                int  inside = 0, lastBar = 0;
+                bool back = false;
+                for ( const NoteEvent &n : s.m_notes )
+                {
+                    if ( n.m_part != PartE::KICK ) continue;
+                    inside += n.m_beat >= from - 1e-9 && n.m_beat < line - 1e-9;
+                    lastBar += n.m_beat >= line - 4.0 - 1e-9 && n.m_beat < line - 1e-9;
+                    back = back || std::fabs( n.m_beat - line ) < 1e-9;
+                }
+                const bool roll = way == static_cast<int>( ReturnE::ROLL ),
+                           trick = way == static_cast<int>( ReturnE::TRICK );
+                const int  expected = roll ? 12 : trick ? 1 : 0;
+                late += !back;
+                if ( inside != expected || ( roll && lastBar != 12 ) || ( trick && ( bars < 8 || lastBar != 0 ) ) )
+                {
+                    ++wrong;
+                    if ( first.empty() )
+                        first = fmt( "%s seed %d (%s): %d kicks inside %d bars, %d in the last", StyleNames[style],
+                                     static_cast<int>( seed ), names[way], inside, bars, lastBar );
+                }
+            }
+        }
+    }
+    int kinds = 0;
+    for ( int n : seen ) kinds += n > 0;
+    check( kinds == WayCount && dubRolls == 0, "the kick comes back in five ways, and in Dub it never rolls",
+           fmt( "%d reductions: swell %d, unannounced %d, thinned out %d, rolling %d, one kick too early %d",
+                reductions, seen[0], seen[1], seen[2], seen[3], seen[4] ) );
+    check( wrong == 0 && late == 0,
+           "a reduction keeps the kick out but for its roll or its one kick, and the line has it",
+           wrong ? first : fmt( "%d without a kick on the line", late ) );
 }
 
 /**
@@ -2935,21 +3152,25 @@ void testFactorySets()
                 offLength, worst.c_str(), moved, wandering ) );
 }
 
-/** The factory presets (Presets.h): 1024 per engine, every name unique in its engine, every value in its knob's range, the
- *  mix and the pitch left alone, the same presets every time; the composer's choice follows the style and a lane's role. */
+/** @brief The engines with factory presets, in the order of PresetTrims.inl. */
+const ModuleE Banks[] = { ModuleE::KICK, ModuleE::RUMBLE, ModuleE::SUB,   ModuleE::PERC,  ModuleE::PING,
+                          ModuleE::BASS, ModuleE::ACID,   ModuleE::CHORD, ModuleE::DRONE, ModuleE::TEXTURE };
+constexpr int NumBanks = static_cast<int>( std::size( Banks ) );   ///< how many
+
+/** The factory presets (Presets.h): 1024 per engine and the further groups behind them, every name unique in its engine,
+ *  every value in its knob's range, the mix and the pitch left alone, the same presets every time; the composer's choice
+ *  follows the style and a lane's role, and reaches the further groups. */
 void testPresets()
 {
     section( "factory presets" );
-    const ModuleE engines[] = { ModuleE::KICK, ModuleE::RUMBLE, ModuleE::SUB,   ModuleE::PERC,  ModuleE::PING,
-                                ModuleE::BASS, ModuleE::ACID,   ModuleE::CHORD, ModuleE::DRONE, ModuleE::TEXTURE };
     auto          p = std::make_unique<ParamStore>();
     int           total = 0, badCount = 0, badNames = 0, badRange = 0, badLeave = 0;
     std::string   first;
-    for ( ModuleE m : engines )
+    for ( ModuleE m : Banks )
     {
         const std::vector<SoundPreset> &list = factoryPresets( m );
         total += static_cast<int>( list.size() );
-        if ( list.size() != 1024 )
+        if ( list.size() <= 1024 || list.size() % 64 != 0 )
         {
             ++badCount;
             if ( first.empty() ) first = fmt( "module %d has %zu", static_cast<int>( m ), list.size() );
@@ -2978,8 +3199,8 @@ void testPresets()
             }
         }
     }
-    check( badCount == 0 && badNames == 0 && badRange == 0 && badLeave == 0,
-           "1024 presets per engine, unique names, in range, the mix left alone",
+    check( badCount == 0 && badNames == 0 && badRange == 0 && badLeave == 0 && total > 18000,
+           "more than 1024 presets per engine, unique names, in range, the mix left alone",
            badCount + badNames + badRange + badLeave == 0 ? fmt( "%d presets", total ) : first );
     const SoundPreset &a = factoryPresets( ModuleE::KICK )[517];
     bool               same = true;
@@ -3000,6 +3221,417 @@ void testPresets()
     }
     check( same && dubFit >= 170 && hatFit == 200, "the choice follows the style and a lane's role",
            fmt( "%d of 200 dub kicks from dub groups, %d of 200 hat presets for hats", dubFit, hatFit ) );
+    // The further groups are drawn as the first sixteen are, in every engine.
+    int         drawn = 0, further = 0;
+    std::string none;
+    for ( ModuleE m : Banks )
+    {
+        const float any[4] = { 0.25f, 0.25f, 0.25f, 0.25f };
+        int         here = 0;
+        for ( int i = 0; i < 200; ++i ) here += pickPreset( m, any, -1, rng ) >= 1024;
+        drawn += 200;
+        further += here;
+        if ( here < 20 ) none += fmt( " module %d: %d;", static_cast<int>( m ), here );
+    }
+    check( none.empty(), "the composer draws from the further groups too",
+           fmt( "%d of %d choices%s", further, drawn, none.c_str() ) );
+}
+
+/**
+ * @brief The lane of the kit a percussion preset is made for: the first whose default role is one of the preset's. A preset
+ *        keeps its lane's defaults where it says nothing, so it is measured where it plays.
+ * @param[in] sp  the preset, or null: the first lane
+ * @return the lane
+ */
+int laneOf( const SoundPreset *sp )
+{
+    const ParamStore p;
+    for ( int role = 0; sp != nullptr && role < NumPercRoles; ++role )
+        for ( int l = 0; ( ( sp->m_roles >> role ) & 1u ) != 0u && l < PercLanes; ++l )
+            if ( p.getInt( p.id( ModuleE::PERC, l, perc::ROLE ) ) == role ) return l;
+    return 0;
+}
+
+/**
+ * @brief How loud a short phrase on engine @p m is before the master, the preset @p sp applied (null: the default sound):
+ *        its loudest 3 s in LUFS, for the kick its peak in dBFS -- the levelling hangs every part on it. The rumble is
+ *        what it makes of the default kick.
+ * @param[in]  m      the engine
+ * @param[in]  sp     the preset, or null
+ * @param[in]  lane   the lane of the kit a percussion preset is heard on
+ * @param[out] sound  receives what was played, mono (null: not kept)
+ * @return the loudness
+ */
+double bankLoudness( ModuleE m, const SoundPreset *sp, int lane, std::vector<float> *sound )
+{
+    auto p = std::make_unique<ParamStore>();
+    if ( sp != nullptr ) applyPreset( *p, m, m == ModuleE::PERC ? lane : 0, *sp );
+    if ( m == ModuleE::DRONE ) p->set( p->id( m, 0, drone::ATTACK ), 0.01f );   // (up to 20 s; held it is as loud)
+    Score sc;
+    sc.clear( 130.0 );
+    sc.m_lengthBeats = 16.0;
+    auto note = [&]( double beat, double len, PartE part, int pitch, float v )
+    { sc.m_notes.push_back( NoteEvent{ beat, len, part, pitch, v } ); };
+    int stem = Engine::STEM_KICK, second = -1;
+    switch ( m )
+    {
+    case ModuleE::KICK:
+    case ModuleE::RUMBLE:
+        for ( int q = 0; q < 12; ++q ) note( q, 0.25, PartE::KICK, 36, 1.0f );
+        stem = m == ModuleE::KICK ? Engine::STEM_KICK : Engine::STEM_RUMBLE;
+        break;
+    case ModuleE::SUB:
+        for ( int q = 0; q < 24; ++q ) note( 0.5 * q, 0.25, PartE::SUB, 33, 1.0f );
+        stem = Engine::STEM_SUB;
+        break;
+    case ModuleE::PERC:
+    {
+        // As often as its role plays: the hats and the shaker in sixteenths, a noise once a bar.
+        const PercRoleE role = static_cast<PercRoleE>( p->getInt( p->id( ModuleE::PERC, lane, perc::ROLE ) ) );
+        const bool      fast = role == PercRoleE::CLOSED_HAT || role == PercRoleE::ROLLING_HAT ||
+                               role == PercRoleE::CLAP_GHOST || role == PercRoleE::SHAKER;
+        const bool      beat = role == PercRoleE::CLAP || role == PercRoleE::SNARE || role == PercRoleE::OPEN_HAT;
+        const double    every = fast ? 0.25 : ( role == PercRoleE::NOISE ? 4.0 : ( beat ? 1.0 : 0.5 ) );
+        const PartE     part = static_cast<PartE>( static_cast<int>( PartE::PERC1 ) + lane );
+        for ( int s = 0; s * every < 12.0; ++s ) note( every * s, 0.1, part, 60, s % 4 == 0 ? 0.9f : 0.6f );
+        stem = Engine::STEM_HATS;
+        second = Engine::STEM_PERC;
+        break;
+    }
+    case ModuleE::PING:
+        for ( int s = 0; s < 24; ++s ) note( 0.5 * s, 0.2, PartE::PING, 69 + ( s % 4 ) * 3, 0.8f );
+        stem = Engine::STEM_PING;
+        break;
+    case ModuleE::BASS:
+    case ModuleE::ACID:
+        for ( int s = 0; s < 24; ++s )
+            note( 0.5 * s, 0.4, m == ModuleE::BASS ? PartE::BASS : PartE::ACID, s % 3 == 0 ? 33 : 45, 0.8f );
+        stem = m == ModuleE::BASS ? Engine::STEM_BASS : Engine::STEM_ACID;
+        break;
+    case ModuleE::CHORD:
+        for ( int s = 0; s < 6; ++s )
+            for ( int k : { 57, 60, 64 } ) note( 2.0 * s, 0.75, PartE::CHORD, k, 0.8f );
+        stem = Engine::STEM_CHORD;
+        break;
+    case ModuleE::DRONE:
+        note( 0.0, 11.5, PartE::DRONE, 45, 0.8f );
+        stem = Engine::STEM_DRONE;
+        break;
+    default:
+        note( 0.0, 11.5, PartE::TEXTURE, 60, 0.8f );
+        stem = Engine::STEM_TEXTURE;
+        break;
+    }
+    sc.sort();
+    // The deck alone, without the master: the stems are before it anyway. What takes its time to grow is heard longer.
+    constexpr int                   Stems = Deck::STEMS;
+    std::vector<std::vector<float>> buf( 2 * Stems, std::vector<float>( Deck::Raster ) );
+    std::vector<float *>            l( Stems ), r( Stems );
+    for ( int s = 0; s < Stems; ++s )
+    {
+        l[static_cast<size_t>( s )] = buf[static_cast<size_t>( 2 * s )].data();
+        r[static_cast<size_t>( s )] = buf[static_cast<size_t>( 2 * s + 1 )].data();
+    }
+    auto deck = std::make_unique<Deck>();
+    deck->prepare( p.get(), 48000.0, 0 );
+    deck->load( sc );
+    deck->seek( 0 );
+    LoudnessMeter meter;
+    meter.prepare( 48000.0 );
+    const bool         slow = m == ModuleE::DRONE || m == ModuleE::TEXTURE;
+    const int64_t      end = static_cast<int64_t>( ( m == ModuleE::KICK ? 2.4 : ( slow ? 5.0 : 3.6 ) ) * 48000.0 );
+    std::vector<float> L( Deck::Raster ), R( Deck::Raster );
+    bool               finite = true;
+    float              peak = 0.0f;
+    for ( int64_t at = 0; at < end; )
+    {
+        deck->updateCell( at );
+        for ( const int64_t cell = at + Deck::Raster; at < cell; )
+        {
+            deck->dispatchUntil( at );
+            const int n = static_cast<int>( std::clamp<int64_t>( deck->nextEvent() - at, 1, cell - at ) );
+            deck->render( at, L.data(), R.data(), n, l.data(), r.data() );
+            for ( size_t i = 0; i < static_cast<size_t>( n ); ++i )
+            {
+                L[i] = l[static_cast<size_t>( stem )][i];
+                R[i] = r[static_cast<size_t>( stem )][i];
+                if ( second >= 0 )
+                {
+                    L[i] += l[static_cast<size_t>( second )][i];
+                    R[i] += r[static_cast<size_t>( second )][i];
+                }
+                finite = finite && std::isfinite( L[i] ) && std::isfinite( R[i] );
+                peak = std::max( { peak, std::fabs( L[i] ), std::fabs( R[i] ) } );
+                if ( sound != nullptr ) sound->push_back( 0.5f * ( L[i] + R[i] ) );
+            }
+            meter.process( L.data(), R.data(), n );
+            at += n;
+        }
+    }
+    if ( !finite ) return std::numeric_limits<double>::quiet_NaN();
+    return m == ModuleE::KICK ? 20.0 * std::log10( static_cast<double>( peak ) + 1e-9 ) : meter.report().m_shortTermMax;
+}
+
+/**
+ * @brief What a sound is like, as numbers (Tools/presets/variety.py compares the groups by them): the level of 84 bands of
+ *        a semitone from 65 Hz against the loudest -- the phrase's notes stay the same, so its partials show --, and how
+ *        far each of 24 bands of a third of an octave moves in time, both in dB.
+ * @param[in] sound  the sound, mono at 48 kHz
+ * @return 84 levels, then 24 deviations
+ */
+std::vector<double> soundFeatures( const std::vector<float> &sound )
+{
+    std::vector<double> out;
+    auto                analyse = [&sound]( int size, int hop, int bands, double perOctave, std::vector<double> &power,
+                                            std::vector<double> &moves )
+    {
+        std::vector<std::complex<double>> buf( static_cast<size_t>( size ) );
+        std::vector<double>               mean( static_cast<size_t>( bands ), 0.0 ), square = mean, band = mean;
+        power = mean;
+        moves = mean;
+        int frames = 0;
+        for ( size_t at = 0; at + static_cast<size_t>( size ) <= sound.size();
+              at += static_cast<size_t>( hop ), ++frames )
+        {
+            for ( int i = 0; i < size; ++i )
+                buf[static_cast<size_t>( i )] = static_cast<double>( sound[at + static_cast<size_t>( i )] ) *
+                                                ( 0.5 - 0.5 * std::cos( 2.0 * PiD * i / size ) );
+            fft( buf );
+            std::fill( band.begin(), band.end(), 0.0 );
+            for ( int k = 1; k < size / 2; ++k )
+            {
+                const int b = static_cast<int>( std::floor( perOctave * std::log2( k * 48000.0 / size / 65.0 ) ) );
+                if ( b >= 0 && b < bands ) band[static_cast<size_t>( b )] += std::norm( buf[static_cast<size_t>( k )] );
+            }
+            for ( size_t b = 0; b < band.size(); ++b )
+            {
+                const double db = 10.0 * std::log10( band[b] + 1e-6 );
+                mean[b] += db;
+                square[b] += db * db;
+                power[b] += band[b];
+            }
+        }
+        const double n = std::max( 1, frames ), top = *std::max_element( power.begin(), power.end() ) + 1e-9;
+        for ( size_t b = 0; b < band.size(); ++b )
+        {
+            power[b] = std::max( -60.0, 10.0 * std::log10( power[b] / top + 1e-9 ) );
+            moves[b] = std::sqrt( std::max( 0.0, square[b] / n - mean[b] * mean[b] / ( n * n ) ) );
+        }
+    };
+    std::vector<double> levels, moves, unused;
+    analyse( 8192, 4096, 84, 12.0, levels, unused );
+    analyse( 2048, 1024, 24, 3.0, unused, moves );
+    out.insert( out.end(), levels.begin(), levels.end() );
+    out.insert( out.end(), moves.begin(), moves.end() );
+    return out;
+}
+
+/**
+ * The presets' loudness (25.12.2026; PresetTrims.inl): a sample of every engine's presets (every 96th, a different one per
+ * engine) through the engine -- finite, audible, and with its trim as loud as the engine's default sound, a percussion
+ * preset as that of its own lane. With TOT_BANK_TRIMS=\<file\> every preset is played and the table written there: the
+ * default's loudness less the preset's, at most 12 dB. TOT_BANK_ONLY=\<index\> measures one engine of Banks and keeps the
+ * others' trims, TOT_BANK_FROM=\<index\> the presets from that one on, TOT_BANK_TO=\<index\> those before it,
+ * TOT_BANK_STEP=\<n\> every n-th, and TOT_BANK_FEATURES=\<file\> writes what each one sounds like
+ * (Tools/presets/variety.py).
+ */
+void testPresetTrims()
+{
+    section( "the presets' loudness" );
+    const DenormalGuard guard;
+    constexpr double    Most = 12.0;   // the largest trim, dB
+    auto                number = []( const char *name, int otherwise )
+    {
+        const char *v = std::getenv( name );
+        return v != nullptr && v[0] != 0 ? std::atoi( v ) : otherwise;
+    };
+    const char *path = std::getenv( "TOT_BANK_TRIMS" ), *featuresPath = std::getenv( "TOT_BANK_FEATURES" );
+    const bool  all = path != nullptr && path[0] != 0;
+    const int   only = all ? number( "TOT_BANK_ONLY", -1 ) : -1, from = all ? number( "TOT_BANK_FROM", 0 ) : 0,
+                step = all ? std::max( 1, number( "TOT_BANK_STEP", 1 ) ) : 96,
+                to = all ? number( "TOT_BANK_TO", 1 << 20 ) : 1 << 20;
+    struct Job
+    {
+        int                 m_bank, m_preset, m_lane;
+        double              m_loud;
+        std::vector<double> m_features;
+    };
+    std::vector<Job>                jobs;
+    std::vector<std::vector<short>> table( static_cast<size_t>( NumBanks ) );
+    for ( int b = 0; b < NumBanks; ++b )
+    {
+        const std::vector<SoundPreset> &list = factoryPresets( Banks[b] );   // (builds them once, before the threads)
+        for ( const SoundPreset &s : list )
+            table[static_cast<size_t>( b )].push_back( static_cast<short>( std::lround( 10.0f * s.m_trimDb ) ) );
+        if ( only >= 0 && b != only ) continue;
+        const bool kit = Banks[b] == ModuleE::PERC;
+        for ( int l = 0; l < ( kit ? PercLanes : 1 ); ++l ) jobs.push_back( { b, -1, l, 0.0, {} } );
+        for ( int i = all ? from : ( b * 11 ) % step; i < std::min( to, static_cast<int>( list.size() ) ); i += step )
+            jobs.push_back( { b, i, kit ? laneOf( &list[static_cast<size_t>( i )] ) : 0, 0.0, {} } );
+    }
+    std::atomic<size_t> next{ 0 };
+    auto                work = [&]()
+    {
+        const DenormalGuard g;
+        for ( size_t k = next++; k < jobs.size(); k = next++ )
+        {
+            Job               &j = jobs[k];
+            const bool         keep = all && featuresPath != nullptr && j.m_preset >= 0;
+            std::vector<float> sound;
+            j.m_loud = bankLoudness(
+                Banks[j.m_bank],
+                j.m_preset < 0 ? nullptr : &factoryPresets( Banks[j.m_bank] )[static_cast<size_t>( j.m_preset )],
+                j.m_lane, keep ? &sound : nullptr );
+            if ( keep ) j.m_features = soundFeatures( sound );
+        }
+    };
+    std::vector<std::thread> pool;
+    const unsigned           n = std::max( 1u, std::min( 16u, std::thread::hardware_concurrency() ) );
+    for ( unsigned k = 0; k < n; ++k ) pool.emplace_back( work );
+    for ( std::thread &th : pool ) th.join();
+    std::vector<std::vector<double>> refs( static_cast<size_t>( NumBanks ), std::vector<double>( PercLanes, 0.0 ) );
+    for ( const Job &j : jobs )
+        if ( j.m_preset < 0 ) refs[static_cast<size_t>( j.m_bank )][static_cast<size_t>( j.m_lane )] = j.m_loud;
+    int         played = 0, silent = 0, off = 0, limited = 0;
+    double      worst = 0.0;
+    std::string first;
+    for ( const Job &j : jobs )
+    {
+        if ( j.m_preset < 0 ) continue;
+        const SoundPreset &sp = factoryPresets( Banks[j.m_bank] )[static_cast<size_t>( j.m_preset )];
+        const double       ref = refs[static_cast<size_t>( j.m_bank )][static_cast<size_t>( j.m_lane )];
+        ++played;
+        const bool quiet = !std::isfinite( j.m_loud ) || j.m_loud < ref - 36.0;
+        silent += quiet;
+        const double want = std::isfinite( j.m_loud ) ? std::clamp( ref - j.m_loud, -Most, Most ) : 0.0;
+        limited += std::fabs( want ) > Most - 0.05;
+        table[static_cast<size_t>( j.m_bank )][static_cast<size_t>( j.m_preset )] =
+            static_cast<short>( std::lround( 10.0 * want ) );
+        const double d = std::fabs( want - static_cast<double>( sp.m_trimDb ) );
+        worst = std::max( worst, d );
+        off += d > 1.5;
+        if ( first.empty() && ( quiet || ( !all && d > 1.5 ) ) )
+            first = fmt( "; first: %s / %s, %.1f against %.1f", sp.m_group.c_str(), sp.m_name.c_str(), j.m_loud, ref );
+    }
+    check( silent == 0, "every preset played is finite and audible",
+           fmt( "%d played, %d not, %d beyond %.0f dB%s", played, silent, limited, Most, first.c_str() ) );
+    if ( !all )
+    {
+        check( off * 20 <= played, "with its trim each is as loud as its engine's default sound",
+               fmt( "%d of %d more than 1.5 dB off, the farthest %.1f%s", off, played, worst, first.c_str() ) );
+        return;
+    }
+    std::FILE *f = std::fopen( path, "wb" );
+    if ( f != nullptr )
+    {
+        std::fprintf(
+            f, "// Generated by tot_selftest --only testPresetTrims with TOT_BANK_TRIMS=<this file> "
+               "(Tests/selftest.cpp).\n"
+               "// Each preset's level correction in tenths of a dB, a table an engine (testPresets' order).\n" );
+        for ( int b = 0; b < NumBanks; ++b )
+        {
+            const std::vector<short> &v = table[static_cast<size_t>( b )];
+            std::fprintf( f, "static const short PresetTrims%d[] = {\n", b );
+            for ( size_t i = 0; i < v.size(); ++i )
+                std::fprintf( f, "%d%s%s", v[i], i + 1 < v.size() ? "," : "",
+                              i % 32 == 31 || i + 1 == v.size() ? "\n" : "" );
+            std::fprintf( f, "};   ///< engine %d\n", b );
+        }
+        std::fprintf( f, "/// The tables of every engine.\nstatic const Trims PresetTrims[] = { " );
+        for ( int b = 0; b < NumBanks; ++b )
+            std::fprintf( f, "{ PresetTrims%d, %zu }%s", b, table[static_cast<size_t>( b )].size(),
+                          b + 1 < NumBanks ? ", " : " };\n" );
+        std::fclose( f );
+    }
+    check( f != nullptr, "the trims written", path );
+    std::FILE *g = featuresPath != nullptr ? std::fopen( featuresPath, "wb" ) : nullptr;
+    for ( const Job &j : jobs )
+    {
+        if ( g == nullptr || j.m_preset < 0 ) continue;
+        std::fprintf( g, "%d,%d,%s", j.m_bank, j.m_preset,
+                      factoryPresets( Banks[j.m_bank] )[static_cast<size_t>( j.m_preset )].m_group.c_str() );
+        for ( double v : j.m_features ) std::fprintf( g, ",%.1f", v );
+        std::fprintf( g, "\n" );
+    }
+    if ( g != nullptr ) std::fclose( g );
+}
+
+/**
+ * The knobs from track to track (25.12.2026): in the plugin the engine writes a track's settings on the knobs and the next
+ * track is composed from them. Composed so or from fresh knobs, a track sets the same -- what an archetype lifts (the
+ * percussion, the chord, the acid line ...) started from the last track's knob until then and added up. The presets'
+ * loudness trims are added by the deck (Deck::played): the voice plays with its preset's trim, the level knob stays where
+ * the mix has it, and a preset put on by hand brings its own until the next track.
+ */
+void testComposeAgain()
+{
+    section( "the knobs from track to track" );
+    auto        fresh = std::make_unique<ParamStore>(), shown = std::make_unique<ParamStore>();
+    int         differ = 0, settings = 0;
+    std::string first;
+    for ( uint64_t seed = 1; seed <= 12; ++seed )
+    {
+        auto start = []( const Score &s )
+        {
+            std::map<int, float> m;
+            for ( const KnobSet &k : s.m_knobs )
+                if ( k.m_beat <= 1e-9 ) m[k.m_param] = k.m_value;
+            return m;
+        };
+        const int style = fresh->id( ModuleE::COMPOSE, 0, compose::STYLE );
+        fresh->set( style, static_cast<float>( seed % 4 ) );
+        shown->set( style, static_cast<float>( seed % 4 ) );
+        const Score a = composeTrack( *fresh, seed, TrackRequest{} ), b = composeTrack( *shown, seed, TrackRequest{} );
+        const std::map<int, float> ka = start( a ), kb = start( b );
+        bool                       same = ka.size() == kb.size() && a.m_notes.size() == b.m_notes.size() &&
+                                          a.m_gestures.size() == b.m_gestures.size();
+        for ( const auto &[id, v] : ka )
+        {
+            ++settings;
+            const auto it = kb.find( id );
+            if ( it != kb.end() && std::fabs( it->second - v ) <= 1e-4f * ( 1.0f + std::fabs( v ) ) ) continue;
+            same = false;
+            if ( first.empty() )
+                first = fmt( "; first: seed %d, %s", static_cast<int>( seed ), fresh->key( id ).c_str() );
+        }
+        differ += same ? 0 : 1;
+        for ( const auto &[id, v] : kb ) shown->set( id, v );
+    }
+    check( differ == 0, "a track composed after others sets the same as one composed from fresh knobs",
+           fmt( "%d of 12 tracks differ, %d settings compared%s", differ, settings, first.c_str() ) );
+
+    const Score s = composeTrack( *fresh, 4, TrackRequest{} );
+    auto        e = std::make_unique<Engine>();
+    e->prepare( 48000.0, 256 );
+    e->load( s );
+    std::vector<float> L( 256 ), R( 256 );
+    e->process( L.data(), R.data(), 256 );
+    int         right = 0, picks = 0;
+    std::string off;
+    for ( const SoundPick &k : s.m_sounds )
+    {
+        const ModuleE m = static_cast<ModuleE>( k.m_module );
+        const int     id = e->params().id( m, k.m_instance, presetLevel( m ) );
+        const float   moved = e->deck( 0 ).moved( id ), with = e->played( id );
+        const float   trim = moved <= e->params().desc( id ).m_minValue
+                                 ? 0.0f
+                                 : factoryPresets( m )[static_cast<size_t>( k.m_preset )].m_trimDb;
+        ++picks;
+        right += std::fabs( with - moved - trim ) < 0.01f;
+        if ( off.empty() && std::fabs( with - moved - trim ) >= 0.01f )
+            off = fmt( "; first: %s %+.1f, not %+.1f dB", e->params().key( id ).c_str(),
+                       static_cast<double>( with - moved ), static_cast<double>( trim ) );
+    }
+    check( picks == 9 + PercLanes && right == picks, "every voice plays with its preset's trim",
+           fmt( "%d voices, %d right%s", picks, right, off.c_str() ) );
+    const int chords = e->params().id( ModuleE::CHORD, 0, chord::LEVEL );
+    e->setPresetTrim( chords, 3.0f );
+    const float byHand = e->played( chords ) - e->deck( 0 ).moved( chords );
+    e->load( composeTrack( *fresh, 5, TrackRequest{} ) );
+    e->process( L.data(), R.data(), 256 );
+    check( std::fabs( byHand - 3.0f ) < 0.01f && std::isnan( e->presetTrim( chords ) ),
+           "a preset put on by hand brings its own, until the next track",
+           fmt( "%+.1f dB on the chord", static_cast<double>( byHand ) ) );
 }
 
 /** The composer's sounds on the knobs (Score::knobs, Engine.h): a track brings a preset per synth; loaded, its values stand
@@ -3032,7 +3664,9 @@ void testKnobs()
         shown += e->params().get( k.m_param ) == e->params().get( k.m_param ) &&
                  std::fabs( e->params().get( k.m_param ) - k.m_value ) <= 1e-4f * ( 1.0f + std::fabs( k.m_value ) );
         if ( gestured.count( k.m_param ) == 0 )
-            played += std::fabs( e->played( k.m_param ) - k.m_value ) <= 1e-4f * ( 1.0f + std::fabs( k.m_value ) );
+            // (A level sounds with its preset's trim on top: the knob is what is compared.)
+            played +=
+                std::fabs( e->deck( 0 ).moved( k.m_param ) - k.m_value ) <= 1e-4f * ( 1.0f + std::fabs( k.m_value ) );
         else
             ++played;
     }
@@ -3249,6 +3883,8 @@ const TestSection Sections[] = {
     { "testLeveler", testLeveler },
     { "testBalance", testBalance },
     { "testComposer", testComposer },
+    { "testReturns", testReturns },
+    { "testDrone", testDrone },
     { "testFigure", testFigure },
     { "testGroove", testGroove },
     { "testCuration", testCuration },
@@ -3267,6 +3903,8 @@ const TestSection Sections[] = {
     { "testKeySplit", testKeySplit },
     { "testJam", testJam },
     { "testPresets", testPresets },
+    { "testPresetTrims", testPresetTrims },
+    { "testComposeAgain", testComposeAgain },
     { "testFactorySets", testFactorySets },
     { "testKnobs", testKnobs },
 };

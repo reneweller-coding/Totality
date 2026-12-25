@@ -86,8 +86,9 @@ track's own score cues (the bars, the sections, the drops). `Tools/demo/make_dem
   low-pass gate; **a bass synth and a 303 line** through ten filters solved as their circuits (Moog ladder, Prophet,
   Juno, Oberheim SEM, Xpander, diode ladder, Korg35, Polivoks, EDP Wasp, comb); **the dub chord** with its tape echo,
   springs and plate; drone, texture and a granular cloud.
-* **1024 factory presets per synth** in sixteen groups; the composer chooses one per synth and per kit lane for every
-  track, by its style, and the knobs show them while the track plays.
+* **19,904 factory presets**, 1,536 to 2,496 per synth in groups of sixty-four, each measured and evened out in
+  loudness; the composer chooses one per synth and per kit lane for every track, by its style, and the knobs show them
+  while the track plays.
 * **The mix:** multiband ducking triggered by the kick's events, a track bus with tilt and parallel glue, a DJ mixer
   with isolators, a master with a resonance suppressor, a clipper at four times the rate and a true-peak limiter at
   -2 dBTP (a loud master that survives AAC and Opus), and a leveler that sets every part against the kick and brings

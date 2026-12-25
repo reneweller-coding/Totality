@@ -2,6 +2,29 @@
 
 ## 1.4.0 (16.10.2026, not released)
 
+**Nearly twice the sounds** (25.12.2026). 151 new groups across all ten banks, 19 904 presets where there were 10 240:
+kicks from felt to concrete, rumbles that breathe, gallop or growl, wood, bone and wire in the kit, glassy and broken
+pings, reese, organ and rubber basses, 303s from whisper to siren, chords of tape, glass and dust, drones of machines and
+of weather. Two tracks of a style share a sound group far less often. The first 1024 of every bank stay what they were, so
+old sets sound as before.
+
+**More kinds of drone and texture** (25.12.2026). The drone was two saws under a low pass; now it can also be pulses that
+breathe, an organ's drawbars, FM or noise that rings on the note, and a barber pole lets a comb climb or fall over it
+without end. The texture gained wind, rain, whispers and a locked groove, the same clicks in every bar.
+
+**Presets of one loudness** (25.12.2026). Every preset brings along what puts it on its engine's level. The faders stay
+where the mix or your hand puts them, whether the composer or you chose the sound.
+
+**Five ways back to the kick** (25.12.2026). Every kick-out used to end in the same rising noise. Now the kick comes back
+with it, or unannounced, or after the whole group has thinned out to its tops, or rolling over its last bar -- or one kick
+falls where everybody expects it, and the real return is four or eight bars later.
+
+**Tracks that start where they should** (25.12.2026, a fault in every version up to 1.3.0). In the plugin a track's lifts
+of its leading voice (percussion, chord, 303, ping) added up with every new track: after ten of them the percussion could
+be 13 dB too loud. They now start from the knob's default. Projects saved by an older version are right again as soon as
+they are opened. And what one style had set and the next one does not mention -- a delay, a drive, a width -- stayed for
+the next track: a Dub track after a Raw one was not the Dub track the same seed gives by itself. Now it is.
+
 **256 DJ sets to begin with.** The Sets button in the header opens the browser on the factory's DJ sets -- each of the
 four styles through the seven arcs, nine sets an arc, and a night of twelve hours each: from a warm-up of an hour to a
 marathon -- and on your own `.totset` files; the one taken is composed and plays. Each is a set as you would save it: a

@@ -32,7 +32,7 @@
 #include <vector>
 
 /**
- * @brief A synth's factory presets (tot/Presets.h): a menu of the 1024 in their sixteen groups, a step back and forth, and
+ * @brief A synth's factory presets (tot/Presets.h): a menu of its bank in its groups, a step back and forth, and
  *        the preset the composer chose for the track that plays -- the menu follows it while you have not chosen another.
  *        Since 15.10.2026 also the player's own (Documents/Totality/Presets/\<synth\>, saved with the disk), the browser
  *        (the magnifier) and a star while the knobs have moved from the preset.

@@ -373,10 +373,26 @@ enum : int
     RELEASE,
     PLATE_SEND,
     ROOM_SEND,
+    WAVE,
+    COLOUR,
+    OCTAVE_MIX,
+    BARBER,
+    BARBER_RATE,
     COUNT
 };
 }
-/** @brief Parameters of the texture (PLAN 5.7): vinyl crackle, mains hum, eroded noise. */
+/** @brief drone.wave: what the drone is made of. */
+enum class DroneWaveE : int
+{
+    SAWS = 0,   ///< two saws, Detune apart
+    PULSE,      ///< two pulses whose width breathes
+    ORGAN,      ///< eight drawbars, Colour moves the loudest of them up
+    FM,         ///< a pair of sines each, Colour the index
+    BREATH,     ///< noise through resonances on the note and its octaves, Colour from air to whistle
+    COUNT
+};
+/** @brief Parameters of the texture (PLAN 5.7): vinyl crackle, mains hum, eroded noise, wind, rain, a locked groove's
+ *         crackle, whispers. */
 namespace texture
 {
 enum : int
@@ -387,6 +403,10 @@ enum : int
     HUM_HZ,
     EROSION,
     WIDTH,
+    WIND,
+    RAIN,
+    LOCKED,
+    WHISPER,
     COUNT
 };
 }

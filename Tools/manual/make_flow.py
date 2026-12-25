@@ -116,7 +116,7 @@ box(36, 344, 628, 66, "Bass synth and 303 line through ten filters solved as the
     "Oberheim SEM, Xpander, diode ladder, Korg35, Polivoks, EDP Wasp, comb -- high-passed at 100 Hz", FILTER)
 box(36, 420, 628, 52, "Dub chord with its chain (tape echo, springs, plate), drone, texture and a granular cloud", SOURCE)
 box(36, 482, 628, 36, "The motion: slow free filter LFOs and a hat volume sine, after the research", ENVELOPE)
-box(36, 528, 628, 40, "The sounds: 1024 factory presets per synth in sixteen groups, chosen for every track by its style", MOTION)
+box(36, 528, 628, 40, "The sounds: 1280 to 2496 factory presets per synth, one chosen for every track by its style", MOTION)
 
 # More of a set.
 group(20, 600, 660, 202, "A SET", MOTION)

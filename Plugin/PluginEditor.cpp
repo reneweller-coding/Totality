@@ -154,15 +154,29 @@ std::vector<std::pair<int, float>> userPresetKnobs( const ParamStore &s, ModuleE
 }
 
 /**
+ * @brief The loudness trim a preset of the player's own was saved with.
+ * @param[in] f  the preset file
+ * @return the trim in dB, NaN where the file names none
+ */
+float userPresetTrim( const juce::File &f )
+{
+    for ( const juce::String &line : juce::StringArray::fromLines( f.loadFileAsString() ) )
+        if ( line.trim().startsWith( "trim=" ) )
+            return line.fromFirstOccurrenceOf( "=", false, false ).trim().getFloatValue();
+    return std::numeric_limits<float>::quiet_NaN();
+}
+
+/**
  * @brief Writes the knobs a preset sets (the synth's own, not the mix's) of instance @p instance as one of the player's
  *        presets.
  * @param[in] s         the parameters
  * @param[in] m         the synth
  * @param[in] instance  its instance
  * @param[in] name      the preset's name
+ * @param[in] trim      the loudness trim it is heard with (TotalityProcessor::trimHeard), dB
  * @return false when the file cannot be written
  */
-bool saveUserPreset( const ParamStore &s, ModuleE m, int instance, const juce::String &name )
+bool saveUserPreset( const ParamStore &s, ModuleE m, int instance, const juce::String &name, float trim )
 {
     juce::String text;
     text << "# Totality: a " << synthKey( s, m )
@@ -174,6 +188,7 @@ bool saveUserPreset( const ParamStore &s, ModuleE m, int instance, const juce::S
         const std::string &k = s.key( id );
         text << juce::String( k.substr( k.find( '.' ) + 1 ) ) << "=" << juce::String( s.get( id ), 6 ) << "\n";
     }
+    text << "trim=" << juce::String( trim, 1 ) << "\n";
     const juce::File f =
         userPresetFolder( s, m ).getChildFile( juce::File::createLegalFileName( name.trim() ) + ".preset" );
     return f.getParentDirectory().createDirectory().wasOk() && f.replaceWithText( text );
@@ -206,6 +221,26 @@ std::vector<std::pair<int, float>> knobsOf( const ParamStore &s, ModuleE m, int 
 }
 
 /**
+ * @brief The loudness trim of menu id @p menuId of synth @p m (knobsOf).
+ * @param[in] s       the parameters
+ * @param[in] m       the synth
+ * @param[in] menuId  the menu id
+ * @return the trim in dB, NaN where none is known
+ */
+float trimOf( const ParamStore &s, ModuleE m, int menuId )
+{
+    if ( menuId > PresetBar::Yours )
+    {
+        const juce::Array<juce::File> yours = userPresets( s, m );
+        const int                     k = menuId - PresetBar::Yours - 1;
+        return k >= 0 && k < yours.size() ? userPresetTrim( yours[k] ) : std::numeric_limits<float>::quiet_NaN();
+    }
+    const std::vector<SoundPreset> &list = factoryPresets( m );
+    return menuId >= 1 && menuId <= static_cast<int>( list.size() ) ? list[static_cast<size_t>( menuId - 1 )].m_trimDb
+                                                                    : std::numeric_limits<float>::quiet_NaN();
+}
+
+/**
  * @brief Whether the knobs stand where @p values put them (within a thousandth of each one's range).
  * @param[in] s       the parameters
  * @param[in] values  the knobs and their values
@@ -234,7 +269,8 @@ PresetBar::PresetBar( TotalityProcessor &p, ModuleE m, int instance )
         const int id = m_menu.getSelectedId();
         if ( id <= 0 ) return;
         if ( id > Yours )
-            m_proc.applyKnobs( "preset " + m_menu.getText(), knobsOf( m_proc.store(), m_module, m_instance, id ) );
+            m_proc.applyKnobs( "preset " + m_menu.getText(), knobsOf( m_proc.store(), m_module, m_instance, id ),
+                               m_proc.levelOf( m_module, m_instance ), trimOf( m_proc.store(), m_module, id ) );
         else
             m_proc.applyPreset( m_module, m_instance, id - 1 );
         chosen( id );
@@ -336,7 +372,8 @@ void PresetBar::saveAs()
                     m_ask != nullptr ? m_ask->getTextEditorContents( "name" ).trim() : juce::String();
                 m_ask.reset();
                 if ( r != 1 || name.isEmpty() ) return;
-                if ( !saveUserPreset( m_proc.store(), m_module, m_instance, name ) )
+                if ( !saveUserPreset( m_proc.store(), m_module, m_instance, name,
+                                      m_proc.trimHeard( m_module, m_instance ) ) )
                 {
                     juce::AlertWindow::showMessageBoxAsync( juce::MessageBoxIconType::WarningIcon, "Totality",
                                                             "The preset could not be written." );
@@ -508,7 +545,7 @@ void ParamPage::build()
             keys[static_cast<size_t>( i )] = k.substr( k.find( '.' ) + 1 );
         }
         std::vector<bool> placed( static_cast<size_t>( count ), false );
-        // A synth's presets first (Presets.h): the 1024 and the one the composer chose for the track that plays.
+        // A synth's presets first (Presets.h): the factory bank and the one the composer chose for the track that plays.
         if ( hasPresets( g.first ) )
         {
             Box                box;
@@ -683,7 +720,7 @@ juce::String ParamPage::describe() const
         {
             if ( c.m_kind == 4 )
             {
-                t << "  the presets: the 1024 of this synth in sixteen groups, and the composer's choice\n";
+                t << "  the presets: this synth's factory bank in its groups, and the composer's choice\n";
                 continue;
             }
             int id = -1;
@@ -2274,7 +2311,8 @@ std::vector<frame::CommandPalette::Command> TotalityEditor::paletteCommands()
                                  const juce::Array<juce::File> files = userPresets( m_proc.store(), m );
                                  if ( k >= files.size() ) return;
                                  m_proc.applyKnobs( "preset " + files[k].getFileNameWithoutExtension(),
-                                                    userPresetKnobs( m_proc.store(), m, inst, files[k] ) );
+                                                    userPresetKnobs( m_proc.store(), m, inst, files[k] ),
+                                                    m_proc.levelOf( m, inst ), userPresetTrim( files[k] ) );
                                  frame::PresetBrowser::played( "Totality", synthKey( m_proc.store(), m ),
                                                                files[k].getFileNameWithoutExtension() );
                                  revealId( m_proc.store().id( m, inst, 0 ) );
@@ -2336,12 +2374,16 @@ void TotalityEditor::browsePresets( ModuleE m, int instance, std::function<void(
     for ( size_t i = 0; i < list.size(); ++i )
         bank.m_entries.push_back( { list[i].m_name, list[i].m_group, {}, static_cast<int>( i ) + 1, false, {} } );
     bank.m_preview = [this, m, instance]( const frame::PresetBrowser::Entry &e )
-    { m_proc.previewKnobs( knobsOf( m_proc.store(), m, instance, e.m_index ) ); };
+    {
+        m_proc.previewKnobs( knobsOf( m_proc.store(), m, instance, e.m_index ), m_proc.levelOf( m, instance ),
+                             trimOf( m_proc.store(), m, e.m_index ) );
+    };
     bank.m_endPreview = [this] { m_proc.endPreview(); };
     bank.m_choose = [this, m, instance, chosen]( const frame::PresetBrowser::Entry &e )
     {
         if ( e.m_index > PresetBar::Yours )
-            m_proc.applyKnobs( "preset " + e.m_name, knobsOf( m_proc.store(), m, instance, e.m_index ) );
+            m_proc.applyKnobs( "preset " + e.m_name, knobsOf( m_proc.store(), m, instance, e.m_index ),
+                               m_proc.levelOf( m, instance ), trimOf( m_proc.store(), m, e.m_index ) );
         else
             m_proc.applyPreset( m, instance, e.m_index - 1 );
         if ( chosen ) chosen( e.m_index );
@@ -2393,9 +2435,10 @@ void TotalityEditor::startTour()
             { &m_arrange, "The overview",
               "The track's blocks (or the mix's tracks on their decks), a lane per group lit where it plays. "
               "Click to jump there, the wheel zooms." } );
-    steps.push_back( { &m_tabs.getTabbedButtonBar(), "The pages",
-                       "Every part of the instrument: the set, the arrangement, the patterns, the sounds "
-                       "(each synth with 1024 presets and your own), the mixer, Perform for playing live, Export." } );
+    steps.push_back(
+        { &m_tabs.getTabbedButtonBar(), "The pages",
+          "Every part of the instrument: the set, the arrangement, the patterns, the sounds "
+          "(each synth with 1536 to 2496 presets and your own), the mixer, Perform for playing live, Export." } );
     steps.push_back(
         { &m_search, "Search",
           "Ctrl+K: any knob, preset or action by a few letters -- its page opens and it lights up. A number after a "

@@ -24,6 +24,7 @@ add_library(TotalityCore STATIC
     src/fx/Spring.cpp
     src/fx/Plate.cpp
     src/fx/Dub.cpp
+    src/fx/BarberPole.cpp
     src/fx/Cloud.cpp
     src/pattern/Rack.cpp
     src/compose/Study.cpp
@@ -39,6 +40,7 @@ add_library(TotalityCore STATIC
     src/Cue.cpp
     src/Export.cpp
     src/Presets.cpp
+    src/PresetsMore.cpp
     src/Preferences.cpp
 )
 target_include_directories(TotalityCore PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)

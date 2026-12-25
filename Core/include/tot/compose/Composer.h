@@ -113,6 +113,20 @@ enum class OpeningE : int
 };
 extern const char *const OpeningNames[];   ///< "drums", "percussion first", "atmosphere first"
 
+/**
+ * @brief How a reduction gives the kick back (25.12.2026, after Iler 2011 on the ways into an arrival): until then every
+ *        one swelled into its return.
+ */
+enum class ReturnE : int
+{
+    SWELL = 0,   ///< noise rises over the last eight or sixteen bars, the group's low end thins out
+    BARE,        ///< nothing announces it: the loop runs on, and on the line the kick is back
+    THIN,        ///< the group's high pass climbs through the whole reduction until only the tops are left
+    ROLL,        ///< the kick itself rolls over the last bar, in eighths, then in sixteenths
+    TRICK,       ///< one kick where everybody expects the return, and then four or eight bars of nothing more
+    COUNT
+};
+
 /** @brief What a set asks of a track; every field left at its default is the composer's (or the knobs') to decide. */
 struct TrackRequest
 {
@@ -150,6 +164,7 @@ struct TrackInfo
     int              m_bassBar = 0;             ///< where the body begins: the bass's entry, a set's bass swap
     std::vector<int> m_reductions;              ///< the first bar of each kick-out
     std::vector<int> m_returns;                 ///< the bar of each return
+    std::vector<int> m_returnWays;              ///< how each gives the kick back (ReturnE)
     int              m_peakBar = 0;             ///< where the loudest part begins (the LevelMark)
     std::string      m_camelot;                 ///< "8A", or "monotonic"
     std::vector<int> m_layers;                  ///< the pool, in order of entry (LayerId)

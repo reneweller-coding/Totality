@@ -164,8 +164,9 @@ breaks throw into and the Perform page's throw uses.
 
 == Sounds and presets | | - ==
 
-Every synth has 1024 factory presets: the kick, the rumble, the sub, a lane of the kit, the ping, the bass, the 303, the
-dub chord, the drone and the texture. Each engine has sixteen groups -- "Berlin 909", "Dub Sine", "Ride Bell", "Classic
+Every synth has its factory presets, 19,904 in all: 2,048 each for the kick, the ping, the bass, the 303 and the dub
+chord, 2,496 for a lane of the kit, 2,048 for the drone, 1,792 each for the rumble and the texture, 1,536 for the sub.
+They come in groups -- "Berlin 909", "Dub Sine", "Ride Bell", "Classic
 303", "Basic Channel" -- and each group sixty-four presets on an eight by eight grid: the rows an adjective from dark to
 bright ("Muffled" ... "Cutting"), the columns a noun of the group's own, so the name tells where on the grid a sound
 lies. A preset is the sound, not the mix: levels, pans, sends, ducking, the octaves and a lane's role and pattern stay
@@ -243,8 +244,10 @@ for the kick, band by band.
 The ping is the hypnotic school's figure: FM through a low-pass gate, a band pass that wanders. The bass and the 303
 share one synthesiser with ten circuit filters (the Moog ladder, the 303's diode ladder, the Prophet's SSM2040, the
 Juno's IR3109, the SEM, the MS-20's Korg35 and more); the 303 line has its accents and slides. The dub chord is a minor seventh or a stab of six voices through a band pass, a
-crusher and a phaser, sent into the tape echo and the plate. The drone holds a note under eight bars; the texture is
-vinyl crackle, hum and erosion.
+crusher and a phaser, sent into the tape echo and the plate. The drone holds a note under eight bars: saws, breathing pulses,
+drawbars, FM or noise that rings on the note, on request under a comb that climbs or falls without end (the barber
+pole). The texture is vinyl crackle, hum and erosion, wind, rain, whispers and the last groove of a record that repeats
+with every bar.
 
 == Dub | dub space cloud | 13 ==
 

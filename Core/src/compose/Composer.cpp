@@ -350,6 +350,12 @@ struct BarMods
         0;   ///< Phase 8: whole layers out for the bar (bit LayerId): Mills' mutes, a breath, the centre out
 };
 
+/** @brief What a reduction's way back is called in the log (ReturnE). */
+const char *const ReturnTexts[static_cast<int>( ReturnE::COUNT )] = { "the return: a swell", "the return: unannounced",
+                                                                      "the return: the group thins out",
+                                                                      "the return: the kick rolls",
+                                                                      "the return: one kick too early" };
+
 /**
  * @brief The bit of layer @p id in a mask.
  * @param[in] id  the layer
@@ -1021,9 +1027,17 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     knobs.m_value[pid( ModuleE::COMPOSE, 0, compose::KEY )] = static_cast<float>( key );
     knobs.m_value[pid( ModuleE::COMPOSE, 0, compose::SCALE )] = static_cast<float>( scale );
     knobs.m_value[pid( ModuleE::COMPOSE, 0, compose::LOW_OWNER )] = subOwns ? 1.0f : 0.0f;
-    // Every knob any style sets, set by every track -- its own value or the knob as it stands -- so no track on a deck
-    // plays on with the last one's, and the knobs always show the whole of what plays.
-    for ( const int id : managedKnobs( p ) ) knobs.m_value.emplace( id, p.get( id ) );
+    // Every knob any style sets, set by every track -- its own value or the knob's default -- so no track on a deck plays
+    // on with the last one's, and the knobs always show the whole of what plays. The default, not the knob as it stands:
+    // in the plugin that still shows the last track, and what one style had set stayed for the next, while an archetype's
+    // lifts added up (found 25.12.2026: the percussion 13 dB up after ten tracks). The sounds alone stay as they stand
+    // where the composer does not choose them (compose.pick_sounds off).
+    for ( const int id : managedKnobs( p ) )
+    {
+        const ModuleE m = p.moduleOf( id );
+        const bool    sound = hasPresets( m ) && !presetLeaves( m, p.indexOf( id ) );
+        knobs.m_value.emplace( id, sound ? p.get( id ) : p.defaultValue( id ) );
+    }
     // Phase 13: the archetype's mix -- the Roller's and the Tribal track's percussion up, the figure's voice up.
     {
         const auto lift = [&]( const char *key, float by )
@@ -1105,12 +1119,34 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     // A sweep of the group high pass into a 32-bar line of the body (p 0.3) and into every return.
     for ( int b = bodyFirst + 1; b < bodyEnd; ++b )
         if ( er.uniform() < 0.3f && !inReduction( b * 32 - 1 ) && b * 32 != redReturn ) hpSweeps.push_back( b * 32 );
-    if ( redReturn >= 0 && redLen >= 8 ) hpSweeps.push_back( redReturn );
+    // How the kick comes back: per style (Hypnotic, Ostgut, Dub, Raw); a short reduction has no room for a trick.
+    ReturnE wayBack = ReturnE::SWELL;
+    if ( redReturn >= 0 )
+    {
+        static const float Ways[4][static_cast<int>( ReturnE::COUNT )] = { { 0.25f, 0.35f, 0.25f, 0.05f, 0.10f },
+                                                                           { 0.30f, 0.25f, 0.15f, 0.15f, 0.15f },
+                                                                           { 0.20f, 0.40f, 0.30f, 0.00f, 0.10f },
+                                                                           { 0.30f, 0.25f, 0.10f, 0.25f, 0.10f } };
+        float              w[static_cast<int>( ReturnE::COUNT )] = {}, sum = 0.0f;
+        for ( int i = 0; i < static_cast<int>( ReturnE::COUNT ); ++i )
+        {
+            if ( redLen < 8 && ( i == static_cast<int>( ReturnE::THIN ) || i == static_cast<int>( ReturnE::TRICK ) ) )
+                continue;
+            for ( int s = 0; s < 4; ++s ) w[i] += prof.m_styleMix[s] * Ways[s][i];
+            sum += w[i];
+        }
+        float u = streamOf( tseed, cur, unit, "return" ).uniform() * sum;
+        int   way = 0;
+        while ( way + 1 < static_cast<int>( ReturnE::COUNT ) && u >= w[way] ) u -= w[way++];
+        wayBack = static_cast<ReturnE>( way );
+    }
+    if ( redReturn >= 0 && redLen >= 8 && wayBack == ReturnE::SWELL ) hpSweeps.push_back( redReturn );
     // "Mute one expected hit" before the body's first change.
     if ( bodyFirst > 0 ) mods[static_cast<size_t>( bodyFirst * 32 - 1 )].m_muteStep = 14;
     // The cut before a return: the Peak's bar of nothing but the tails (p 0.5), else a missing hit.
-    const bool redCut = form == FormTypeE::PEAK && er.uniform() < 0.5f;
-    if ( redReturn >= 0 && !redCut ) mods[static_cast<size_t>( redReturn - 1 )].m_muteStep = 14;
+    const bool redCut = form == FormTypeE::PEAK && er.uniform() < 0.5f && wayBack != ReturnE::ROLL;
+    if ( redReturn >= 0 && !redCut && wayBack != ReturnE::ROLL )
+        mods[static_cast<size_t>( redReturn - 1 )].m_muteStep = 14;
 
     // ---------------------------------------------------------------- Phase 8: the waves
     // The body's ups and downs between the operations (28.09.2026, the user: "keine richtigen Ups und Downs ... ein starres
@@ -1787,27 +1823,53 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         sc.m_ops.push_back( re );
         sc.m_markers.push_back( Marker{ static_cast<double>( redStart ) * Bar, "Reduction" } );
         sc.m_markers.push_back( Marker{ static_cast<double>( redReturn ) * Bar, "Return" } );
-        // The swell of noise over the last 8 or 16 bars before the return (the cut bar excepted).
-        const int swell = std::min( redLen, redLen >= 16 ? 16 : 8 );
-        const int from = redReturn - swell;
-        for ( int bar = from; bar < redReturn - ( redCut ? 1 : 0 ); ++bar )
+        const auto strike = [&]( double beat, float velocity )
         {
             NoteEvent n;
-            n.m_beat = static_cast<double>( bar ) * Bar;
-            n.m_length = 4.0;
-            n.m_part = percPart( 11 );
-            n.m_pitch = 49;
-            n.m_velocity = 0.9f;
+            n.m_beat = beat;
+            n.m_velocity = velocity;
             sc.m_notes.push_back( n );
+        };
+        const double line = static_cast<double>( redReturn ) * Bar;
+        const int    early = redLen >= 16 ? 8 : 4;   // the trick's bars before the return
+        if ( wayBack == ReturnE::TRICK ) strike( line - early * Bar, 1.0f );
+        if ( wayBack == ReturnE::ROLL )
+            for ( double beat = -4.0; beat < 0.0; beat += beat < -2.0 ? 0.5 : 0.25 )
+                strike( line + beat, static_cast<float>( 0.55 + 0.1 * ( beat + 4.0 ) ) );
+        if ( wayBack == ReturnE::THIN )
+        {
+            const int groupCut = pid( ModuleE::MIX, 0, mix::LOW_CUT );
+            sc.m_gestures.push_back( knobs.ramp( groupCut, static_cast<double>( redStart ) * Bar,
+                                                 static_cast<double>( redLen ) * Bar, 20.0f,
+                                                 redLen >= 16 ? 1200.0f : 700.0f, GestureShapeE::LINEAR, 1 ) );
+            sc.m_gestures.push_back( knobs.home( groupCut, line ) );
         }
-        sc.m_gestures.push_back( knobs.ramp( noiseLevel, static_cast<double>( from ) * Bar,
-                                             static_cast<double>( swell - 1 ) * Bar, -36.0f, -12.0f,
-                                             GestureShapeE::EASE_IN, 0 ) );
-        sc.m_gestures.push_back( knobs.ramp( noiseCut, static_cast<double>( from ) * Bar,
-                                             static_cast<double>( swell - 1 ) * Bar, 600.0f, 6000.0f,
-                                             GestureShapeE::EASE_IN, 1 ) );
-        sc.m_gestures.push_back( knobs.home( noiseLevel, static_cast<double>( redReturn ) * Bar ) );
-        sc.m_gestures.push_back( knobs.home( noiseCut, static_cast<double>( redReturn ) * Bar ) );
+        // The swell of noise over the last 8 or 16 bars before the return (the cut bar excepted); after a trick it has the
+        // bars behind it.
+        const int swell = wayBack == ReturnE::TRICK ? early : std::min( redLen, redLen >= 16 ? 16 : 8 );
+        const int from = redReturn - swell;
+        if ( wayBack == ReturnE::SWELL || wayBack == ReturnE::TRICK )
+        {
+            for ( int bar = from; bar < redReturn - ( redCut ? 1 : 0 ); ++bar )
+            {
+                NoteEvent n;
+                n.m_beat = static_cast<double>( bar ) * Bar;
+                n.m_length = 4.0;
+                n.m_part = percPart( 11 );
+                n.m_pitch = 49;
+                n.m_velocity = 0.9f;
+                sc.m_notes.push_back( n );
+            }
+            sc.m_gestures.push_back( knobs.ramp( noiseLevel, static_cast<double>( from ) * Bar,
+                                                 static_cast<double>( swell - 1 ) * Bar, -36.0f, -12.0f,
+                                                 GestureShapeE::EASE_IN, 0 ) );
+            sc.m_gestures.push_back( knobs.ramp( noiseCut, static_cast<double>( from ) * Bar,
+                                                 static_cast<double>( swell - 1 ) * Bar, 600.0f, 6000.0f,
+                                                 GestureShapeE::EASE_IN, 1 ) );
+            sc.m_gestures.push_back( knobs.home( noiseLevel, line ) );
+            sc.m_gestures.push_back( knobs.home( noiseCut, line ) );
+        }
+        moments.emplace_back( redStart, std::string( ReturnTexts[static_cast<int>( wayBack )] ) + fmtBars( redLen ) );
         // The cloud of the ping's and the chord's last seconds rises through a reduction of eight bars or more.
         const int cloudLevel = pid( ModuleE::CLOUD, 0, cloud::LEVEL );
         if ( redLen >= 8 && ( ( has( LayerIdE::PING ) && entryBar[L( LayerIdE::PING )] < redStart ) ||
@@ -2157,6 +2219,7 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         {
             t.m_reductions.push_back( redStart );
             t.m_returns.push_back( redReturn );
+            t.m_returnWays.push_back( static_cast<int>( wayBack ) );
         }
         t.m_peakBar = peakBlock * 32;
         t.m_camelot = monotonic ? std::string( "monotonic" ) : camelotOf( key );

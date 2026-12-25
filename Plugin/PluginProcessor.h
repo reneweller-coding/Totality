@@ -53,6 +53,7 @@
 #include <juce_audio_utils/juce_audio_utils.h>
 #include <array>
 #include <atomic>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -306,14 +307,34 @@ public:
      *        (15.10.2026: a preset of the player's own, a value typed into the command palette).
      * @param[in] what    the undo step's name
      * @param[in] values  the knobs: store id and real value
+     * @param[in] level   for a preset, the level knob its loudness trim corrects (levelOf); -1 for none
+     * @param[in] trim    the trim in dB, NaN for the one that plays
      */
-    void applyKnobs( const juce::String &what, const std::vector<std::pair<int, float>> &values );
+    void applyKnobs( const juce::String &what, const std::vector<std::pair<int, float>> &values, int level = -1,
+                     float trim = std::numeric_limits<float>::quiet_NaN() );
+    /**
+     * @brief The level knob a preset of @p m corrects by its loudness trim (presetLevel).
+     * @param[in] m         the synth
+     * @param[in] instance  its instance
+     * @return the parameter id, -1 for a module without presets
+     */
+    int levelOf( tot::ModuleE m, int instance ) const;
+    /**
+     * @brief The loudness trim instance @p instance of @p m is heard with: that of a preset put on by hand, else that of
+     *        the track's own.
+     * @param[in] m         the synth
+     * @param[in] instance  its instance
+     * @return the trim in dB
+     */
+    float trimHeard( tot::ModuleE m, int instance ) const;
     /**
      * @brief Plays @p values (store id, real value) while a preset is listened to in the browser -- in the store only: no
      *        undo step, nothing to the host --; endPreview() takes them back.
      * @param[in] values  the knobs: store id and real value
+     * @param[in] level   the level knob the preset's loudness trim corrects (levelOf), -1 for none
+     * @param[in] trim    the trim in dB, NaN for the one that plays
      */
-    void previewKnobs( const std::vector<std::pair<int, float>> &values );
+    void previewKnobs( const std::vector<std::pair<int, float>> &values, int level, float trim );
     /** @brief Back to the knobs as they were before previewKnobs (nothing when no preview plays). */
     void endPreview();
     /**
@@ -499,6 +520,11 @@ public:
      * @return the engine's parameters
      */
     tot::ParamStore &store() { return m_engine.params(); }
+    /**
+     * @brief The parameters (read only).
+     * @return the parameters
+     */
+    const tot::ParamStore &store() const { return m_engine.params(); }
     /**
      * @brief The host parameter of store id @p id, or null.
      * @param[in] id  the store id
@@ -853,6 +879,8 @@ private:
     frame::UndoHistory m_history;                        ///< undo and redo (message thread)
     bool               m_restoring = false;              ///< an undo or the headset moves knobs: no step of their own
     std::vector<std::pair<int, float>> m_previewSaved;   ///< the knobs a preview replaced (store id, real value)
+    int   m_previewLevel = -1;                           ///< the level knob whose trim a preview replaced, -1: none
+    float m_previewTrim = std::numeric_limits<float>::quiet_NaN();   ///< the trim it replaced (Engine::presetTrim)
     frame::Headset                     m_headset;        ///< the Quest's hands (message thread)
     juce::TimedCallback m_headsetTick{ [this] { pollHeadset(); } };   ///< polls the headset 30 times a second
 };

@@ -21,6 +21,42 @@ aus einer zitierten Quelle, **[A]** daraus abgeleitet, **[I]** inferiert und zu 
 wird, ist [I], bis es gemessen ist.
 
 
+## Mehr Klänge, fünf Wege zurück zur Kick, der Ausgleich beim Klang (25.12.2026)
+
+Nutzer: „Bitte generiere für die internen Synth der verschiedenen Genre-Generatoren … noch deutlich mehr, jeweils den an die
+Genres angepasste Presets, so dass wird dort deutlich mehr Vielfalt bekommen. … Studiere die SOTA-Literatur zur
+Song-Generierung … und passe die Generatoren an die Ergebnisse an“.
+- **151 neue Gruppen** (`PresetsMore.cpp`) hinter den alten sechzehn je Bank, zusammen 19 904 Presets: Kick 2048, Rumble
+  1792, Sub 1536, Perkussion 2496, Ping 2048, Bass 2048, 303 2048, Akkord 2048, Bordun 2048, Textur 1792. Ein Index
+  bleibt derselbe Klang. Gemessen mit `Tools/presets/variety.py` (Terzband-Spektrum und Bewegung je Preset): In allen
+  zehn Bänken liegen die neuen Gruppen im Median weiter vom nächsten alten Preset als die alten Gruppen voneinander.
+- **Bordun und Textur können mehr**, denn aus zwei Sägen mit Tiefpass und aus Knistern, Brummen und Rauschen kommt auch
+  mit tausend Presets immer derselbe Klang. Bordun: `drone.wave` (Sägen, Puls mit atmender Breite, acht Zugriegel mit
+  einem Formanten, FM, auf der Note klingendes Rauschen), `colour`, `octave_mix` und eine Barber Pole
+  (`fx/BarberPole.h`: 2 ms später und um Bruchteile eines Hertz verschoben, die Kerben wandern endlos; das
+  90-Grad-Netz stammt aus Phosphene). Textur: Wind, Regen, Flüstern und die Auslaufrille (dieselben Knackser an denselben
+  Stellen jedes Takts). Alle stehen auf 0 oder „Saws“, die alten Presets klingen wie vorher. `testDrone`.
+- **Jedes Preset gleich laut** (`PresetTrims.inl`, `testPresetTrims`; `TOT_BANK_TRIMS=<Datei>` misst neu, `TOT_BANK_ONLY`,
+  `_FROM`, `_STEP` nur einen Teil). Der Ausgleich steht beim Preset, das Deck rechnet ihn beim Spielen dazu
+  (`Deck::played`); der Regler bleibt, wo Mischung oder Hand ihn hinstellen. Ein von Hand gewähltes Preset bringt seinen
+  eigenen mit (`Engine::setPresetTrim`).
+- **Ein Fehler seit Phase 13:** Was der Archetyp anhebt (Perkussion, Akkord, 303, Ping), rechnete der Komponist auf den
+  Knopf, wie er steht; im Plugin steht dort der letzte Track. Nach elf Tracks lag die Perkussion 13 dB zu hoch. Die
+  Anhebung beginnt jetzt beim Standard des Knopfs. `testComposeAgain` komponiert zehn Tracks von frischen Knöpfen und von
+  denen des Vorgängers: gleiche Sätze. Derselbe Test fand, dass auch blieb, was ein Stil gesetzt hatte und der nächste
+  nicht erwähnt (Echozeit, Drive, Breite …): Jeder verwaltete Knopf, der nicht zu einem Klang gehört, beginnt jetzt bei
+  seinem Standard.
+- **Fünf Wege zurück zur Kick** (`ReturnE`, Composer.cpp; nach Iler 2011 über die Wege in eine Ankunft): der
+  Rauschanstieg wie bisher; unangekündigt; die ganze Gruppe wird über die Reduktion hinweg dünner, bis nur die Höhen
+  bleiben; die Kick rollt über den letzten Takt; oder ein Schlag kommt vier oder acht Takte zu früh und dann nichts. Wie
+  oft, sagt der Stil: Dub kommt meist ohne Ankündigung oder dünnt aus, Raw rollt. Die Gewichte sind ein Urteil, keine
+  Messung.
+- **Was sonst bleibt, wie es ist, und warum.** Totality wiederholt sich mehr als die anderen Generatoren (neue viertaktige
+  Phrasen: Akkord und Figur 3 bis 6 %, Bass 11 %). Das ist hier der Stil: Die Vorbilder messen eine Ähnlichkeit von Takt zu
+  Takt von 0,87 bis 0,955 (2.2, 2.9), und die Literatur zu loop-basierter Musik beschreibt die Form als Frage, welche
+  Schicht wann klingt (López-Serrano u. a. 2016). Quellen: `docs/research/Form-und-Literatur-2026-12-25.md`.
+
+
 ## Totality Sets, die Render-App der Familie (16.10.2026, 1.4.0)
 
 Nutzer (in Empyrean, nach Empyrean Journeys): „Können wir solche ein Zusatz-Progrämmchen auch für die anderen
@@ -889,7 +925,7 @@ p 0,04, nur an einer 32-Takt-Grenze nach einem Übergang ohne Tonales.
 ### 2.7 Form (Dok. 5, 8.5)
 
 Track = Intro Body Outro, 192 bis 256 Takte, 6 bis 8 Blöcke zu 32. Body aus 4 bis 6 Blöcken mit je einer Operation;
-Reduktion als KickOut über 4, 8 oder 16 Takte mit optionalem Swell und Rückkehr; Ereignisse alle 8 oder 16 Takte
+Reduktion als KickOut über 4, 8 oder 16 Takte und Rückkehr auf einem von fünf Wegen (seit 25.12.2026, `ReturnE`); Ereignisse alle 8 oder 16 Takte
 (Mute-One-Hit, One-Bar-Dropout, Delay-Throw, seltenes Fill); Automation auf drei Zeitskalen (Mikro 4 bis 8 Takte, Meso
 16 bis 32 Takte blockbündig, Makro über den ganzen Track). Neu: der dritte Formtyp **Endless** (Erg. 8), 7.2.
 

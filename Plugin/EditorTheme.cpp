@@ -100,13 +100,15 @@ const std::vector<GroupSpec> &layoutOf( tot::ModuleE m )
         { "Sends", F::SPACE, { "dub_send", "plate_send" } },
     };
     static const std::vector<GroupSpec> drone = {
-        { "Drone", F::SOURCE, { "*level", "octave", "detune" } },
+        { "Drone", F::SOURCE, { "*level", "~wave", "*colour", "octave", "octave_mix", "detune" } },
         { "Filter", F::FILTER, { "*cutoff", "resonance", "sweep", "sweep_bars" } },
         { "Envelope", F::ENVELOPE, { "attack", "release" } },
+        { "Barber Pole", F::MOTION, { "barber", "barber_rate" } },
         { "Sends", F::SPACE, { "plate_send", "room_send" } },
     };
     static const std::vector<GroupSpec> texture = {
         { "Texture", F::SOURCE, { "*level", "crackle", "hum", "hum_hz", "erosion", "width" } },
+        { "Weather and Voices", F::MOTION, { "wind", "rain", "locked", "whisper" } },
     };
     static const std::vector<GroupSpec> dub = {
         { "Tape Echo",

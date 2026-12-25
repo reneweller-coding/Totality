@@ -339,10 +339,26 @@ void TotalityProcessor::applyPreset( ModuleE m, int instance, int index )
         p->endChangeGesture();
     }
     m_restoring = false;
+    m_engine.setPresetTrim( levelOf( m, instance ), list[static_cast<size_t>( index )].m_trimDb );
     endStep();
 }
 
-void TotalityProcessor::applyKnobs( const juce::String &what, const std::vector<std::pair<int, float>> &values )
+int TotalityProcessor::levelOf( ModuleE m, int instance ) const
+{
+    const int level = presetLevel( m );
+    return level < 0 ? -1 : store().id( m, instance, level );
+}
+
+float TotalityProcessor::trimHeard( ModuleE m, int instance ) const
+{
+    const float hand = m_engine.presetTrim( levelOf( m, instance ) );
+    if ( !std::isnan( hand ) ) return hand;
+    const int k = composedPreset( m, instance );
+    return k >= 0 ? factoryPresets( m )[static_cast<size_t>( k )].m_trimDb : 0.0f;
+}
+
+void TotalityProcessor::applyKnobs( const juce::String &what, const std::vector<std::pair<int, float>> &values,
+                                    int level, float trim )
 {
     endPreview();
     beginStep( what );
@@ -356,12 +372,16 @@ void TotalityProcessor::applyKnobs( const juce::String &what, const std::vector<
         p->endChangeGesture();
     }
     m_restoring = false;
+    m_engine.setPresetTrim( level, trim );
     endStep();
 }
 
-void TotalityProcessor::previewKnobs( const std::vector<std::pair<int, float>> &values )
+void TotalityProcessor::previewKnobs( const std::vector<std::pair<int, float>> &values, int level, float trim )
 {
     endPreview();
+    m_previewLevel = level;
+    m_previewTrim = m_engine.presetTrim( level );
+    m_engine.setPresetTrim( level, trim );
     for ( const auto &[id, v] : values )
     {
         if ( id < 0 || id >= store().count() ) continue;
@@ -372,6 +392,8 @@ void TotalityProcessor::previewKnobs( const std::vector<std::pair<int, float>> &
 
 void TotalityProcessor::endPreview()
 {
+    if ( m_previewLevel >= 0 ) m_engine.setPresetTrim( m_previewLevel, m_previewTrim );
+    m_previewLevel = -1;
     for ( const auto &[id, v] : m_previewSaved ) store().set( id, v );
     m_previewSaved.clear();
 }
@@ -1493,6 +1515,11 @@ juce::String TotalityProcessor::extraState() const
     t << "seed=" << juce::String( static_cast<juce::int64>( m_seed ) ) << "\nmix=" << juce::String( m_mixMinutes )
       << "\nrerolls=";
     for ( const auto &r : m_curation.m_rerolls ) t << r.first << ":" << r.second << ";";
+    // The loudness of the presets put on by hand (Engine::setPresetTrim): undone with their knobs.
+    t << "\ntrims=";
+    for ( int id = 0; id < store().count(); ++id )
+        if ( const float trim = m_engine.presetTrim( id ); !std::isnan( trim ) )
+            t << juce::String( store().key( id ) ) << ":" << juce::String( trim, 1 ) << ";";
     return t;
 }
 
@@ -1525,6 +1552,16 @@ void TotalityProcessor::applyExtra( const juce::String &text )
                             item.fromLastOccurrenceOf( ":", false, false ).getIntValue();
                 again = again || c.m_rerolls != m_curation.m_rerolls;
                 m_curation = c;
+            }
+            else if ( k == "trims" )
+            {
+                for ( int id = 0; id < store().count(); ++id )
+                    m_engine.setPresetTrim( id, std::numeric_limits<float>::quiet_NaN() );
+                for ( const juce::String &item : juce::StringArray::fromTokens( v, ";", "" ) )
+                    if ( item.contains( ":" ) )
+                        m_engine.setPresetTrim(
+                            store().find( item.upToLastOccurrenceOf( ":", false, false ).toStdString() ),
+                            item.fromLastOccurrenceOf( ":", false, false ).getFloatValue() );
             }
         }
     }
@@ -1601,7 +1638,7 @@ float TotalityProcessor::playedNormalised( int id ) const
     const ParamStore &s = m_engine.params();
     if ( id < 0 || id >= s.count() ) return std::numeric_limits<float>::quiet_NaN();
     const int   lead = std::clamp( m_engine.leadDeck(), 0, Decks - 1 );
-    const float v = m_engine.deck( lead ).played( id ), k = s.get( id );
+    const float v = m_engine.deck( lead ).moved( id ), k = s.get( id );
     if ( std::fabs( s.toNormalised( id, v ) - s.toNormalised( id, k ) ) < 1.0e-4f )
         return std::numeric_limits<float>::quiet_NaN();
     return s.toNormalised( id, v );

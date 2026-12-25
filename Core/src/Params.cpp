@@ -48,6 +48,8 @@ const char *const FilterModelNames[] = {
     "Moog Ladder",        "Prophet (SSM2040)", "Juno (IR3109)", "Oberheim SEM", "Xpander",
     "Diode Ladder (303)", "Korg35 (MS-20)",    "Polivoks",      "EDP Wasp",     "Comb"
 };
+/** drone.wave, by DroneWaveE */
+const char *const DroneWaveNames[] = { "Saws", "Pulse", "Organ", "FM", "Breath" };
 const char *const BandModeNames[] = { "Band Pass", "High Pass" };   ///< chord.band_mode: the bus's band or high pass
 const char *const EchoTimeNames[] = { "1/16", "1/8", "3/16", "1/4", "3/8", "1/2" };   ///< the echo times, in notes
 
@@ -310,6 +312,12 @@ const ParamDesc DroneParams[drone::COUNT] = {
     // A sustained voice fills the room's FDN far more than a hit: with the room's +22 dB (fitted on the hats, the perc and
     // the ping, Engine) a send of 0.2 put the room 6 dB over the drone itself (a set, 27.09.2026). 0.02: 14 dB under it.
     { "room_send", "Room Send", "", 0.0f, 1.0f, 0.02f, CurveE::LINEAR },
+    // 25.12.2026: two saws and a low pass are one sound; five kinds of tone and an endless comb are many.
+    { "wave", "Wave", "", 0.0f, 4.0f, 0.0f, CurveE::CHOICE, DroneWaveNames },
+    { "colour", "Colour", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },
+    { "octave_mix", "Octave Mix", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "barber", "Barber Pole", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "barber_rate", "Barber Rate", "Hz", -1.0f, 1.0f, 0.1f, CurveE::LINEAR },
 };
 
 /** The texture (Dok. 8.4: vinyl crackle, mains hum, noise erosion at -20 to -30 dB). */
@@ -320,6 +328,11 @@ const ParamDesc TextureParams[texture::COUNT] = {
     { "hum_hz", "Hum Freq", "Hz", 40.0f, 70.0f, 50.0f, CurveE::LINEAR },
     { "erosion", "Erosion", "", 0.0f, 1.0f, 0.4f, CurveE::LINEAR },
     { "width", "Width", "", 0.0f, 1.0f, 0.8f, CurveE::LINEAR },
+    // 25.12.2026: four more things a room and a record leave on the tape.
+    { "wind", "Wind", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "rain", "Rain", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "locked", "Locked Groove", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "whisper", "Whispers", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
 };
 
 /**
