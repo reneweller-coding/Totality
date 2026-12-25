@@ -3430,16 +3430,17 @@ std::vector<double> soundFeatures( const std::vector<float> &sound )
  * The presets' loudness (25.12.2026; PresetTrims.inl): a sample of every engine's presets (every 96th, a different one per
  * engine) through the engine -- finite, audible, and with its trim as loud as the engine's default sound, a percussion
  * preset as that of its own lane. With TOT_BANK_TRIMS=\<file\> every preset is played and the table written there: the
- * default's loudness less the preset's, at most 12 dB. TOT_BANK_ONLY=\<index\> measures one engine of Banks and keeps the
- * others' trims, TOT_BANK_FROM=\<index\> the presets from that one on, TOT_BANK_TO=\<index\> those before it,
- * TOT_BANK_STEP=\<n\> every n-th, and TOT_BANK_FEATURES=\<file\> writes what each one sounds like
+ * default's loudness less the preset's, at most 24 dB (12 left 155 presets too soft or too loud).
+ * TOT_BANK_ONLY=\<index\> measures one engine of Banks and keeps the others' trims, TOT_BANK_FROM=\<index\> the presets
+ * from that one on, TOT_BANK_TO=\<index\> those before it, TOT_BANK_STEP=\<n\> every n-th, TOT_BANK_ABOVE=\<dB\> those
+ * whose trim is that large, and TOT_BANK_FEATURES=\<file\> writes what each one sounds like
  * (Tools/presets/variety.py).
  */
 void testPresetTrims()
 {
     section( "the presets' loudness" );
     const DenormalGuard guard;
-    constexpr double    Most = 12.0;   // the largest trim, dB
+    constexpr double    Most = 24.0;   // the largest trim, dB
     auto                number = []( const char *name, int otherwise )
     {
         const char *v = std::getenv( name );
@@ -3449,7 +3450,8 @@ void testPresetTrims()
     const bool  all = path != nullptr && path[0] != 0;
     const int   only = all ? number( "TOT_BANK_ONLY", -1 ) : -1, from = all ? number( "TOT_BANK_FROM", 0 ) : 0,
                 step = all ? std::max( 1, number( "TOT_BANK_STEP", 1 ) ) : 96,
-                to = all ? number( "TOT_BANK_TO", 1 << 20 ) : 1 << 20;
+                to = all ? number( "TOT_BANK_TO", 1 << 20 ) : 1 << 20,
+                above = all ? number( "TOT_BANK_ABOVE", 0 ) : 0;
     struct Job
     {
         int                 m_bank, m_preset, m_lane;
@@ -3467,7 +3469,8 @@ void testPresetTrims()
         const bool kit = Banks[b] == ModuleE::PERC;
         for ( int l = 0; l < ( kit ? PercLanes : 1 ); ++l ) jobs.push_back( { b, -1, l, 0.0, {} } );
         for ( int i = all ? from : ( b * 11 ) % step; i < std::min( to, static_cast<int>( list.size() ) ); i += step )
-            jobs.push_back( { b, i, kit ? laneOf( &list[static_cast<size_t>( i )] ) : 0, 0.0, {} } );
+            if ( std::fabs( list[static_cast<size_t>( i )].m_trimDb ) > static_cast<float>( above ) - 0.05f )
+                jobs.push_back( { b, i, kit ? laneOf( &list[static_cast<size_t>( i )] ) : 0, 0.0, {} } );
     }
     std::atomic<size_t> next{ 0 };
     auto                work = [&]()
