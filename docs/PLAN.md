@@ -1368,6 +1368,9 @@ Wie in 2.6; dazu das Dissonanz-Budget (b2-Nachbar, Tritonus-Alternation, {0123}-
 Delay-Drift) und die Harmonik-Prüfung von Dok. 8.9 (pc-Set-Kardinalität ≤ 4, Bass ≤ 2, kein Leitton, alles in der
 Tonart) als harte Regel. Jeder Track gibt sein Camelot-Label aus ("A" oder "monotonic").
 
+Seit dem 27.12.2026 stehen die Akkorde auf Wunsch des Nutzers eine Oktave tiefer: Grundton A2 bis G#3 statt A3 bis G#4. Über
+einem Grundton unter C3 wird die Terz zur Dezime, damit die Regel "keine Terz unter 130 Hz" weiter gilt. Der Bordun bleibt.
+
 ### 7.6 Stilprofile
 
 Die vier Profile von 2.8 als Werte mit Namen (designierte Initialisierer wie Ephemeris' `Style.h`), Interpolation

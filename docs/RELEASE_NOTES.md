@@ -2,6 +2,9 @@
 
 ## 1.4.0 (16.10.2026, not released)
 
+**Warmer chords** (27.12.2026). The chords sit an octave lower, on roots from A2 to G#3. Over the lowest roots the third is
+played as a tenth, so no third stands under 130 Hz. The drone stays where it was.
+
 **Nearly twice the sounds** (25.12.2026). 151 new groups across all ten banks, 19 904 presets where there were 10 240:
 kicks from felt to concrete, rumbles that breathe, gallop or growl, wood, bone and wire in the kit, glassy and broken
 pings, reese, organ and rubber basses, 303s from whisper to siren, chords of tape, glass and dust, drones of machines and

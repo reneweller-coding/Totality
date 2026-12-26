@@ -156,11 +156,11 @@ struct RackPlan
     /**
      * @name Phase 3: the harmony (Dok. 8.6, PLAN 7.5)
      * One chord a track (p 0.8): i 0.5, i7 0.3, i add9 0.1, i with the fourth in the bass 0.1, in close position from the
-     * root in 220 .. 415 Hz (thirds over 200 Hz); with p 0.2 a second chord a shuttle away -- bII 0.3, bVII 0.25,
+     * root in 110 .. 208 Hz (27.12.2026; thirds from 130 Hz up, a lower one a tenth); with p 0.2 a second chord a shuttle away -- bII 0.3, bVII 0.25,
      * iv 0.25, bIII 0.2 -- every second or fourth bar, a triad stacked in the scale's thirds (so it stays in the key).
      * Never V-i, never the leading tone, never a major seventh; add9 only where the scale has the ninth.
      * @{ */
-    int      m_chordRoot = 57;                ///< the chord's root note
+    int      m_chordRoot = 45;                ///< the chord's root note
     int      m_chordTones[5] = { 0, 3, 7 };   ///< semitones above the root (the fourth in the bass below it: -7)
     int      m_nChordTones = 3;
     int      m_shuttle = 0;            ///< the second chord's root, semitones from the first (0: none)
