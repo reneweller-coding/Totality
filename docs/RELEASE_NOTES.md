@@ -20,7 +20,8 @@ The drone has a sub now; its wave had a knob before, the sub itself was missing.
 
 **Kicks with more than one beater** (27.12.2026). The kick had one click, a burst of noise. Now there are six -- noise, a
 tick, a crack of three strokes, wood, grit and a snap -- and a damped skin over the body, from a low thud to a high knock.
-Both join after the body and leave its lock to the sub alone.
+Both join after the body and leave its lock to the sub alone. The percussion's presets set the whole drum now -- its source,
+noise, filter, strokes and body -- where they used to turn a few knobs a little and eighty hats were nearly one.
 
 **Rumbles that roll, growl and wander** (27.12.2026). Every rumble was a hall under a low pass. Now the kick may also go into
 an echo on the grid (sixteenths, triplets, dotted ones), the clip may fold into a growl, the low pass may wander, and the

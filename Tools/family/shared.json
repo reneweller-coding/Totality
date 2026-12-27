@@ -11,8 +11,9 @@
  "Core/include/@/Dsp.h": "875944fbae48edbf22bcaba8dc0791f9bda4ca633e348daafb86ad690bea6dd2",
  "Core/include/@/mix/Ducker.h": "6e5b97ed5feb16716d1981b45895c1f322fe7d4c9f8a9f1357404a0fdf7a7576",
  "Core/src/fx/Dynamics.cpp": "55dc6a42ca9e8b8d02dc7a3d03b6a18a5759bff50d8e2d67b6b9ae05b70a0c90",
- "Core/include/@/PresetDraw.h": "242e32cd32569f2eb2ae01342ef0c6ca26e45dbf2dcd5f84ab66cedc08621f7b",
+ "Core/include/@/PresetDraw.h": "c4ac289bc9f29e9ea0b0d036484b1f6eb900956319305ecff6c03dc11af35464",
  "Core/include/@/PresetWaves.h": "0eddea8b9e637d6fb48966e2adcd9926da8afb22502267ff693ad6e1056a9aeb",
+ "Core/include/@/PresetDrums.h": "ad417c22c0f272c0c9444bf378c5d71863ca4ce7b85e6af344d239088aa138b7",
  "Core/include/@/Fft.h": "a62d24f1c363f4db036e8a126be93e91b09f70e8ac4513b6be8d8cc501e598f9",
  "Core/include/@/synth/Filters.h": "b30183ac3d53164d56bcb1a370c5979e998060efdd23f363b6ed3ec61532bfd3",
  "Core/include/@/compose/GestureEngine.h": "32102f8f36a98e53e0ec3408f2018975403ba7caa890c0a775ef0e551937b8c1",
@@ -65,12 +66,12 @@
  "Plugin/UpdateCheck.h": "ae196417b87c2d9cf7bb4fdc10c81ad1c26bcb8c26ed12876e3f5aac7bf35afe",
  "Plugin/UpdateCheck.cpp": "9b0f2207a62f64b4e385ba56d30943ae57ffa9b520b106a0d85c7037bdcd2929",
  "Tests/PresetPool.h": "328ac1eaccefd46609514a9e4bd1b0f16adfa3392a72623be4b7ec0d30eddf9e",
- "Tools/preset_select.py": "75741f8322dc5674b172a910f3387e045ad7b23d0397dd51769a375d3a4ffc5f",
+ "Tools/preset_select.py": "3553c0856a55876259343bf59ff489bdeebdf8ae9fc5f2089bd5cfdba4f53900",
  "Tools/renderapp/Mp3Writer.h": "c18c801f1841951cb7fae1884296b064e5ef7068f4ab3415d3a3a8bbe5f81ca0",
  "Tools/renderapp/Mp3Writer.cpp": "4870ff14a10db655c3c559a4f3152eb4d558da42e8a612144545d760ccadeaf2",
  "Tools/renderapp/RenderKit.h": "0e1374e890bf7bcd77b6954f09c01e1aaff70ef1734e3babe885f9d4769a11f9",
  "Tools/renderapp/RenderKit.cpp": "8d4ad36d9f60bc3a91091276150cf0b7661967672504d262829e4f73b6be1464",
  "Tools/renderapp/RenderWindow.h": "b05ff16de6558574be2e74adf2aefe9b61c90a08b2d9c253724156769f9ed510",
  "Tools/renderapp/RenderWindow.cpp": "effdde47172db4f1331ec485583ee7c4f1868d5e147791a3785c328bcfb55d91",
- "Tools/family/sync_shared.py": "16b35a8cd3b3e2d12331571f8b410b368216b52e07450547c743f00507d49159"
+ "Tools/family/sync_shared.py": "2e1961f53614b239890c3a8f74cfdc60e192266f6dae13c77f28203cd344e634"
 }

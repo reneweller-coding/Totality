@@ -6,6 +6,7 @@
  * @author Rene Weller
  */
 #include "tot/Presets.h"
+#include "tot/PresetDrums.h"
 #include "tot/PresetWaves.h"
 
 #include "PresetGroups.h"
@@ -2058,6 +2059,7 @@ std::vector<std::pair<int, float>> one( ParamStore &store, ModuleE m, const Grou
             break;
         case ModuleE::KICK: widenKick( d ); break;
         case ModuleE::RUMBLE: widenRumble( d ); break;
+        case ModuleE::PERC: widenPerc( d, grp.m_roles ); break;
         case ModuleE::BASS: widenMono( d, MonoKindE::BASS ); break;
         case ModuleE::ACID: widenMono( d, MonoKindE::ACID ); break;
         default: widenAny( store, base, count, [&]( int k ) { return !presetLeaves( m, k ); }, 0.35f, rng ); break;

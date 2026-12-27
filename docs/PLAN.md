@@ -36,6 +36,9 @@ gespielt und gemessen vom Selbsttest (`POOL_FILE`, `Tests/PresetPool.h`), ausgew
 - **Rumble:** Jeder war ein Hall unter einem Tiefpass (Mittel in der Gruppe 0,47). Dazu kamen ein Echo im Raster
   (`echo_time`: Sechzehntel, Triolen, punktierte), eine faltende Verzerrung (`grit`), ein wandernder Tiefpass (`move`) und
   Obertöne des Subs, gleichphasig mit ihm (`harmonic`).
+- **Percussion:** Ein Entwurf dreht nicht mehr nur an den fünf bis acht Reglern seiner Gruppe, sondern an der ganzen
+  Stimme (`PresetDrums.h`, Heimat Parhelion): Klangquelle, Rauschen, Filter, Schläge, Körper. Der kleinste Abstand stieg
+  von 0,16 auf 0,28.
 - `Deck::setAlone` rechnet nur ein Instrument: eine Messung kostet ein Viertel der Zeit.
 
 Gemessen (1,0 = klar verschieden, der Abstand von Säge zu Rechteck durch dasselbe Filter). Die letzten beiden Spalten:
@@ -46,7 +49,7 @@ wie viele Klänge einer Stichprobe (jeder fünfte) voneinander klar verschieden 
 | Kick | 2560 | 2560 | 2048 | 0,31 | 18 von 410 | 71 von 410 |
 | Rumble | 2240 | 2240 | 1792 | 0,29 | 3 von 359 | 48 von 359 |
 | Sub | 1920 | 1920 | 1536 | 0,07 | 8 von 308 | 18 von 308 |
-| Perc | 3120 | 3113 | 2496 | 0,16 | 110 von 500 | 217 von 500 |
+| Perc | 3120 | 3120 | 2496 | 0,28 | 110 von 500 | 265 von 500 |
 | Ping | 3600 | 2925 | 2048 | 0,42 | 124 von 410 | 291 von 410 |
 | Bass | 2560 | 2550 | 2048 | 0,40 | 31 von 410 | 112 von 410 |
 | Acid | 5200 | 3667 | 2048 | 0,45 | 24 von 410 | 223 von 410 |
