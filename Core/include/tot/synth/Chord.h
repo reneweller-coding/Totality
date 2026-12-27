@@ -14,11 +14,19 @@
  * The echo, the springs and the plate follow on the sends (Dub.h). Every modulation's phase comes from the absolute
  * sample the engine passes, and the bus's coefficients change on an absolute raster of 16 samples: a bar alone sounds as
  * the bar in sequence.
+ *
+ * **Beyond the recipe** (27.12.2026; two saws in a band around 380 Hz made two thousand presets one chord): a pulse whose width
+ * breathes, any wavetable and a second oscillator (WaveSource.h), a sub, noise, the circuit filters with an envelope of their
+ * own, the bus without its band (Open), and behind it the second body and the motion of PadLayer.h: stabs, organs, string
+ * machines and the long pads of the deep records.
  * @author Rene Weller
  */
 #pragma once
 #include "tot/Dsp.h"
+#include "tot/synth/Filters.h"
 #include "tot/synth/Oscillator.h"
+#include "tot/synth/PadLayer.h"
+#include "tot/synth/WaveSource.h"
 #include <cstdint>
 
 namespace tot
@@ -76,8 +84,16 @@ private:
         float        m_vel = 1.0f;       ///< the note's velocity
         Svf          m_lpA;              ///< saw a's low pass
         Svf          m_lpB;              ///< saw b's low pass
+        WaveSource   m_wave[2];          ///< the wavetables per side
+        FilterLane   m_lane[2];          ///< a circuit filter's nodes per side
+        Envelope     m_filt;             ///< the filter's own envelope (Filter Link off)
+        double       m_subPhase = 0.0;   ///< the sub's phase, cycles
+        double       m_subStep = 0.0;    ///< its step
+        double       m_hz = 110.0;       ///< its frequency
+        float        m_g = 0.1f;         ///< the circuit filter's coefficient
         uint32_t     m_age = 0;          ///< when it started, in notes (the oldest is taken)
         uint32_t     m_n = 0;            ///< samples since it started
+        Rng          m_rng;              ///< its noise
     };
     /**
      * @brief Sets the bus's band pass and the dip for the absolute sample @p sample (the sweep's phase).
@@ -107,7 +123,20 @@ private:
     double m_phaserRate = 0.5;    ///< the phaser's rate, Hz
     double m_fenvDecay = 0.999;   ///< the filter envelope's decay per sample
     int    m_octave = 0;          ///< octaves the notes are moved by
-    bool   m_highPass = false;    ///< a high pass on the bus instead of the band pass
+    int          m_band = 0;            ///< the bus: 0 a band pass, 1 a high pass, 2 open
+    float        m_wave = 0.0f;         ///< 0 saw .. 1 pulse
+    float        m_pw = 0.5f;           ///< the pulse's width
+    float        m_pwm = 0.0f;          ///< how far it breathes
+    double       m_pwmRate = 0.4;       ///< how fast, Hz
+    float        m_sub = 0.0f;          ///< the sub's level
+    float        m_noise = 0.0f;        ///< the noise's level
+    int          m_filter = 0;          ///< 0 the two-pole low pass, else a circuit model + 1
+    float        m_filterMode = 0.0f;   ///< its mode
+    float        m_res = 0.0f;          ///< its resonance
+    bool         m_filtLink = true;     ///< the filter follows the amp's decay
+    float        m_filtA = 0.2f, m_filtD = 0.8f, m_filtS = 0.3f;   ///< its own envelope: seconds, seconds, 0..1
+    WaveSettings m_waves;                                          ///< the wavetables
+    PadLayer     m_body;                                           ///< the second body and the motion
     Svf    m_bandL;               ///< the bus's band pass, left
     Svf    m_bandR;               ///< the bus's band pass, right
     Svf    m_dipL;                ///< the dip at 600 Hz, left

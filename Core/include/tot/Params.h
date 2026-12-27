@@ -160,6 +160,10 @@ enum : int
     TOP_DECAY,
     TOP_DRIVE,
     TOP_CUT,
+    CLICK_TYPE,    ///< what strikes (KickClickE, 27.12.2026)
+    KNOCK,         ///< the skin's level
+    KNOCK_HZ,      ///< its pitch
+    KNOCK_DECAY,   ///< its time to -60 dB
     COUNT
 };
 }
@@ -183,6 +187,13 @@ enum : int
     DUCK,
     DUCK_HOLD,
     DUCK_RELEASE,
+    ECHO,        ///< the kick's echoes on the grid into the band, beside the hall (27.12.2026, as those that follow)
+    ECHO_TIME,   ///< ... how far apart: a share of the beat (Rumble::EchoBeats)
+    ECHO_FEEDBACK,   ///< ... how many
+    GRIT,            ///< the clip folds instead of saturating: a growl
+    MOVE,            ///< the low pass wanders, octaves
+    MOVE_RATE,       ///< ... how fast, Hz
+    HARMONIC,        ///< the sub's octave and twelfth, in phase with it: a rumble that is heard on a small speaker
     COUNT
 };
 }
@@ -292,6 +303,46 @@ enum : int
     COUNT
 };
 }
+/** @brief A voice's further oscillators (WaveSource.h, 27.12.2026): the same knobs wherever a synth has them. */
+namespace waves
+{
+enum : int
+{
+    TABLE,        ///< the first oscillator: 0 the synth's own, else a wavetable + 1
+    TABLE_POS,    ///< its place in the table
+    SCAN,         ///< how far the places walk
+    SCAN_HZ,      ///< how fast
+    WAVE2,        ///< the second oscillator: 0 none, else a wavetable + 1
+    POSITION2,    ///< its place
+    OSC2_PITCH,   ///< an octave down, unison, an octave, a twelfth, two octaves up
+    OSC_MIX,      ///< the first alone .. the second alone
+    FM,           ///< the second's phase modulation of the first
+    SUB_WAVE,     ///< the sub: sine, triangle, saw, square
+    COUNT
+};
+}
+
+/** @brief The second body and the motion of a pad (PadLayer.h, 27.12.2026). */
+namespace body
+{
+enum : int
+{
+    TONE,           ///< the second body's spectrum (PadToneNames), 0: none
+    TONE_MIX,       ///< 0 the synth .. 1 the tone
+    TONE_COLOUR,    ///< its dark frame .. its bright one
+    TONE_WALK,      ///< how far the colour walks
+    TONE_RATE,      ///< the walk's rate, Hz
+    DUST,           ///< the tone in grains
+    AIR,            ///< the breath
+    LOW,            ///< a sine an octave under the lowest key
+    MOTION,         ///< PadMotionNames, 0: none
+    MOTION_DEPTH,   ///< 0..1
+    MOTION_RATE,    ///< Hz
+    MOTION_TINT,    ///< 0..1, what it means is the motion's affair
+    COUNT
+};
+}
+
 /**
  * @brief Parameters of a synth voice (modules Bass and Acid, PLAN 5.3): a PolyBLEP oscillator with a sub oscillator, one
  *        of Ephemeris' circuit filters at twice the rate, envelopes, accent and glide, and its strip.
@@ -324,7 +375,15 @@ enum : int
     ROOM_SEND,
     DUCK,
     DUCK_RELEASE,
-    COUNT
+    SUB_MODE,    ///< the sub: an octave down, two octaves, two octaves at 25 % (SubModeNames, the SH-101's; 27.12.2026)
+    NOISE,       ///< the noise's level
+    LFO_RATE,    ///< the free-running LFO, Hz
+    LFO_PITCH,   ///< its depth on the pitch, cents
+    LFO_PWM,     ///< on the pulse's width
+    LFO_FILTER,    ///< on the cutoff, octaves
+    FILTER_MODE,   ///< the filter's mode (the SEM's, the Xpander's; 27.12.2026, down to the waves)
+    WAVES,         ///< the first of the further oscillators' knobs (waves::)
+    COUNT = WAVES + waves::COUNT
 };
 }
 /** @brief Parameters of the dub chord (PLAN 5.6). */
@@ -354,7 +413,22 @@ enum : int
     DIP,
     DUB_SEND,
     PLATE_SEND,
-    COUNT
+    WAVE,                          ///< 0 saw .. 1 pulse (27.12.2026, down to the body)
+    PULSE_WIDTH,                   ///< the pulse's width
+    PWM,                           ///< how far it breathes
+    PWM_RATE,                      ///< how fast, Hz
+    SUB,                           ///< the sub an octave down (its shape: the waves' SUB_WAVE)
+    NOISE,                         ///< the noise's level
+    FILTER,                        ///< the tones' filter: 0 the two-pole low pass, else a circuit model + 1
+    FILTER_MODE,                   ///< its mode (the SEM's, the Xpander's)
+    RESONANCE,                     ///< its resonance, 0 .. 1
+    FILT_LINK,                     ///< the filter follows the amp's decay
+    FILT_ATTACK,                   ///< its own envelope's attack, ms
+    FILT_DECAY,                    ///< ... decay, ms
+    FILT_SUSTAIN,                  ///< ... sustain, 0 .. 1
+    WAVES,                         ///< the first of the further oscillators' knobs (waves::)
+    BODY = WAVES + waves::COUNT,   ///< the first of the second body's (body::)
+    COUNT = BODY + body::COUNT
 };
 }
 /** @brief Parameters of the drone (PLAN 5.7). */
@@ -378,7 +452,12 @@ enum : int
     OCTAVE_MIX,
     BARBER,
     BARBER_RATE,
-    COUNT
+    FILTER,        ///< 0 the two-pole low pass, else a circuit model + 1 (27.12.2026, down to the body)
+    FILTER_MODE,   ///< its mode (the SEM's, the Xpander's)
+    SUB,           ///< an oscillator an octave under the note (27.12.2026: its wave had a knob, it had none)
+    WAVES,         ///< the first of the further oscillators' knobs (waves::)
+    BODY = WAVES + waves::COUNT,   ///< the first of the second body's (body::)
+    COUNT = BODY + body::COUNT
 };
 }
 /** @brief drone.wave: what the drone is made of. */

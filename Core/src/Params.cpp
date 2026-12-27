@@ -6,6 +6,10 @@
  * @author Rene Weller
  */
 #include "tot/Params.h"
+#include "tot/synth/PadLayer.h"
+#include "tot/synth/Wavetable.h"
+#include "tot/synth/KickLayer.h"
+#include <array>
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -50,7 +54,8 @@ const char *const FilterModelNames[] = {
 };
 /** drone.wave, by DroneWaveE */
 const char *const DroneWaveNames[] = { "Saws", "Pulse", "Organ", "FM", "Breath" };
-const char *const BandModeNames[] = { "Band Pass", "High Pass" };   ///< chord.band_mode: the bus's band or high pass
+const char *const BandModeNames[] = { "Band Pass", "High Pass",
+                                      "Open" };   ///< chord.band_mode: the bus's band or high pass
 const char *const EchoTimeNames[] = { "1/16", "1/8", "3/16", "1/4", "3/8", "1/2" };   ///< the echo times, in notes
 
 /**
@@ -121,7 +126,15 @@ const ParamDesc KickParams[kick::COUNT] = {
     { "top_decay", "Top Decay", "ms", 20.0f, 400.0f, 90.0f, CurveE::LOG },
     { "top_drive", "Top Drive", "", 0.0f, 1.0f, 0.60f, CurveE::LINEAR },
     { "top_cut", "Top Cut", "Hz", 150.0f, 2000.0f, 400.0f, CurveE::LOG },
+    { "click_type", "Click Type", "", 0.0f, static_cast<float>( KickClickE::COUNT ) - 1.0f, 0.0f, CurveE::CHOICE,
+      KickClickNames },
+    { "knock", "Skin", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "knock_hz", "Skin Pitch", "Hz", 90.0f, 1600.0f, 320.0f, CurveE::LOG },
+    { "knock_decay", "Skin Decay", "ms", 5.0f, 120.0f, 30.0f, CurveE::LOG },
 };
+
+/** @brief The rumble's echo times (rumble.echo_time, Rumble::EchoBeats). */
+const char *const RumbleEchoNames[] = { "1/16", "1/8 triplet", "1/8", "3/16", "1/4 triplet" };
 
 /**
  * The rumble (PLAN 5.2, Dok. 8.4). The hall 1 to 4 s (TrackSensei 1 to 2 s, Dark Cinematic 3.79 s), a clip of
@@ -136,7 +149,7 @@ const ParamDesc RumbleParams[rumble::COUNT] = {
     { "damping", "Damping", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },
     { "predelay", "Pre-Delay", "ms", 0.0f, 60.0f, 0.0f, CurveE::LINEAR },
     { "drive", "Drive", "dB", 0.0f, 18.0f, 6.0f, CurveE::LINEAR },
-    { "ratio", "Low Pass", "x f0", 1.5f, 6.0f, 3.0f, CurveE::LOG },
+    { "ratio", "Low Pass", "x f0", 1.5f, 12.0f, 3.0f, CurveE::LOG },
     { "resonance", "Resonance", "", 0.0f, 1.0f, 0.15f, CurveE::LINEAR },
     { "sub", "Sub", "dB", -60.0f, 6.0f, 0.0f,
       CurveE::LINEAR },   // -60: off; 0 dB since the reference measurement (sub share)
@@ -145,6 +158,13 @@ const ParamDesc RumbleParams[rumble::COUNT] = {
     { "duck", "Duck", "dB", 0.0f, 24.0f, 7.0f, CurveE::LINEAR },
     { "duck_hold", "Duck Hold", "ms", 0.0f, 250.0f, 80.0f, CurveE::LINEAR },
     { "duck_release", "Duck Release", "ms", 30.0f, 600.0f, 220.0f, CurveE::LOG },
+    { "echo", "Echo", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "echo_time", "Echo Time", "", 0.0f, 4.0f, 0.0f, CurveE::CHOICE, RumbleEchoNames },
+    { "echo_feedback", "Echo Feedback", "", 0.0f, 0.9f, 0.4f, CurveE::LINEAR },
+    { "grit", "Grit", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "move", "Movement", "oct", 0.0f, 2.0f, 0.0f, CurveE::LINEAR },
+    { "move_rate", "Movement Rate", "Hz", 0.02f, 4.0f, 0.13f, CurveE::LOG },
+    { "harmonic", "Sub Harmonics", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
 };
 
 /** The sub bass (PLAN 5.3): a sine, a low pass at 80 to 120 Hz, the kick's phase, a duck of 6 to 12 dB. */
@@ -235,6 +255,59 @@ const ParamDesc MasterParams[master::COUNT] = {
     { "balance", "Balance", "", 0.0f, 1.0f, 1.0f, CurveE::LINEAR },   // 21.10.2026: the tonal balance toward them
 };
 
+/** @brief Oscillator 2's wave: none, or any table. */
+const std::array<const char *, WavetableCount + 1> SecondWaveNames = []()
+{
+    std::array<const char *, WavetableCount + 1> names{};
+    names[0] = "Off";
+    for ( size_t i = 0; i < static_cast<size_t>( WavetableCount ); ++i ) names[i + 1] = WavetableNames[i];
+    return names;
+}();
+const char *const SecondPitchNames[] = { "-1 Octave", "Unison", "+1 Octave", "+1 Octave + Fifth", "+2 Octaves" };
+const char *const SubWaveNames[] = { "Sine", "Triangle", "Saw", "Square" };
+/** @brief A voice's further oscillators (waves::, WaveSource.h). */
+#define TOT_WAVES()                                                                                                    \
+    { "table", "Wavetable", "", 0.0f, static_cast<float>( WavetableCount ), 0.0f, CurveE::CHOICE, VoiceTableNames },   \
+        { "table_pos", "Table Position", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },                                       \
+        { "scan", "Table Walk", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },                                                \
+        { "scan_hz", "Table Walk Rate", "Hz", 0.01f, 8.0f, 0.1f, CurveE::LOG },                                        \
+        { "wave2",        "Osc 2 Wave",          "", 0.0f, static_cast<float>( WavetableCount ), 0.0f,                 \
+          CurveE::CHOICE, SecondWaveNames.data() },                                                                    \
+        { "position2", "Osc 2 Position", "", 0.0f, 1.0f, 0.3f, CurveE::LINEAR },                                       \
+        { "osc2_pitch", "Osc 2 Pitch", "", 0.0f, 4.0f, 1.0f, CurveE::CHOICE, SecondPitchNames },                       \
+        { "osc_mix", "Osc Mix", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },                                                \
+        { "osc_fm", "FM 2 to 1", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },                                               \
+    {                                                                                                                  \
+        "sub_wave", "Sub Wave", "", 0.0f, 3.0f, 3.0f, CurveE::CHOICE, SubWaveNames                                     \
+    }
+/** @brief The second body and the motion (body::, PadLayer.h). */
+#define TOT_BODY()                                                                                                     \
+    { "tone", "Second Body", "", 0.0f, static_cast<float>( PadToneCount - 1 ), 0.0f, CurveE::CHOICE, PadToneNames },   \
+        { "tone_mix", "Body Mix", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },                                              \
+        { "tone_colour", "Body Colour", "", 0.0f, 1.0f, 0.4f, CurveE::LINEAR },                                        \
+        { "tone_walk", "Body Walk", "", 0.0f, 1.0f, 0.4f, CurveE::LINEAR },                                            \
+        { "tone_rate", "Body Walk Rate", "Hz", 0.01f, 2.0f, 0.06f, CurveE::LOG },                                      \
+        { "dust", "Dust", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },                                                      \
+        { "air", "Air", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },                                                        \
+        { "low", "Low", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR }, { "motion",                                            \
+                                                                  "Motion",                                            \
+                                                                  "",                                                  \
+                                                                  0.0f,                                                \
+                                                                  static_cast<float>( PadMotionCount - 1 ),            \
+                                                                  0.0f,                                                \
+                                                                  CurveE::CHOICE,                                      \
+                                                                  PadMotionNames },                                    \
+        { "motion_depth", "Motion Depth", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },                                      \
+        { "motion_rate", "Motion Rate", "Hz", 0.02f, 8.0f, 0.2f, CurveE::LOG },                                        \
+    {                                                                                                                  \
+        "motion_tint", "Motion Tint", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR                                             \
+    }
+/** @brief The chord's and the drone's filter: the two-pole low pass, or a circuit. */
+const char *const ToneFilterNames[] = { "Two Poles",    "Moog Ladder", "Prophet (SSM2040)",  "Juno (IR3109)",
+                                        "Oberheim SEM", "Xpander",     "Diode Ladder (303)", "Korg35 (MS-20)",
+                                        "Polivoks",     "EDP Wasp" };
+const char *const SubModeNames[] = { "-1 Oct", "-2 Oct", "-2 Oct 25%" };
+
 /**
  * A synth voice (PLAN 5.3). The defaults are the bass's (Dok. 8.4: saw or square in the SH-101/303 idiom, the SH-101's
  * IR3109 cascade, high pass 65 Hz, low pass 350 Hz, release about 300 ms, a duck of 6 to 12 dB); the 303 line's differ
@@ -265,6 +338,14 @@ const ParamDesc SynthParams[synth::COUNT] = {
     { "room_send", "Room Send", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
     { "duck", "Duck", "dB", 0.0f, 24.0f, 8.0f, CurveE::LINEAR },
     { "duck_release", "Duck Release", "ms", 30.0f, 600.0f, 200.0f, CurveE::LOG },
+    { "sub_mode", "Sub Mode", "", 0.0f, 2.0f, 0.0f, CurveE::CHOICE, SubModeNames },
+    { "noise", "Noise", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "lfo_rate", "LFO Rate", "Hz", 0.05f, 20.0f, 0.8f, CurveE::LOG },
+    { "lfo_pitch", "LFO Pitch", "ct", 0.0f, 100.0f, 0.0f, CurveE::LINEAR },
+    { "lfo_pwm", "LFO PWM", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "lfo_filter", "LFO Filter", "oct", 0.0f, 3.0f, 0.0f, CurveE::LINEAR },
+    { "filter_mode", "Filter Mode", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    TOT_WAVES(),
 };
 
 /**
@@ -284,7 +365,7 @@ const ParamDesc ChordParams[chord::COUNT] = {
     { "bright", "Brightness", "Hz", 200.0f, 12000.0f, 2500.0f, CurveE::LOG },
     { "env_amount", "Env Amount", "oct", 0.0f, 5.0f, 1.5f, CurveE::LINEAR },
     { "band", "Band", "Hz", 100.0f, 3000.0f, 380.0f, CurveE::LOG },
-    { "band_mode", "Band Mode", "", 0.0f, 1.0f, 0.0f, CurveE::CHOICE, BandModeNames },
+    { "band_mode", "Band Mode", "", 0.0f, 2.0f, 0.0f, CurveE::CHOICE, BandModeNames },
     { "band_q", "Band Q", "", 0.2f, 4.0f, 0.7f, CurveE::LOG },
     { "sweep", "Sweep", "oct", 0.0f, 2.0f, 0.5f, CurveE::LINEAR },
     { "sweep_rate", "Sweep Rate", "Hz", 0.01f, 2.0f, 0.2f, CurveE::LOG },
@@ -295,6 +376,21 @@ const ParamDesc ChordParams[chord::COUNT] = {
     { "dip", "Dip 600 Hz", "dB", -18.0f, 0.0f, -7.0f, CurveE::LINEAR },
     { "dub_send", "Dub Send", "", 0.0f, 1.0f, 0.5f, CurveE::LINEAR },
     { "plate_send", "Plate Send", "", 0.0f, 1.0f, 0.35f, CurveE::LINEAR },
+    { "wave", "Wave", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "pulse_width", "Pulse Width", "", 0.05f, 0.5f, 0.5f, CurveE::LINEAR },
+    { "pwm", "PWM", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "pwm_rate", "PWM Rate", "Hz", 0.02f, 8.0f, 0.4f, CurveE::LOG },
+    { "sub", "Sub", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "noise", "Noise", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "filter", "Filter", "", 0.0f, 9.0f, 0.0f, CurveE::CHOICE, ToneFilterNames },
+    { "filter_mode", "Filter Mode", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "resonance", "Resonance", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "filt_link", "Filter Link", "", 0.0f, 1.0f, 1.0f, CurveE::TOGGLE },
+    { "filt_attack", "Filter Attack", "ms", 0.5f, 8000.0f, 200.0f, CurveE::LOG },
+    { "filt_decay", "Filter Decay", "ms", 5.0f, 8000.0f, 800.0f, CurveE::LOG },
+    { "filt_sustain", "Filter Sustain", "", 0.0f, 1.0f, 0.3f, CurveE::LINEAR },
+    TOT_WAVES(),
+    TOT_BODY(),
 };
 
 /** The drone (PLAN 5.7): two detuned saws on the tonic or fifth above 150 Hz, a slow sweep over 32 bars, long envelopes. */
@@ -318,6 +414,11 @@ const ParamDesc DroneParams[drone::COUNT] = {
     { "octave_mix", "Octave Mix", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
     { "barber", "Barber Pole", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
     { "barber_rate", "Barber Rate", "Hz", -1.0f, 1.0f, 0.1f, CurveE::LINEAR },
+    { "filter", "Filter", "", 0.0f, 9.0f, 0.0f, CurveE::CHOICE, ToneFilterNames },
+    { "filter_mode", "Filter Mode", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    { "sub", "Sub", "", 0.0f, 1.0f, 0.0f, CurveE::LINEAR },
+    TOT_WAVES(),
+    TOT_BODY(),
 };
 
 /** The texture (Dok. 8.4: vinyl crackle, mains hum, noise erosion at -20 to -30 dB). */

@@ -19,6 +19,9 @@ add_library(TotalityCore STATIC
     src/synth/Ping.cpp
     src/synth/Synth.cpp
     src/synth/Chord.cpp
+    src/synth/PadLayer.cpp
+    src/synth/Wavetable.cpp
+    src/synth/WavetableData.cpp
     src/synth/Drone.cpp
     src/fx/TapeEcho.cpp
     src/fx/Spring.cpp

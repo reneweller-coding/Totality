@@ -60,6 +60,14 @@ bool hasPresets( ModuleE module );
  */
 const std::vector<SoundPreset> &factoryPresets( ModuleE module );
 /**
+ * @brief One free draw of a group (27.12.2026): from them Tools/preset_select.py chooses the bank's sounds (PresetPicks.inl).
+ * @param[in] module  the module
+ * @param[in] group   the group
+ * @param[in] draw    the draw's number, or -1 - place: that place of the old grid
+ * @return the preset, without a name and a trim
+ */
+SoundPreset presetCandidate( ModuleE module, int group, int draw );
+/**
  * @brief Whether a preset leaves knob @p k of @p module alone (the mix, the composer's and the pattern's knobs).
  * @param[in] module  the module
  * @param[in] k       the knob's index within the module

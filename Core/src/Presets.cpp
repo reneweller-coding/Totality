@@ -6,6 +6,7 @@
  * @author Rene Weller
  */
 #include "tot/Presets.h"
+#include "tot/PresetWaves.h"
 
 #include "PresetGroups.h"
 #include <algorithm>
@@ -29,6 +30,7 @@ struct Trims
 };
 
 #include "PresetTrims.inl"
+#include "PresetPicks.inl"
 
 /** @brief The engines in the order of the trims' tables. */
 const ModuleE TrimmedModules[] = { ModuleE::KICK, ModuleE::RUMBLE, ModuleE::SUB,   ModuleE::PERC,  ModuleE::PING,
@@ -1912,7 +1914,164 @@ const Engine *engineOf( ModuleE m )
 }
 
 /**
- * @brief The presets of module @p m: per group, the 64 of its adjectives and nouns, their knobs drawn along the axes.
+ * @brief Draws a chord or a stab over its group's sound (PresetWaves.h).
+ * @param[in,out] d      the preset
+ * @param[in]     group  the group's name
+ */
+void widenChord( PresetDraw &d, const std::string &group )
+{
+    auto       is = [&]( const char *word ) { return group.find( word ) != std::string::npos; };
+    const bool held = is( "Pad" ) || is( "Swell" ) || is( "Fog" ) || is( "Haze" ) || is( "Air" ) || is( "Breathing" ) ||
+                      is( "Release" );
+    d.set( "wave", d.chance( 0.4f ) ? 0.0f : ( d.chance( 0.6f ) ? 1.0f : d.rng().uniform() ) );
+    d.set( "pulse_width", d.between( 0.12f, 0.5f ) );
+    d.set( "pwm", d.chance( 0.45f ) ? d.between( 0.3f, 1.0f ) : 0.0f );
+    d.set( "pwm_rate", d.ratio( 0.08f, 1.5f ) );
+    d.set( "sub", d.chance( 0.35f ) ? d.between( 0.2f, 0.8f ) : 0.0f );
+    d.set( "noise", d.chance( 0.15f ) ? d.ratio( 0.03f, 0.3f ) : 0.0f );
+    drawWaves( d, is( "Organ" ) ? 0.75f : 0.5f, 0.55f, 0.6f );
+    if ( d.chance( 0.55f ) ) d.set( "filter", static_cast<float>( d.below( FilterModels - 1 ) ) );
+    d.set( "filter_mode", d.chance( 0.55f ) ? 0.0f : d.rng().uniform() );
+    d.set( "resonance", d.chance( 0.6f ) ? d.between( 0.0f, 0.35f ) : d.between( 0.35f, 0.75f ) );
+    d.scale( "bright", 0.4f, 2.2f );
+    d.scale( "env_amount", 0.4f, 1.8f );
+    d.scale( "detune", 0.4f, 1.2f );
+    d.scale( "decay", 0.5f, 2.0f );
+    d.scale( "release", 0.5f, 1.8f );
+    if ( d.chance( 0.45f ) )
+    {
+        d.set( "filt_link", 0.0f );
+        d.set( "filt_attack", held ? d.ratio( 0.02f, 4.0f ) : d.ratio( 0.001f, 0.08f ) );
+        d.set( "filt_decay", d.ratio( 0.05f, held ? 6.0f : 1.2f ) );
+        d.set( "filt_sustain", d.rng().uniform() );
+    }
+    if ( d.chance( 0.3f ) ) d.set( "phaser", d.between( 0.2f, 0.9f ) );
+    d.set( "phaser_rate", d.ratio( 0.04f, 0.8f ) );
+    if ( held || d.chance( 0.4f ) ) widenBody( d, group, false );
+}
+
+/**
+ * @brief Draws a drone over its group's sound.
+ * @param[in,out] d      the preset
+ * @param[in]     group  the group's name
+ */
+void widenDrone( PresetDraw &d, const std::string &group )
+{
+    if ( d.chance( 0.6f ) ) d.set( "wave", static_cast<float>( d.below( 5 ) ) );
+    d.set( "colour", d.rng().uniform() );
+    d.set( "octave_mix", d.chance( 0.5f ) ? d.between( 0.0f, 0.8f ) : 0.0f );
+    drawWaves( d, 0.5f, 0.55f, 0.55f );
+    if ( d.chance( 0.6f ) ) d.set( "filter", static_cast<float>( d.below( FilterModels - 1 ) ) );
+    d.set( "filter_mode", d.chance( 0.55f ) ? 0.0f : d.rng().uniform() );
+    d.scale( "cutoff", 0.4f, 2.5f );
+    d.set( "resonance", d.get( "resonance" ) + d.between( -0.25f, 0.3f ) );
+    d.set( "sweep", d.chance( 0.3f ) ? 0.0f : d.between( 0.2f, 2.0f ) );
+    if ( d.chance( 0.6f ) && group.find( "Endless" ) == std::string::npos ) d.set( "barber", 0.0f );
+    widenBody( d, group, true );
+}
+
+/**
+ * @brief Draws a rumble: the hall or the echo behind the kick, its filter that wanders, the growl, the sub's overtones.
+ * @param[in,out] d  the preset
+ */
+void widenRumble( PresetDraw &d )
+{
+    d.scale( "split", 0.75f, 1.35f );
+    d.scale( "decay", 0.5f, 2.0f );
+    d.scale( "size", 0.5f, 2.0f );
+    d.set( "damping", d.rng().uniform() );
+    d.set( "predelay", d.chance( 0.5f ) ? 0.0f : d.between( 5.0f, 60.0f ) );
+    d.set( "drive", d.between( 0.0f, 18.0f ) );
+    d.set( "ratio", d.ratio( 1.8f, 11.0f ) );
+    d.set( "resonance", d.chance( 0.5f ) ? d.between( 0.0f, 0.3f ) : d.between( 0.3f, 0.85f ) );
+    d.set( "sub", d.get( "sub" ) + d.between( -10.0f, 3.0f ) );
+    d.scale( "sub_attack", 0.4f, 2.5f );
+    d.scale( "sub_release", 0.4f, 2.0f );
+    if ( d.chance( 0.5f ) )
+    {
+        d.set( "echo", d.chance( 0.4f ) ? 1.0f : d.between( 0.3f, 1.0f ) );
+        d.set( "echo_time", static_cast<float>( d.below( 5 ) ) );
+        d.set( "echo_feedback", d.between( 0.15f, 0.8f ) );
+    }
+    if ( d.chance( 0.35f ) ) d.set( "grit", d.between( 0.2f, 1.0f ) );
+    if ( d.chance( 0.45f ) )
+    {
+        d.set( "move", d.between( 0.3f, 1.6f ) );
+        d.set( "move_rate", d.ratio( 0.05f, 2.0f ) );
+    }
+    if ( d.chance( 0.4f ) ) d.set( "harmonic", d.between( 0.2f, 1.0f ) );
+}
+
+/**
+ * @brief One preset's knobs: the group's, drawn along the axes, and over them a free draw (27.12.2026).
+ *
+ * Until then a bank was the grid alone, every place a knob's turn from the next, and the chords and drones had only a saw and a
+ * pulse to be made of. Now the grid is what a draw stands on; which of the draws are in the bank Tools/preset_select.py chose
+ * by ear (PresetPicks.inl): the sounds of every group that differ most, in rows from dark to bright.
+ * @param[in,out] store  a store to draw in; its module is left as drawn
+ * @param[in]     m      the module
+ * @param[in]     grp    the group
+ * @param[in]     g      its number
+ * @param[in]     draw   the draw, or -1 - place: that place of the plain grid
+ * @return the knobs that are not at their defaults
+ */
+std::vector<std::pair<int, float>> one( ParamStore &store, ModuleE m, const Group &grp, size_t g, int draw )
+{
+    const int  v = ( draw < 0 ? -1 - draw : draw ) % 64, a = v / 8, n = v % 8;
+    const int  base = store.id( m, 0, 0 ), count = ParamStore::moduleCount( m );
+    const auto stream = 0x554D42u + 131u * static_cast<uint64_t>( m ) + 17u * g;   // "TOT"
+    Rng        rng;
+    rng.seed( mixSeed( stream, static_cast<uint64_t>( draw < 0 ? v : 4096 + draw ) ) );
+    for ( int k = 0; k < count; ++k ) store.set( base + k, store.defaultValue( base + k ) );
+    for ( const Axis &ax : grp.m_axes )
+    {
+        // Where on the knob's range: the adjective's row or the noun's column (with a little of its own), or a draw.
+        float t = ax.m_axis == 'A' ? a / 7.0f : ( ax.m_axis == 'B' ? n / 7.0f : rng.uniform() );
+        if ( ax.m_axis != 'R' ) t = std::clamp( t + 0.12f * ( rng.uniform() - 0.5f ), 0.0f, 1.0f );
+        const ParamDesc &d = store.desc( base + ax.m_k );
+        float            value;
+        if ( d.m_curve == CurveE::LOG && ax.m_lo > 0.0f && ax.m_hi > 0.0f )
+            value = ax.m_lo * std::pow( ax.m_hi / ax.m_lo, t );
+        else
+            value = ax.m_lo + t * ( ax.m_hi - ax.m_lo );
+        if ( d.m_curve == CurveE::CHOICE || d.m_curve == CurveE::INT || d.m_curve == CurveE::TOGGLE )
+        {
+            // A choice between two values is drawn evenly (a plain round would favour neither end less).
+            value = ax.m_lo == ax.m_hi ? ax.m_lo
+                                       : std::floor( std::min( ax.m_lo, ax.m_hi ) +
+                                                     t * ( std::fabs( ax.m_hi - ax.m_lo ) + 1.0f ) * 0.9999f );
+        }
+        store.set( base + ax.m_k, std::clamp( value, d.m_minValue, d.m_maxValue ) );
+    }
+    if ( draw >= 0 )
+    {
+        const std::string key = store.key( base );
+        PresetDraw        d( store, key.substr( 0, key.find( '.' ) ), rng );
+        const std::string name = grp.m_name;
+        switch ( m )
+        {
+        case ModuleE::CHORD: widenChord( d, name ); break;
+        case ModuleE::DRONE:
+            widenDrone( d, name );
+            // (From the 81st draw on: the sub came after the first ones were measured.)
+            if ( draw >= 80 && d.chance( 0.45f ) ) d.set( "sub", d.between( 0.25f, 0.9f ) );
+            break;
+        case ModuleE::KICK: widenKick( d ); break;
+        case ModuleE::RUMBLE: widenRumble( d ); break;
+        case ModuleE::BASS: widenMono( d, MonoKindE::BASS ); break;
+        case ModuleE::ACID: widenMono( d, MonoKindE::ACID ); break;
+        default: widenAny( store, base, count, [&]( int k ) { return !presetLeaves( m, k ); }, 0.35f, rng ); break;
+        }
+    }
+    std::vector<std::pair<int, float>> out;
+    for ( int k = 0; k < count; ++k )
+        if ( !presetLeaves( m, k ) && store.get( base + k ) != store.defaultValue( base + k ) )
+            out.push_back( { k, store.get( base + k ) } );
+    return out;
+}
+
+/**
+ * @brief The presets of module @p m: per group, the 64 of its adjectives and nouns, each a draw chosen for its place.
  * @param[in] m  the module
  * @param[in] e  its names and groups
  * @return its presets: the first sixteen groups, then the further ones
@@ -1930,35 +2089,14 @@ std::vector<SoundPreset> build( ModuleE m, const Engine &e )
         const Group &grp = g < e.m_groups.size() ? e.m_groups[g] : more[g - e.m_groups.size()];
         for ( int v = 0; v < 64; ++v )
         {
-            const int   a = v / 8, n = v % 8;
             SoundPreset p;
             p.m_group = grp.m_name;
-            p.m_name = std::string( e.m_adjectives[grp.m_adjectives][a] ) + " " + grp.m_nouns[n];
+            p.m_name = std::string( e.m_adjectives[grp.m_adjectives][v / 8] ) + " " + grp.m_nouns[v % 8];
             for ( int s = 0; s < 4; ++s ) p.m_styles[s] = grp.m_styles[s];
             p.m_roles = grp.m_roles;
-            Rng rng;
-            rng.seed( mixSeed( 0x554D42u + 131u * static_cast<uint64_t>( m ) + 17u * g,
-                               static_cast<uint64_t>( v ) ) );   // "TOT"
-            for ( const Axis &ax : grp.m_axes )
-            {
-                // Where on the knob's range: the adjective's row or the noun's column (with a little of its own), or a draw.
-                float t = ax.m_axis == 'A' ? a / 7.0f : ( ax.m_axis == 'B' ? n / 7.0f : rng.uniform() );
-                if ( ax.m_axis != 'R' ) t = std::clamp( t + 0.12f * ( rng.uniform() - 0.5f ), 0.0f, 1.0f );
-                const ParamDesc &d = store.desc( store.id( m, 0, ax.m_k ) );
-                float            value;
-                if ( d.m_curve == CurveE::LOG && ax.m_lo > 0.0f && ax.m_hi > 0.0f )
-                    value = ax.m_lo * std::pow( ax.m_hi / ax.m_lo, t );
-                else
-                    value = ax.m_lo + t * ( ax.m_hi - ax.m_lo );
-                if ( d.m_curve == CurveE::CHOICE || d.m_curve == CurveE::INT || d.m_curve == CurveE::TOGGLE )
-                {
-                    // A choice between two values is drawn evenly (a plain round would favour neither end less).
-                    value = ax.m_lo == ax.m_hi ? ax.m_lo
-                                               : std::floor( std::min( ax.m_lo, ax.m_hi ) +
-                                                             t * ( std::fabs( ax.m_hi - ax.m_lo ) + 1.0f ) * 0.9999f );
-                }
-                p.m_values.push_back( { ax.m_k, std::clamp( value, d.m_minValue, d.m_maxValue ) } );
-            }
+            const bool chosen =
+                table < std::size( PresetPicks ) && static_cast<int>( out.size() ) < PresetPicks[table].m_count;
+            p.m_values = one( store, m, grp, g, chosen ? PresetPicks[table].m_draws[out.size()] : -1 - v );
             if ( table < std::size( PresetTrims ) && static_cast<int>( out.size() ) < PresetTrims[table].m_count )
                 p.m_trimDb = 0.1f * static_cast<float>( PresetTrims[table].m_tenths[out.size()] );
             out.push_back( std::move( p ) );
@@ -1990,6 +2128,20 @@ const std::vector<SoundPreset> &factoryPresets( ModuleE module )
         done[i] = true;
     }
     return built[i];
+}
+
+SoundPreset presetCandidate( ModuleE module, int group, int draw )
+{
+    ParamStore                store;
+    const Engine             &e = *engineOf( module );
+    const std::vector<Group> &more = moreGroups( module );
+    const size_t              g = static_cast<size_t>( group );
+    const Group              &grp = g < e.m_groups.size() ? e.m_groups[g] : more[g - e.m_groups.size()];
+    SoundPreset               p;
+    p.m_group = grp.m_name;
+    p.m_roles = grp.m_roles;
+    p.m_values = one( store, module, grp, g, draw );
+    return p;
 }
 
 bool presetLeaves( ModuleE module, int k )

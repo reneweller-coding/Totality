@@ -18,6 +18,10 @@
  * **Low end** (PLAN 5.2): where the rumble owns the band under the split, the engine raises the voice's Low Cut to at
  * least 100 Hz, so the bass carries its harmonics above the kick's fundamental and never its own fundamental under it.
  * @note Copied from Totality `Core/include/tot/synth/Synth.h` at edbe38a (21.10.2026); namespace skybreak, prefix BRK_.
+ * @note Sunfade added noteOnHz (the piece's tuning is in the note's frequency), the SH-101's noise, its three subs and a
+ *       free-running LFO on pitch, pulse width and cutoff; since 27.12.2026 every generator has them, and with them any
+ *       wavetable, a second oscillator and the sub's shapes (WaveSource.h).
+ * @note Shared by the generators; its home is in Skybreak: change it there, then run Tools/family/sync_shared.py.
  * @note Shared by the generators; its home is in Skybreak: change it there, then run Tools/family/sync_shared.py.
  * @author Rene Weller
  */
@@ -27,6 +31,7 @@
 #include "tot/mix/Ducker.h"
 #include "tot/synth/Filters.h"
 #include "tot/synth/Oscillator.h"
+#include "tot/synth/WaveSource.h"
 
 namespace tot
 {
@@ -58,6 +63,15 @@ public:
      * @param[in] slide     this note slides into the next (the next neither retriggers nor jumps)
      */
     void noteOn( int pitch, float velocity, double late, bool accent, bool slide );
+    /**
+     * @brief Starts a note at a frequency (the piece's tuning in it).
+     * @param[in] hz        the frequency, Hz
+     * @param[in] velocity  0..1
+     * @param[in] late      samples since its ideal start (0 <= late < 1)
+     * @param[in] accent    the 303's accent
+     * @param[in] slide     this note slides into the next (the next neither retriggers nor jumps)
+     */
+    void noteOnHz( double hz, float velocity, double late, bool accent, bool slide );
     /** @brief Releases the note (unless a slid note has taken over). */
     void noteOff();
     /**
@@ -118,6 +132,19 @@ private:
     float        m_sustain = 0.6f;      ///< its sustain, 0..1
     float        m_release = 0.3f;      ///< its release, seconds
     double       m_filtDecayS = 0.18;   ///< the filter envelope's decay, seconds
+    int          m_subMode = 0;         ///< the sub: 0 an octave down, 1 two octaves, 2 two octaves at 25 % (SH-101)
+    float        m_noise = 0.0f;        ///< the noise's level (SH-101)
+    float        m_lfoRate = 0.8f;      ///< the free-running LFO, Hz (Roygbiv's 0.75 .. 1, never retriggered)
+    float        m_lfoPitch = 0.0f;     ///< its depth on the pitch, cents
+    float        m_lfoPwm = 0.0f;       ///< on the pulse's width, 0 .. 1
+    float        m_lfoFilter = 0.0f;    ///< on the cutoff, octaves
+    double       m_lfoPhase = 0.0;      ///< its phase, cycles
+    Rng          m_rng;                 ///< the noise
+    float        m_g = 0.1f;            ///< the filter's coefficient (set every 4 samples)
+    int          m_tick = 0;            ///< samples to the next control step
+    WaveSettings m_waves;               ///< the wavetables, the second oscillator
+    WaveSource   m_source;              ///< ... as they run, at twice the rate
+    float        m_filterMode = 0.0f;   ///< the filter's mode (the SEM's, the Xpander's)
 };
 
 }   // namespace tot

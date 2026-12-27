@@ -375,6 +375,7 @@ void Deck::updateCell( int64_t sample )
     readPlayed( ModuleE::RUMBLE, 0, v );
     if ( m_subOwns ) v[rumble::SUB] = -60.0f;   // the sub bass owns the band under the split
     v[rumble::DRIVE] = std::max( 0.0f, v[rumble::DRIVE] + mv[motion::RUMBLE_DRIVE] * drift2 );
+    m_rumble.setTempo( bpm );
     m_rumble.update( v, m_kick.tunedEndHz() );
 
     readPlayed( ModuleE::SUB, 0, v );
@@ -686,43 +687,54 @@ void Deck::resetStems()
 void Deck::render( int64_t sample, float *L, float *R, int n, float *const *stemL, float *const *stemR )
 {
     const bool stems = stemL != nullptr;
-    // The sources.
+    // The sources; alone only the one asked for (setAlone), the rumble with the kick it is made of.
+    const auto runs = [this]( int part ) { return m_alone < 0 || m_alone == part; };
+    if ( runs( 0 ) || runs( 1 ) )
     {
         TOT_PROF( KICK );
         m_kick.process( m_kickBuf.data(), m_bodyBuf.data(), n );
     }
+    if ( runs( 1 ) )
     {
         TOT_PROF( RUMBLE );
         m_rumble.process( m_bodyBuf.data(), m_rumbleBuf.data(), n );
     }
+    if ( runs( 2 ) )
     {
         TOT_PROF( SUB );
         m_sub.process( m_subBuf.data(), n );
     }
+    if ( runs( 3 ) )
     {
         TOT_PROF( KIT );
         m_kit.processLanes( n );
     }
+    if ( runs( 4 ) )
     {
         TOT_PROF( PING );
         m_ping.process( m_pingL.data(), m_pingR.data(), n, sample );
     }
+    if ( runs( 5 ) )
     {
         TOT_PROF( BASS );
         m_bass.process( m_bassL.data(), m_bassR.data(), n );
     }
+    if ( runs( 6 ) )
     {
         TOT_PROF( ACID );
         m_acid.process( m_acidL.data(), m_acidR.data(), n );
     }
+    if ( runs( 7 ) )
     {
         TOT_PROF( CHORD );
         m_chord.process( m_chordL.data(), m_chordR.data(), n, sample );
     }
+    if ( runs( 8 ) )
     {
         TOT_PROF( DRONE );
         m_drone.process( m_droneL.data(), m_droneR.data(), n );
     }
+    if ( runs( 9 ) )
     {
         TOT_PROF( TEXTURE );
         m_texture.process( m_texL.data(), m_texR.data(), n );
@@ -834,6 +846,19 @@ void Deck::render( int64_t sample, float *L, float *R, int n, float *const *stem
         m_drumR[k] = dr;
     }
     TOT_PROF_END( BUSES );
+    if ( m_alone >= 0 )
+    {
+        const float *const one[][2] = {
+            { m_kickBuf.data(), m_kickBuf.data() }, { m_rumbleBuf.data(), m_rumbleBuf.data() },
+            { m_subBuf.data(), m_subBuf.data() },   { m_drumL.data(), m_drumR.data() },
+            { m_pingL.data(), m_pingR.data() },     { m_bassL.data(), m_bassR.data() },
+            { m_acidL.data(), m_acidR.data() },     { m_chordL.data(), m_chordR.data() },
+            { m_droneL.data(), m_droneR.data() },   { m_texL.data(), m_texR.data() }
+        };
+        std::copy_n( one[m_alone][0], n, L );
+        std::copy_n( one[m_alone][1], n, R );
+        return;
+    }
     // The mixer page's meters, while it looks: the sources after their levels and corrections, the drums by bus.
     float      meterPk[MeterSink::STRIPS] = {};
     double     meterSs[MeterSink::STRIPS] = {};

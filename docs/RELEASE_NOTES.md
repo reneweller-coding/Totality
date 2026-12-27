@@ -5,11 +5,31 @@
 **Warmer chords** (27.12.2026). The chords sit an octave lower, on roots from A2 to G#3. Over the lowest roots the third is
 played as a tenth, so no third stands under 130 Hz. The drone stays where it was.
 
+**New sounds in every bank** (27.12.2026). The presets of a group used to stand on a grid of eight by eight, two to six
+knobs in even steps, and neighbours sounded alike. Now a preset is a design of its own over the whole synth. Many more
+were drafted than there are places; all were played and measured, and those least like each other stayed. None whistles
+far over its keys, none is silent, none dies under a held key. The names and numbers are the old ones, the sounds behind
+them are not: **sets and projects saved before sound different.**
+
+**Chords and drones, wide and deep** (27.12.2026). Both have a second layer of fifteen soft spectra, from strings and
+monks to glass and nebula, with dust, air, a sine under the lowest note and nine motions, from the ensemble of the
+seventies to bands that breathe against each other. Wide does not mean out of tune: nothing is detuned against the root.
+Both take wavetables, a second oscillator and more kinds of filter, the bass any wave between sine and pulse, with pulse
+width modulation, noise and an envelope for its filter, the 303 the other filters of the family.
+The drone has a sub now; its wave had a knob before, the sub itself was missing.
+
+**Kicks with more than one beater** (27.12.2026). The kick had one click, a burst of noise. Now there are six -- noise, a
+tick, a crack of three strokes, wood, grit and a snap -- and a damped skin over the body, from a low thud to a high knock.
+Both join after the body and leave its lock to the sub alone.
+
+**Rumbles that roll, growl and wander** (27.12.2026). Every rumble was a hall under a low pass. Now the kick may also go into
+an echo on the grid (sixteenths, triplets, dotted ones), the clip may fold into a growl, the low pass may wander, and the
+sub may have overtones that a small speaker plays.
+
 **Nearly twice the sounds** (25.12.2026). 151 new groups across all ten banks, 19 904 presets where there were 10 240:
 kicks from felt to concrete, rumbles that breathe, gallop or growl, wood, bone and wire in the kit, glassy and broken
 pings, reese, organ and rubber basses, 303s from whisper to siren, chords of tape, glass and dust, drones of machines and
-of weather. Two tracks of a style share a sound group far less often. The first 1024 of every bank stay what they were, so
-old sets sound as before.
+of weather. Two tracks of a style share a sound group far less often.
 
 **More kinds of drone and texture** (25.12.2026). The drone was two saws under a low pass; now it can also be pulses that
 breathe, an organ's drawbars, FM or noise that rings on the note, and a barber pole lets a comb climb or fall over it

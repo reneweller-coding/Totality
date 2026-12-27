@@ -21,6 +21,46 @@ aus einer zitierten Quelle, **[A]** daraus abgeleitet, **[I]** inferiert und zu 
 wird, ist [I], bis es gemessen ist.
 
 
+## Neue Klänge: jedes Preset ein eigener Entwurf (27.12.2026)
+
+Auftrag des Nutzers: Presets reparieren statt überspringen, mehr Vielfalt vor allem bei den Pads, alle Synths prüfen,
+Unbrauchbares verwerfen und passende neue erzeugen, die sich deutlich unterscheiden. Quellen, Messverfahren und Maßstab
+stehen im Repository Ephemeris, `docs/research/Klaenge-und-Pads-2026-12-27.md`. Der Weg: freie Entwürfe je Gruppe,
+gespielt und gemessen vom Selbsttest (`POOL_FILE`, `Tests/PresetPool.h`), ausgewählt von `Tools/preset_select.py`.
+
+- **Akkord und Bordun:** zweite Schicht (`PadLayer.*`), Wavetables und zweiter Oszillator (`WaveSource.h`), alle
+  Filtertypen.
+- **Bass, Acid:** stufenlose Welle, Pulsweitenmodulation, Rauschen, eigene Filterhüllkurve, Filtertypen.
+- **Kick:** sechs Anschläge und ein Fell über dem Körper (`synth/KickLayer.h`, Heimat Parhelion), frei gezogen
+  (`widenKick`). **Bordun:** Der Regler Sub Wave hatte keinen Sub; jetzt gibt es ihn (`drone.sub`).
+- **Rumble:** Jeder war ein Hall unter einem Tiefpass (Mittel in der Gruppe 0,47). Dazu kamen ein Echo im Raster
+  (`echo_time`: Sechzehntel, Triolen, punktierte), eine faltende Verzerrung (`grit`), ein wandernder Tiefpass (`move`) und
+  Obertöne des Subs, gleichphasig mit ihm (`harmonic`).
+- `Deck::setAlone` rechnet nur ein Instrument: eine Messung kostet ein Viertel der Zeit.
+
+Gemessen (1,0 = klar verschieden, der Abstand von Säge zu Rechteck durch dasselbe Filter). Die letzten beiden Spalten:
+wie viele Klänge einer Stichprobe (jeder fünfte) voneinander klar verschieden sind.
+
+| Bank | Entwürfe | brauchbar | gewählt | kleinster Abstand | bisher | jetzt |
+|---|---|---|---|---|---|---|
+| Kick | 2560 | 2560 | 2048 | 0,31 | 18 von 410 | 71 von 410 |
+| Rumble | 2240 | 2240 | 1792 | 0,29 | 3 von 359 | 48 von 359 |
+| Sub | 1920 | 1920 | 1536 | 0,07 | 8 von 308 | 18 von 308 |
+| Perc | 3120 | 3113 | 2496 | 0,16 | 110 von 500 | 217 von 500 |
+| Ping | 3600 | 2925 | 2048 | 0,42 | 124 von 410 | 291 von 410 |
+| Bass | 2560 | 2550 | 2048 | 0,40 | 31 von 410 | 112 von 410 |
+| Acid | 5200 | 3667 | 2048 | 0,45 | 24 von 410 | 223 von 410 |
+| Chord | 3760 | 3282 | 2048 | 0,73 | 44 von 410 | 383 von 410 |
+| Drone | 5120 | 3446 | 2048 | 0,65 | 28 von 410 | 311 von 410 |
+| Texture | 2240 | 2239 | 1792 | 0,12 | 26 von 359 | 55 von 359 |
+
+Kick, Rumble, Sub und Texturen bleiben einander ähnlich: Ein Sub ist ein Sinus, und Kick und Rumble haben im Stück immer
+dieselbe Aufgabe. Angehört hat die neuen Bänke noch niemand.
+
+**Blockgröße:** Das Rauschen der Akkordstimmen kam aus einem gemeinsamen Zufallsgenerator und hing davon ab, wie der Host
+den Block schneidet; jetzt hat jede Stimme ihren eigenen. Endet ein Ton mitten im Abschnitt, lässt ihn auch die zweite
+Schicht an genau diesem Sample los.
+
 ## Mehr Klänge, fünf Wege zurück zur Kick, der Ausgleich beim Klang (25.12.2026)
 
 Nutzer: „Bitte generiere für die internen Synth der verschiedenen Genre-Generatoren … noch deutlich mehr, jeweils den an die

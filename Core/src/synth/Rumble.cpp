@@ -19,6 +19,8 @@ constexpr float HallGain = 3.98f;   // +12 dB: the return's peaks at the default
 /** @brief Gain on the band after its filters (calibrated, see Rumble.h). */
 constexpr float BandGain =
     1.80f;   // +5.1 dB: at Level 0 dB the rumble (band and sub) as loud as the kick, RMS over a beat
+constexpr float EchoGain = 1.6f;    ///< the echo against the hall
+constexpr float EchoLoss = 0.25f;   ///< the low pass in the echo's loop: every repeat darker
 }   // namespace
 
 void Rumble::prepare( double sampleRate, int maxBlock )
@@ -33,6 +35,7 @@ void Rumble::prepare( double sampleRate, int maxBlock )
     m_band.assign( n, 0.0f );
     m_pre.assign( n, 0.0f );
     m_subOut.assign( n, 0.0f );
+    m_line.assign( static_cast<size_t>( 1.3 * sampleRate ) + 8, 0.0f );
     reset();
 }
 
@@ -46,6 +49,11 @@ void Rumble::reset()
     m_postLp.reset();
     m_duck.reset();
     m_env = 0.0f;
+    std::fill( m_line.begin(), m_line.end(), 0.0f );
+    m_write = 0;
+    m_echoLp = 0.0f;
+    m_movePh = 0.0;
+    m_moved = 0;
     m_subPhase = 0.0;
     m_resetIn = -1;
     m_sinceKick = 0;
@@ -63,7 +71,21 @@ void Rumble::update( const float *v, float f0 )
                 4000.0f );
     m_clipGain = dbToGain( v[rumble::DRIVE] );
     m_postHp.setK( split, 1.41421356f, fs );
-    m_postLp.set( std::max( split * 1.2f, f0 * v[rumble::RATIO] ), v[rumble::RESONANCE], fs );
+    m_movePh += static_cast<double>( m_moved ) / m_sr * static_cast<double>( v[rumble::MOVE_RATE] );
+    m_moved = 0;
+    const float wander =
+        v[rumble::MOVE] <= 0.0f
+            ? 1.0f
+            : std::exp2( v[rumble::MOVE] * static_cast<float>( 0.65 * std::sin( TwoPiD * m_movePh ) +
+                                                               0.35 * std::sin( TwoPiD * 0.618 * m_movePh + 1.0 ) ) );
+    m_postLp.set( std::max( split * 1.2f, f0 * v[rumble::RATIO] * wander ), v[rumble::RESONANCE], fs );
+    m_echo = v[rumble::ECHO];
+    m_echoFb = v[rumble::ECHO_FEEDBACK];
+    const int    step = std::clamp( static_cast<int>( std::lround( v[rumble::ECHO_TIME] ) ), 0, 4 );
+    const double len = EchoBeats[step] * 60.0 / std::max( 40.0, m_bpm ) * m_sr;
+    m_echoLen = std::clamp<size_t>( static_cast<size_t>( len ), 1, m_line.size() - 1 );
+    m_grit = v[rumble::GRIT];
+    m_harmonic = v[rumble::HARMONIC];
     m_envAtt = 1.0f - std::exp( -1.0f / ( v[rumble::SUB_ATTACK] * 0.001f * fs ) );
     m_envRel = 1.0f - std::exp( -1.0f / ( v[rumble::SUB_RELEASE] * 0.001f * fs ) );
     m_duckDepth = 1.0f - dbToGain( -v[rumble::DUCK] );
@@ -96,14 +118,25 @@ void Rumble::process( const float *kickBody, float *out, int n )
     }
     m_hall.process( m_in.data(), m_in.data(), m_hallL.data(), m_hallR.data(), n );
 
-    const float g = m_clipGain, ig = 1.0f / m_clipGain;
+    const float g = m_clipGain, ig = 1.0f / m_clipGain, fold = m_grit;
+    const auto  clip = [g, ig, fold]( float s )
+    {
+        const float t = std::tanh( g * s );
+        return ( fold <= 0.0f ? t : t + fold * ( std::sin( ( 1.5708f + 2.6f * fold ) * t ) - t ) ) * ig;
+    };
+    m_moved += n;
     for ( int i = 0; i < n; ++i )
     {
         const size_t k = static_cast<size_t>( i );
-        const float  x = 0.5f * ( m_hallL[k] + m_hallR[k] ) * HallGain;
+        float        x = 0.5f * ( m_hallL[k] + m_hallR[k] ) * HallGain;
+        // The echo runs on whether it is heard or not, so that turning it up does not click.
+        const float back = m_line[( m_write + m_line.size() - m_echoLen ) % m_line.size()];
+        m_echoLp += EchoLoss * ( back - m_echoLp );
+        m_line[m_write] = m_in[k] + m_echoFb * m_echoLp;
+        m_write = ( m_write + 1 ) % m_line.size();
+        if ( m_echo > 0.0f ) x = ( 1.0f - 0.7f * m_echo ) * x + m_echo * EchoGain * back;
         m_pre[k] = x;
-        float y = m_oversample ? m_os.process( x, [g, ig]( float s ) { return std::tanh( g * s ) * ig; } )
-                               : std::tanh( g * x ) * ig;
+        float y = m_oversample ? m_os.process( x, clip ) : clip( x );
         float lp, bp, hp;
         m_postHp.tick( y, lp, bp, hp );
         y = m_postLp.lp( hp ) * BandGain;
@@ -124,7 +157,11 @@ void Rumble::process( const float *kickBody, float *out, int n )
             m_f0 = m_kickF0;
         }
         // A sine's mean absolute value is 2/pi of its peak: the sub stands at the band's peak level times Sub.
-        m_subOut[k] = static_cast<float>( std::sin( TwoPiD * m_subPhase ) ) * m_env * 1.5707963f * m_subGain * gate;
+        const double ph2 = TwoPiD * m_subPhase;
+        double       sub = std::sin( ph2 );
+        if ( m_harmonic > 0.0f )
+            sub += static_cast<double>( m_harmonic ) * ( 0.6 * std::sin( 2.0 * ph2 ) + 0.35 * std::sin( 3.0 * ph2 ) );
+        m_subOut[k] = static_cast<float>( sub ) * m_env * 1.5707963f * m_subGain * gate;
         out[i] = ( m_band[k] + m_subOut[k] ) * m_level;
         m_subInc = m_f0 / m_sr;
         m_subPhase += m_subInc;

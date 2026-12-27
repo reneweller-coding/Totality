@@ -19,6 +19,8 @@
 #include "tot/Params.h"
 #include "tot/FactorySets.h"
 #include "tot/Presets.h"
+#include "PresetPool.h"
+#include "tot/synth/PadLayer.h"
 #include "tot/Score.h"
 #include "tot/SetFile.h"
 #include "tot/compose/Composer.h"
@@ -3157,11 +3159,205 @@ const ModuleE Banks[] = { ModuleE::KICK, ModuleE::RUMBLE, ModuleE::SUB,   Module
                           ModuleE::BASS, ModuleE::ACID,   ModuleE::CHORD, ModuleE::DRONE, ModuleE::TEXTURE };
 constexpr int NumBanks = static_cast<int>( std::size( Banks ) );   ///< how many
 
+/** @brief How a bank is played for a pool (POOL_SYNTH: its place in Banks, which is also Deck::setAlone's number). */
+struct PooledBank
+{
+    const char *m_name;    ///< its table in PresetPicks.inl
+    PartE       m_part;    ///< who plays it
+    pool::PlayE m_play;    ///< the phrase
+    int         m_base;    ///< its lowest note
+    bool        m_held;    ///< a sound that dies under its keys is of no use
+    bool        m_noise;   ///< it is no pitch: nothing in it can be too high
+};
+const PooledBank PooledBanks[] = { { "Kick", PartE::KICK, pool::PlayE::SEQUENCE, 36, false, true },
+                                   { "Rumble", PartE::KICK, pool::PlayE::SEQUENCE, 36, false, true },
+                                   { "Sub", PartE::SUB, pool::PlayE::BASS, 33, false, false },
+                                   { "Perc", PartE::PERC1, pool::PlayE::SEQUENCE, 60, false, true },
+                                   { "Ping", PartE::PING, pool::PlayE::SEQUENCE, 69, false, false },
+                                   { "Bass", PartE::BASS, pool::PlayE::BASS, 33, false, false },
+                                   { "Acid", PartE::ACID, pool::PlayE::ACID, 40, false, false },
+                                   { "Chord", PartE::CHORD, pool::PlayE::SEQUENCE, 50, false, false },
+                                   { "Drone", PartE::DRONE, pool::PlayE::DRONE, 40, true, false },
+                                   { "Texture", PartE::TEXTURE, pool::PlayE::DRONE, 57, false, true } };
+
+/**
+ * @brief Plays @p notes through a deck, one part alone (Deck::setAlone).
+ * @param[in]  p      the parameters
+ * @param[in]  y      the part
+ * @param[in]  lane   a kit lane's number, else 0
+ * @param[in]  notes  the phrase
+ * @param[out] l      left
+ * @param[out] r      right
+ */
+void playStem( ParamStore &p, const PooledBank &y, int lane, const std::vector<pool::Note> &notes,
+               std::vector<float> &l, std::vector<float> &r )
+{
+    Score sc;
+    sc.clear( 120.0 );
+    sc.m_lengthBeats = 2.0 * static_cast<double>( l.size() ) / 48000.0 + 4.0;
+    for ( const pool::Note &n : notes )
+    {
+        sc.m_notes.push_back( NoteEvent{ 2.0 * n.m_at, 2.0 * n.m_length,
+                                         static_cast<PartE>( static_cast<int>( y.m_part ) + lane ), n.m_pitch, 0.8f } );
+        sc.m_notes.back().m_accent = n.m_accent;
+        sc.m_notes.back().m_slide = n.m_slide;
+    }
+    sc.sort();
+    auto deck = std::make_unique<Deck>();
+    deck->prepare( &p, 48000.0, 0 );
+    deck->load( sc );
+    deck->seek( 0 );
+    deck->setAlone( static_cast<int>( &y - PooledBanks ) );
+    std::vector<float> outL( Deck::Raster ), outR( Deck::Raster );
+    for ( int64_t at = 0; at < static_cast<int64_t>( l.size() ); )
+    {
+        deck->updateCell( at );
+        for ( const int64_t cell = at + Deck::Raster; at < cell; )
+        {
+            deck->dispatchUntil( at );
+            const int n = static_cast<int>( std::clamp<int64_t>( deck->nextEvent() - at, 1, cell - at ) );
+            deck->render( at, outL.data(), outR.data(), n, nullptr, nullptr );
+            for ( int i = 0; i < n && at + i < static_cast<int64_t>( l.size() ); ++i )
+            {
+                l[static_cast<size_t>( at + i )] = outL[static_cast<size_t>( i )];
+                r[static_cast<size_t>( at + i )] = outR[static_cast<size_t>( i )];
+            }
+            at += n;
+        }
+    }
+}
+
+int laneOf( const SoundPreset *sp );
+
+/**
+ * @brief POOL_FILE=\<file\>: the sounds of bank POOL_SYNTH for Tools/preset_select.py (PresetPool.h).
+ * @param[in] path  where to
+ */
+void writePresetPool( const char *path )
+{
+    const DenormalGuard             guard;
+    const int                       which = std::clamp( pool::number( "POOL_SYNTH", 7 ), 0, NumBanks - 1 );
+    const PooledBank               &y = PooledBanks[which];
+    const ModuleE                   m = Banks[which];
+    const std::vector<SoundPreset> &bank = factoryPresets( m );
+    pool::Pool p = pool::plan( y.m_name, y.m_play, y.m_base, static_cast<int>( bank.size() / 64 ) );
+    p.m_held = y.m_held;
+    if ( y.m_noise ) p.m_highest = 127;
+    if ( pool::number( "POOL_KNOBS", 0 ) != 0 )
+    {
+        std::vector<pool::Knob> list;
+        const ParamStore        probe;
+        for ( int k = 0; k < ParamStore::moduleCount( m ); ++k )
+        {
+            const ParamDesc &d = probe.desc( probe.base( m ) + k );
+            if ( !presetLeaves( m, k ) ) list.push_back( { d.m_key, d.m_minValue, d.m_maxValue, k } );
+        }
+        return pool::knobs(
+            y.m_name, list,
+            [&]( int base, const pool::Knob *knob, float v, std::vector<float> &l, std::vector<float> &r )
+            {
+                const DenormalGuard g;
+                SoundPreset s = presetCandidate( m, ( base * p.m_groups / 6 + base / 6 ) % p.m_groups, 5 + base / 6 );
+                const int   lane = m == ModuleE::PERC ? laneOf( &s ) : 0;
+                if ( knob != nullptr ) s.m_values.emplace_back( knob->m_index, v );
+                auto q = std::make_unique<ParamStore>();
+                applyPreset( *q, m, lane, s );
+                playStem( *q, y, lane, pool::phrase( y.m_play, y.m_base ), l, r );
+            } );
+    }
+    pool::write( path, p,
+                 [&]( const pool::Job &j, std::vector<float> &l, std::vector<float> &r )
+                 {
+                     const DenormalGuard g;
+                     const SoundPreset   s = p.m_draws > 0   ? presetCandidate( m, j.m_group, j.m_draw )
+                                             : p.m_draws < 0 ? presetCandidate( m, j.m_group, -1 - j.m_draw )
+                                                             : bank[static_cast<size_t>( 64 * j.m_group + j.m_draw )];
+                     auto                q = std::make_unique<ParamStore>();
+                     const int           lane = m == ModuleE::PERC ? laneOf( &s ) : 0;
+                     applyPreset( *q, m, lane, s );
+                     playStem( *q, y, lane, pool::phrase( y.m_play, y.m_base ), l, r );
+                 } );
+}
+
+/** @brief The second body, the further oscillators and the motion of the chord and of the drone (27.12.2026): their level. */
+void testSecondBody()
+{
+    section( "the chord's and the drone's second body" );
+    struct Case
+    {
+        const char              *m_what, *m_text, *m_tone;
+        int                      m_bank;
+        std::vector<std::string> m_extra;
+    };
+    const Case Cases[] = {
+        { "the chord",
+          "chord.attack=0.02; chord.decay=4; chord.sustain=1; chord.bright=3000; chord.env_amount=0; chord.band=0; ",
+          "chord",
+          7,
+          { "chord.sub=0.8", "chord.wave2=4; chord.osc_mix=0.6", "chord.motion=5; chord.motion_depth=1" } },
+        { "the drone",
+          "drone.attack=0.05; drone.cutoff=2500; drone.sweep=0; ",
+          "drone",
+          8,
+          { "drone.wave2=4; drone.osc_mix=0.6", "drone.motion=5; drone.motion_depth=1" } }
+    };
+    for ( const Case &c : Cases )
+    {
+        std::vector<std::string> texts = { "" };
+        texts.insert( texts.end(), c.m_extra.begin(), c.m_extra.end() );
+        const size_t first = texts.size();
+        for ( int t = 1; t < PadToneCount; ++t )
+            texts.push_back( fmt( "%s.tone_mix=1; %s.tone=%d", c.m_tone, c.m_tone, t ) );
+        std::vector<std::vector<float>> played( texts.size() );
+        std::vector<pool::Note>         notes = { { 0.5, 4.4, 48 } };
+        if ( c.m_bank == 7 )
+            for ( int k : { 55, 60, 64 } ) notes.push_back( { 0.5, 4.4, k } );
+        pool::each( texts.size(),
+                    [&]( size_t i )
+                    {
+                        auto q = std::make_unique<ParamStore>();
+                        q->parseText( c.m_text + texts[i] );
+                        std::vector<float> l( 5 * 48000 ), r( l.size() );
+                        playStem( *q, PooledBanks[c.m_bank], 0, notes, l, r );
+                        for ( size_t k = 0; k < l.size(); ++k ) l[k] = 0.5f * ( l[k] + r[k] );
+                        played[i] = std::move( l );
+                    } );
+        auto level = []( const std::vector<float> &x )
+        {
+            double e = 1e-20;
+            for ( size_t i = 96000; i < 230000; ++i ) e += static_cast<double>( x[i] ) * static_cast<double>( x[i] );
+            return 10.0 * std::log10( e / 134000.0 );
+        };
+        const double own = level( played[0] );
+        double       lo = 99.0, hi = -99.0, quietest = 99.0;
+        std::string  each, sources;
+        for ( size_t i = first; i < played.size(); ++i )
+        {
+            const double d = level( played[i] ) - own;
+            lo = std::min( lo, d );
+            hi = std::max( hi, d );
+            each += fmt( " %+.0f", d );
+        }
+        for ( size_t i = 1; i < first; ++i )
+        {
+            for ( size_t k = 0; k < played[i].size(); ++k ) played[i][k] -= played[0][k];
+            const double d = level( played[i] ) - own;
+            quietest = std::min( quietest, d );
+            sources += fmt( " %+.1f", d );
+        }
+        check( lo > -7.0 && hi < 7.0, fmt( "%s: every body stands within 7 dB of it", c.m_what ).c_str(),
+               fmt( "%.1f .. %+.1f dB:%s", lo, hi, each.c_str() ) );
+        check( quietest > -20.0, fmt( "%s: the further sources and a motion are heard", c.m_what ).c_str(),
+               "dB of difference:" + sources );
+    }
+}
+
 /** The factory presets (Presets.h): 1024 per engine and the further groups behind them, every name unique in its engine,
  *  every value in its knob's range, the mix and the pitch left alone, the same presets every time; the composer's choice
  *  follows the style and a lane's role, and reaches the further groups. */
 void testPresets()
 {
+    if ( const char *path = std::getenv( "POOL_FILE" ) ) return writePresetPool( path );
     section( "factory presets" );
     auto          p = std::make_unique<ParamStore>();
     int           total = 0, badCount = 0, badNames = 0, badRange = 0, badLeave = 0;
@@ -3905,6 +4101,7 @@ const TestSection Sections[] = {
     { "testNoteTap", testNoteTap },
     { "testKeySplit", testKeySplit },
     { "testJam", testJam },
+    { "testSecondBody", testSecondBody },
     { "testPresets", testPresets },
     { "testPresetTrims", testPresetTrims },
     { "testComposeAgain", testComposeAgain },

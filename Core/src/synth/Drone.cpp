@@ -15,6 +15,7 @@ namespace tot
 namespace
 {
 constexpr double TwoPiD = 6.283185307179586;   ///< 2 pi
+constexpr float  BodyGain = 2.4f;              ///< brings a second body to the voices' level (testSecondBody)
 /** The organ's drawbars as multiples of the note. */
 constexpr int BarHarmonic[8] = { 1, 2, 3, 4, 5, 6, 8, 10 };
 /** The breath's resonances as multiples of the note (the fourth harmonic, not the third: a fifth would sing along). */
@@ -32,6 +33,8 @@ void Drone::prepare( double sampleRate )
     m_sr = sampleRate;
     m_amp.setSampleRate( sampleRate );
     m_barber.prepare( sampleRate );
+    prepareWavetables();
+    m_body.prepare( sampleRate, 0x44524F4E45ull );   // "DRONE"
     reset();
 }
 
@@ -41,8 +44,13 @@ void Drone::reset()
     m_lpL.reset();
     m_lpR.reset();
     m_barber.reset();
+    m_body.silence();
+    m_tick = 0;
+    m_subPhase = 0.0;
     for ( int c = 0; c < 2; ++c )
     {
+        m_source[c].start( 0.37 * c );
+        m_lane[c].clear();
         m_phase[c] = 0.0;
         m_rng[c].seed( 0x44524F4E4500ull + static_cast<uint64_t>( c ) );   // "DRONE"
         for ( Svf &r : m_ring[c] ) r.reset();
@@ -64,6 +72,18 @@ void Drone::update( const float *v )
     m_colour = clampv( v[drone::COLOUR], 0.0f, 1.0f );
     m_octaveMix = clampv( v[drone::OCTAVE_MIX], 0.0f, 1.0f );
     m_barber.set( v[drone::BARBER_RATE], v[drone::BARBER] );
+    m_waves = waveSettings( v + drone::WAVES );
+    m_sub = 0.7f * clampv( v[drone::SUB], 0.0f, 1.0f );
+    m_filter = clampv( static_cast<int>( std::lround( v[drone::FILTER] ) ), 0, FilterModels - 1 );   // (not the comb)
+    m_filterMode = v[drone::FILTER_MODE];
+    PadLayerSettings b = padLayerSettings( v + drone::BODY );
+    b.m_gain = BodyGain;
+    b.m_cutoffHz = m_cutoff;
+    b.m_resonance = m_res;
+    b.m_envOctaves = 0.0f;
+    b.m_attackS = m_attack;
+    b.m_releaseS = m_release;
+    m_body.set( b );
 }
 
 void Drone::tune()
@@ -127,6 +147,8 @@ void Drone::noteOn( int pitch, float velocity )
     while ( m_hz < 150.0 ) m_hz *= 2.0;   // above the band the kick and the rumble own
     m_vel = clampv( velocity, 0.0f, 1.0f );
     tune();
+    m_body.noteOff( m_note );
+    m_body.noteOn( static_cast<int>( std::lround( 69.0 + 12.0 * std::log2( m_hz / 440.0 ) ) ), m_vel, ++m_note );
     m_amp.setTimes( m_attack, 0.1f, 1.0f, m_release );
     m_amp.noteOn();
 }
@@ -134,6 +156,7 @@ void Drone::noteOn( int pitch, float velocity )
 void Drone::noteOff()
 {
     m_amp.noteOff();
+    m_body.noteOff( m_note );
 }
 
 void Drone::at( double beat )
@@ -143,6 +166,7 @@ void Drone::at( double beat )
     const float  fc = std::min( 0.45f * fs, m_cutoff * static_cast<float>( std::pow( 2.0, m_sweep * turn ) ) );
     m_lpL.set( fc, m_res, fs );
     m_lpR.copyCoefficients( m_lpL );
+    m_g = std::tan( Pi * fc / fs );
     // The pulses breathe over 13 and 17 beats, the FM's index follows the sweep.
     m_breathe[0] = static_cast<float>( std::sin( TwoPiD * beat / 13.0 ) );
     m_breathe[1] = static_cast<float>( std::sin( TwoPiD * beat / 17.0 + 1.0 ) );
@@ -191,6 +215,11 @@ float Drone::tone( int c )
 
 void Drone::process( float *L, float *R, int n )
 {
+    const double       spread = std::pow( 2.0, m_detune / 1200.0 );
+    const FilterModelE model = static_cast<FilterModelE>( std::max( 0, m_filter - 1 ) );
+    const float        feedback = FilterVoicing::feedback( model, m_res );
+    // The sub: an octave under the note, or on it where an octave under would be the kick's (under 32 Hz nobody hears it).
+    const double subStep = ( m_hz >= 64.0 ? 0.5 : 1.0 ) * m_hz / m_sr;
     for ( int i = 0; i < n; ++i )
     {
         if ( !m_amp.isActive() )
@@ -198,9 +227,34 @@ void Drone::process( float *L, float *R, int n )
             for ( ; i < n; ++i ) L[i] = R[i] = 0.0f;
             break;
         }   // resting, from the sample it ended
-        const float e = m_amp.process() * m_vel * m_level;
-        L[i] = m_lpL.lp( tone( 0 ) ) * e;
-        R[i] = m_lpR.lp( tone( 1 ) ) * e;
+        if ( m_tick <= 0 )
+        {
+            m_tick = 16;
+            m_source[0].control( m_waves, m_hz / spread, m_sr, 16 );
+            m_source[1].control( m_waves, m_hz * spread, m_sr, 16 );
+        }
+        --m_tick;
+        const float e = m_amp.process() * m_vel;
+        float       l = m_source[0].tick( m_source[0].own() ? tone( 0 ) : 0.0f );
+        float       r = m_source[1].tick( m_source[1].own() ? tone( 1 ) : 0.0f );
+        if ( m_sub > 0.0f )
+        {
+            const float s = m_sub * subWave( m_waves.m_subWave, m_subPhase );
+            m_subPhase += subStep;
+            m_subPhase -= std::floor( m_subPhase );
+            l += s;
+            r += s;
+        }
+        L[i] = e *
+               ( m_filter > 0 ? 1.4f * m_lane[0].tick( model, 0.5f * l, m_g, feedback, m_filterMode ) : m_lpL.lp( l ) );
+        R[i] = e *
+               ( m_filter > 0 ? 1.4f * m_lane[1].tick( model, 0.5f * r, m_g, feedback, m_filterMode ) : m_lpR.lp( r ) );
+    }
+    m_body.process( L, R, n );
+    for ( int i = 0; i < n; ++i )
+    {
+        L[i] *= m_level;
+        R[i] *= m_level;
     }
     m_barber.process( L, R, n );
 }

@@ -25,6 +25,7 @@ void MonoSynth::prepare( double sampleRate )
     m_amp.setSampleRate( sampleRate );
     m_duck.prepare( sampleRate );
     m_hb = designHalfband( 90.0, 0.06 );
+    prepareWavetables();
     m_down.setup( m_hb );
     reset();
 }
@@ -40,6 +41,7 @@ void MonoSynth::reset()
     m_fenv = 0.0;
     m_subPhase = 0.0;
     m_slidePending = false;
+    m_source.start( 0.0 );
 }
 
 void MonoSynth::update( const float *v, float minLowCut )
@@ -71,11 +73,24 @@ void MonoSynth::update( const float *v, float minLowCut )
     m_hp.setK( std::max( v[synth::LOW_CUT], minLowCut ), 1.41421356f, fs );
     m_lp.setK( std::min( v[synth::HIGH_CUT], 0.45f * fs ), 1.41421356f, fs );
     m_duck.set( 1.0f - dbToGain( -v[synth::DUCK] ), 1.0f, 30.0f, v[synth::DUCK_RELEASE] );
+    m_subMode = std::clamp( static_cast<int>( std::lround( v[synth::SUB_MODE] ) ), 0, 2 );
+    m_noise = v[synth::NOISE];
+    m_lfoRate = v[synth::LFO_RATE];
+    m_lfoPitch = v[synth::LFO_PITCH];
+    m_lfoPwm = v[synth::LFO_PWM];
+    m_lfoFilter = v[synth::LFO_FILTER];
+    m_filterMode = v[synth::FILTER_MODE];
+    m_waves = waveSettings( v + synth::WAVES );
 }
 
 void MonoSynth::noteOn( int pitch, float velocity, double late, bool accent, bool slide )
 {
-    m_targetHz = midiToHz( pitch );
+    noteOnHz( midiToHz( pitch ), velocity, late, accent, slide );
+}
+
+void MonoSynth::noteOnHz( double hz, float velocity, double late, bool accent, bool slide )
+{
+    m_targetHz = hz;
     const bool   legato = m_slidePending && m_amp.isActive();
     const double glide = legato ? ( m_glideMs > 0.0f ? m_glideMs : 60.0 ) : m_glideMs;
     // The glide: an exponential approach of the pitch, a time constant of a third of the glide time.
@@ -91,6 +106,7 @@ void MonoSynth::noteOn( int pitch, float velocity, double late, bool accent, boo
         m_fenv = std::pow( m_fenvDecay, 2.0 * late );
     }
     m_slidePending = slide;
+    m_tick = 0;
 }
 
 void MonoSynth::noteOff()
@@ -120,26 +136,46 @@ void MonoSynth::process( float *L, float *R, int n )
             }
             break;
         }
-        float pair[2];
+        // The LFO runs free (a triangle): it is never restarted by a note, as on tape (Dok. 1, 4.3).
+        m_lfoPhase += m_lfoRate / m_sr;
+        m_lfoPhase -= std::floor( m_lfoPhase );
+        const double lfo = m_lfoPhase < 0.5 ? 4.0 * m_lfoPhase - 1.0 : 3.0 - 4.0 * m_lfoPhase;
+        const double lfoHz = m_lfoPitch != 0.0f ? std::pow( 2.0, m_lfoPitch * lfo / 1200.0 ) : 1.0;
+        const float  pw = std::clamp( m_pw + 0.4f * m_lfoPwm * static_cast<float>( lfo ), 0.05f, 0.95f );
+        const double lfoCut = m_lfoFilter != 0.0f ? std::pow( 2.0, m_lfoFilter * lfo ) : 1.0;
+        const double subStep = m_subMode == 0 ? 0.5 : 0.25;
+        const double subDuty = m_subMode == 2 ? 0.25 : 0.5;
+        float        pair[2];
         for ( int h = 0; h < 2; ++h )
         {
             m_hz += ( m_targetHz - m_hz ) * m_glideCoef;
-            m_osc.set( m_hz, sr2, m_wave, m_pw );
-            float x = m_osc.next();
-            // The sub: a square an octave down, naive but low (its first alias lies far under its own level at bass
-            // pitches, and the filter follows).
-            m_subPhase += 0.5 * m_hz / sr2;
+            const double hz = m_hz * lfoHz;
+            m_osc.set( hz, sr2, m_wave, pw );
+            float x = m_source.tick( m_osc.next() );
+            // The sub: a square one or two octaves down (or the SH-101's 25 % pulse two down), naive but low (its first
+            // alias lies far under its own level at bass pitches, and the filter follows).
+            m_subPhase += subStep * hz / sr2;
             m_subPhase -= std::floor( m_subPhase );
-            x += m_sub * ( m_subPhase < 0.5 ? 1.0f : -1.0f );
+            x += m_sub * ( m_subMode == 2 ? ( m_subPhase < subDuty ? 1.0f : -1.0f )
+                                          : subWave( m_waves.m_subWave, m_subPhase ) );
+            if ( m_noise > 0.0f ) x += m_noise * m_rng.bipolar();
             x = std::tanh( x * m_drive ) * m_driveNorm;
-            const double track = std::pow( m_hz / 110.0, static_cast<double>( m_keyTrack ) );
-            const double fc =
-                std::min( 0.42 * sr2, m_cutoff * track * std::pow( 2.0, ( m_envAmt + accentOct ) * m_fenv ) );
-            const float g = static_cast<float>( std::tan( PiD * fc / sr2 ) );
+            // The filter's coefficient every four samples (Sunfade: the pow and the tan were the voice's cost).
+            if ( h == 0 && m_tick <= 0 )
+            {
+                m_tick = 4;
+                const double track = std::pow( m_hz / 110.0, static_cast<double>( m_keyTrack ) );
+                const double fc =
+                    std::min( 0.42 * sr2, m_cutoff * lfoCut * track * std::exp2( ( m_envAmt + accentOct ) * m_fenv ) );
+                m_g = static_cast<float>( std::tan( PiD * fc / sr2 ) );
+                m_source.control( m_waves, hz, sr2, 8 );
+            }
+            if ( h == 0 ) --m_tick;
+            const float g = m_g;
             // The knee: transparent under 1, then towards 2, for a filter ringing at full resonance; at 2x, so its
             // harmonics are filtered by the downsampler. The peaks of 27 it was built for are cured where they arose
             // (MaxStageGain, Filters.h, 24.12.2026).
-            const float f = m_filt.tick( m_model, x * 0.5f, g, k, 0.0f );
+            const float f = m_filt.tick( m_model, x * 0.5f, g, k, m_filterMode );
             const float a = std::fabs( f );
             pair[h] = a <= 1.0f ? f : std::copysign( 1.0f + std::tanh( a - 1.0f ), f );
             m_fenv *= m_fenvDecay;

@@ -24,6 +24,11 @@
  * way down: during the kick's body the kick *is* the sub, and the handover happens in phase. The sub's phase is set
  * anew only once the gate is shut -- a millisecond after the trigger -- so no jump is ever heard.
  *
+ * **Other rumbles** (27.12.2026; a hundred halls under a low pass are one rumble). Beside the hall the kick may go into
+ * an echo on the grid (echo, echo_time: sixteenths, triplets, dotted ones; echo_feedback) -- the rolling rumble a delay
+ * makes instead of a hall --; the clip may fold (grit: a growl); the low pass may wander (move, move_rate); the sub may
+ * have its octave and twelfth, in phase with it (harmonic), which a small speaker plays. All off by default.
+ *
  * Output mono: nothing under 300 Hz leaves the centre (PLAN 8.2).
  *
  * **Calibration** (27.09.2026, selftest testRumbleLevel). The hall's return of a default kick peaks at -13 dBFS, far
@@ -59,6 +64,13 @@ public:
     void prepare( double sampleRate, int maxBlock );
     /** @brief Silence. */
     void reset();
+    /**
+     * @brief The tempo the echo keeps to.
+     * @param[in] bpm  beats per minute
+     */
+    void setTempo( double bpm ) { m_bpm = bpm; }
+    /** @brief How far apart the echoes are, beats, by rumble.echo_time. */
+    static constexpr double EchoBeats[5] = { 0.25, 1.0 / 3.0, 0.5, 0.75, 2.0 / 3.0 };
     /**
      * @brief Reads the effective parameter values.
      * @param[in] v   values indexed by rumble::
@@ -122,6 +134,17 @@ private:
     std::vector<float>     m_band;                 ///< the band above the split
     std::vector<float>     m_subOut;               ///< the sub under it
     std::vector<float>     m_pre;                  ///< the band before the clip
+    std::vector<float>     m_line;                 ///< the echo's delay
+    size_t                 m_write = 0;            ///< ... where it is written
+    double                 m_bpm = 130.0;          ///< the tempo
+    float                  m_echo = 0.0f;          ///< the echo's level
+    float                  m_echoFb = 0.4f;        ///< ... its feedback
+    size_t                 m_echoLen = 1;          ///< ... its time, samples
+    float                  m_echoLp = 0.0f;        ///< ... the low pass in its loop: its state
+    float                  m_grit = 0.0f;          ///< how much the clip folds
+    float                  m_harmonic = 0.0f;      ///< the sub's overtones
+    double                 m_movePh = 0.0;         ///< the low pass's wandering: its phase, cycles
+    int                    m_moved = 0;            ///< samples since the last update()
     float                  m_level = 0.0f;         ///< the level, linear
     float                  m_subGain = 0.0f;       ///< the sub's gain, linear
     float                  m_clipGain = 1.0f;      ///< the gain into the clip, linear

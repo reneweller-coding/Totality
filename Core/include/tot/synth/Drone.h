@@ -9,7 +9,8 @@
  * span splits of a host's blocks change no bit (a beat carried across a span by beat + i * rate would round differently).
  * Since 25.12.2026 the saws are one of five tones (DroneWaveE): pulses whose width breathes, eight drawbars with a
  * formant that Colour moves up, a pair of FM sines, noise ringing on the note; Octave Mix adds the octave above, and
- * the barber pole (BarberPole.h) lets a comb climb or fall over it without end.
+ * the barber pole (BarberPole.h) lets a comb climb or fall over it without end. Since 27.12.2026 a drone takes any wavetable and
+ * a second oscillator (WaveSource.h), one of the circuit filters, and the second body and the motion of PadLayer.h.
  *
  * **Texture.** Three sounds of the room the record was made in, at -20 to -30 dB (Dok. 8.4):
  *  - vinyl crackle: clicks at random times (a Poisson process of some ten a second at Crackle 1), each a short decaying
@@ -34,7 +35,10 @@
 #include "tot/Dsp.h"
 #include "tot/Params.h"
 #include "tot/fx/BarberPole.h"
+#include "tot/synth/Filters.h"
 #include "tot/synth/Oscillator.h"
+#include "tot/synth/PadLayer.h"
+#include "tot/synth/WaveSource.h"
 #include <cstdint>
 #include <vector>
 
@@ -124,6 +128,17 @@ private:
     float        m_release = 6.0f;       ///< the envelope's release, seconds
     double       m_sweepBeats = 128.0;   ///< the sweep's period, beats
     int          m_octave = 0;           ///< octaves the note is moved by
+    WaveSettings         m_waves;                ///< the wavetables, the second oscillator
+    WaveSource           m_source[2];            ///< ... as they run, per side
+    float                m_sub = 0.0f;           ///< drone.sub: the oscillator an octave under the note
+    double               m_subPhase = 0.0;       ///< its phase, cycles
+    int                  m_filter = 0;           ///< 0 the two-pole low pass, else a circuit model + 1
+    float                m_filterMode = 0.0f;    ///< its mode
+    float                m_g = 0.1f;             ///< its coefficient (at())
+    FilterLane           m_lane[2];              ///< its nodes per side
+    PadLayer             m_body;                 ///< the second body and the motion
+    int                  m_note = 0;             ///< the note's number, for the body
+    int                  m_tick = 0;             ///< samples to the wavetables' next control step
 };
 
 /** @brief The texture. */

@@ -50,6 +50,7 @@
 #include "tot/synth/Rumble.h"
 #include "tot/synth/SubBass.h"
 #include "tot/synth/Synth.h"
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cstdint>
@@ -186,6 +187,13 @@ public:
      * @return the first sample after it where the deck starts or stops resting, Never when none
      */
     int64_t nextRestChange( int64_t sample ) const;
+    /**
+     * @brief One instrument alone: nothing else runs, no send, no duck, no glue. For measuring how a synth sounds, and much
+     *        faster. render() then writes it to its left and right; the stems stay as they are.
+     * @param[in] part  0 the kick, 1 the rumble, 2 the sub, 3 the kit, 4 the ping, 5 the bass, 6 the acid line, 7 the chord,
+     *                  8 the drone, 9 the texture; -1 the whole deck
+     */
+    void setAlone( int part ) { m_alone = part < 0 ? -1 : std::min( part, 9 ); }
     /**
      * @brief Renders @p n samples from @p sample into @p L and @p R (replaced): at most up to the next raster line and the
      *        next note. With @p stemL / @p stemR, also writes its stems there (replaced, from index 0): each through its
@@ -397,6 +405,7 @@ private:
     void dispatch( const Ev &e );
 
     const ParamStore *m_params = nullptr;       ///< the knobs it reads
+    int               m_alone = -1;             ///< setAlone
     int               m_index = 0;              ///< which deck it is (0 .. 2)
     double            m_sampleRate = 48000.0;   ///< the sample rate, Hz
     bool              m_loaded = false;         ///< it has a score
