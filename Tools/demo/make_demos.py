@@ -6,15 +6,15 @@
 Every demo below is rendered with the instrument's own renderer into work/demos/ and encoded as an MP3 (ffmpeg, LAME
 VBR around 190 kbit/s, title and style in the tags, a short fade at the end, and just enough less gain to keep
 the encoded true peak at -1 dBTP). The demo marked VIDEO is also rendered
-through KaleidoscopeEnhanced (github.com/reneweller-coding/KaleidoscopeEnhanced): its batch mode (-x) records the
-visualizer to that WAV, and its score cues (-k) -- the bars, the sections, the drops and the key, written here from
+through KaleidoscopeEnhanced (github.com/reneweller-coding/KaleidoscopeEnhanced): its video export (-e, 28.12.2026; a
+recording in real time until then) renders the show to that WAV frame by frame, and its score cues (-k) -- the bars, the sections, the drops and the key, written here from
 what the renderer knows about the track -- put the cuts on the music instead of guessing them. The recording is then
 encoded once more for the web (H.264, AAC 256 kbit/s, faststart) and a poster frame is cut from it.
 
 KaleidoscopeEnhanced is not part of this repository. --kaleidoscope (or the environment variable KALEIDO_ROOT) names a
 folder laid out like its package: bin/Kaleidoscope.exe beside Presets, Engine, FX, Scene2D, Scene3D, Transitions,
 Images and Models, with the Qt DLLs beside the exe or on PATH (KALEIDO_QT adds a folder to PATH). ffmpeg must be on
-PATH, or FFMPEG names it. The video renders in real time in a window of its own.
+PATH, or FFMPEG names it. The export shows a preview in a window of its own and plays no sound.
 
 Everything lands in work/demos/: <name>.wav (the render), <name>.mp3, and for the video <name>.cues.tsv,
 <name>.mp4 and <name>.jpg. --publish then puts the MP3s, the video and its poster on the GitHub release "demos"
@@ -28,7 +28,6 @@ import shutil
 import struct
 import subprocess
 import sys
-import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, 'work', 'demos')
@@ -289,7 +288,7 @@ def mp3(wav, name, title):
 
 
 def video(wav, name, title, config, kaleido, stdout, gain=0.0):
-    """The video of a demo: the cues, the batch render in KaleidoscopeEnhanced, the web encode, the poster; its sound
+    """The video of a demo: the cues, the export in KaleidoscopeEnhanced, the web encode, the poster; its sound
     with the MP3's gain."""
     seconds = wav_seconds(wav)
     tsv = os.path.join(OUT, name + '.cues.tsv')
@@ -305,44 +304,31 @@ def video(wav, name, title, config, kaleido, stdout, gain=0.0):
                     '-ac', '2', pcm], check=True)
 
     bindir = os.path.join(kaleido, 'bin')
-    recordings = os.path.join(bindir, 'recordings')
-    before = set(glob.glob(os.path.join(recordings, 'rec_*')))
+    raw = os.path.join(OUT, name + '.export.mp4')
     env = dict(os.environ)
     if os.environ.get('KALEIDO_QT'):
         env['PATH'] = os.environ['KALEIDO_QT'] + os.pathsep + env.get('PATH', '')
-    cmd = [os.path.join(bindir, 'Kaleidoscope.exe'), '-x', pcm, '-c', config, '-t', '0']
+    cmd = [os.path.join(bindir, 'Kaleidoscope.exe'), '-c', config, '-e', pcm, '-g', '1920x1080', '-p', '30',
+           '-j', 'h264,q=max', '-d', raw, '-t', '0']
     if n > 0:
         cmd += ['-k', tsv]
-    print('  kaleidoscope', ' '.join(cmd[1:]), '(real time, %.0f s)' % seconds, flush=True)
-    log = open(os.path.join(OUT, name + '.kaleidoscope.log'), 'w', encoding='utf-8', errors='replace')
-    subprocess.run(cmd, cwd=bindir, env=env, stdout=log, stderr=subprocess.STDOUT)
-    log.close()
-    new = sorted(set(glob.glob(os.path.join(recordings, 'rec_*'))) - before, key=os.path.getmtime)
-    if not new:
-        sys.exit('KaleidoscopeEnhanced left no recording (see %s.kaleidoscope.log)' % name)
-    rec = new[-1]
+    print('  kaleidoscope', ' '.join(cmd[1:]), '(%.0f s of video)' % seconds, flush=True)
+    with open(os.path.join(OUT, name + '.kaleidoscope.log'), 'w', encoding='utf-8', errors='replace') as log:
+        code = subprocess.run(cmd, cwd=bindir, env=env, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT).returncode
+    if code != 0 or not os.path.exists(raw):
+        sys.exit('KaleidoscopeEnhanced exported nothing (%d, see %s.kaleidoscope.log)' % (code, name))
 
-    # Its own mux (video.mp4 + audio.wav -> kaleidoscope.mp4) runs detached after it quits; once that file has stopped
-    # growing, video.mp4 is complete. The recorded audio.wav is the one the frames were made to, so it is used as is.
-    final = os.path.join(rec, 'kaleidoscope.mp4')
-    last, still = -1, 0
-    for _ in range(600):
-        size = os.path.getsize(final) if os.path.exists(final) else -1
-        still = still + 1 if size > 0 and size == last else 0
-        if still >= 5:
-            break
-        last = size
-        time.sleep(1)
     out = os.path.join(OUT, name + '.mp4')
-    subprocess.run([ffmpeg(), '-v', 'error', '-y', '-i', os.path.join(rec, 'video.mp4'), '-i', os.path.join(rec, 'audio.wav'),
-                    '-map', '0:v:0', '-map', '1:a:0', '-vf', "scale='min(1920,iw)':-2", '-c:v', 'libx264',
+    subprocess.run([ffmpeg(), '-v', 'error', '-y', '-i', raw, '-i', pcm,
+                    '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'libx264',
                     '-preset', 'slow', '-crf', '23', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p'] + aac() + ['-shortest',
                     '-movflags', '+faststart', '-metadata', 'title=%s (%s demo)' % (title, NAME),
                     '-metadata', 'artist=' + NAME, '-metadata',
                     'comment=Music by %s, pictures by KaleidoscopeEnhanced (%s)' % (NAME, config), out], check=True)
     jpg = poster(out, name)
     os.remove(pcm)
-    print('  video %s (from %s), poster %s' % (out, os.path.basename(rec), jpg), flush=True)
+    os.remove(raw)
+    print('  video %s, poster %s' % (out, jpg), flush=True)
     return out
 
 
