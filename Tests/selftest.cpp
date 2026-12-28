@@ -3169,6 +3169,7 @@ struct PooledBank
     bool        m_held;    ///< a sound that dies under its keys is of no use
     bool        m_noise;   ///< it is no pitch: nothing in it can be too high
 };
+/** @brief The banks whose drafts are played and measured. */
 const PooledBank PooledBanks[] = { { "Kick", PartE::KICK, pool::PlayE::SEQUENCE, 36, false, true },
                                    { "Rumble", PartE::KICK, pool::PlayE::SEQUENCE, 36, false, true },
                                    { "Sub", PartE::SUB, pool::PlayE::BASS, 33, false, false },

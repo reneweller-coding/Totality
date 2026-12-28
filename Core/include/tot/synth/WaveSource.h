@@ -150,7 +150,10 @@ public:
         m_gain1 = std::cos( mix );
         m_gain2 = std::sin( mix );
     }
-    /** @brief Whether the synth's own oscillator is heard at all. */
+    /**
+     * @brief Whether the synth's own oscillator is heard at all.
+     * @return true if so
+     */
     bool own() const { return m_first == nullptr; }
     /**
      * @brief The next sample.

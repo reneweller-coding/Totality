@@ -30,7 +30,9 @@ if(NOT ANDROID AND CMAKE_SYSTEM_PROCESSOR MATCHES "(x86_64|AMD64|x64)")
     endif()
     foreach(variant neon scalar)
         add_executable(tot_vectest_${variant} vectest.cpp ${CMAKE_SOURCE_DIR}/Core/src/Halfband.cpp
-                       ${CMAKE_SOURCE_DIR}/Core/src/synth/Kit.cpp ${CMAKE_SOURCE_DIR}/Core/src/Params.cpp)
+                       ${CMAKE_SOURCE_DIR}/Core/src/synth/Kit.cpp ${CMAKE_SOURCE_DIR}/Core/src/Params.cpp
+                       ${CMAKE_SOURCE_DIR}/Core/src/synth/PadLayer.cpp
+                       ${CMAKE_SOURCE_DIR}/Core/src/synth/WavetableData.cpp)
         target_include_directories(tot_vectest_${variant} PRIVATE ${CMAKE_SOURCE_DIR}/Core/include)
         target_compile_features(tot_vectest_${variant} PRIVATE cxx_std_20)
         tot_add_test(vectest_${variant} tot_vectest_${variant})

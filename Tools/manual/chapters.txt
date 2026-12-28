@@ -167,9 +167,9 @@ breaks throw into and the Perform page's throw uses.
 Every synth has its factory presets, 19,904 in all: 2,048 each for the kick, the ping, the bass, the 303 and the dub
 chord, 2,496 for a lane of the kit, 2,048 for the drone, 1,792 each for the rumble and the texture, 1,536 for the sub.
 They come in groups -- "Berlin 909", "Dub Sine", "Ride Bell", "Classic
-303", "Basic Channel" -- and each group sixty-four presets on an eight by eight grid: the rows an adjective from dark to
-bright ("Muffled" ... "Cutting"), the columns a noun of the group's own, so the name tells where on the grid a sound
-lies. A preset is the sound, not the mix: levels, pans, sends, ducking, the octaves and a lane's role and pattern stay
+303", "Basic Channel" -- and each group sixty-four presets, each a design of its own. They lie on an eight by eight grid:
+the rows an adjective from dark to bright ("Muffled" ... "Cutting"), the columns a noun of the group's own, from the
+stillest to the most moving, so the name tells where on the grid a sound lies. A preset is the sound, not the mix: levels, pans, sends, ducking, the octaves and a lane's role and pattern stay
 where the mix and the composer put them.
 
 For every track the composer chooses a preset per synth and per lane of the kit (Composer's Sounds, compose.pick_sounds):
@@ -240,6 +240,13 @@ for the kick, band by band.
 [image screenshots/tab_10.png: Tones: the chord.]
 [image screenshots/tab_11.png: Tones: the drone.]
 [image screenshots/tab_12.png: Tones: the texture.]
+
+The chord and the drone have a second layer behind their oscillators: Second Body chooses one of fifteen soft spectra -- strings, choir, monks,
+organ, pipes, glass, hollow, octaves, brass, breath, abyss, nebula, overtone, fantasia, reeds --, Body Mix blends it in,
+Body Colour goes from its dark to its bright frame, and Body Walk lets every key wander between the two. Dust breaks the
+tone into grains, Air adds breath, Low a sine under the lowest note. Motion goes over all of it: Ensemble, Phaser,
+Flanger, Vowel, Rotary, Dimension, Endless, Tide or Bloom, with its Depth, Rate and Tint. Nothing of it is detuned
+against the root: the bands are centred on the harmonics.
 
 The ping is the hypnotic school's figure: FM through a low-pass gate, a band pass that wanders. The bass and the 303
 share one synthesiser with ten circuit filters (the Moog ladder, the 303's diode ladder, the Prophet's SSM2040, the

@@ -1,6 +1,6 @@
 # Totality release notes
 
-## 1.4.0 (16.10.2026, not released)
+## 1.4.0 (28.12.2026): every sound new, warmer chords, five ways back to the kick
 
 **Warmer chords** (27.12.2026). The chords sit an octave lower, on roots from A2 to G#3. Over the lowest roots the third is
 played as a tenth, so no third stands under 130 Hz. The drone stays where it was.

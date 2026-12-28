@@ -19,7 +19,11 @@
 namespace tot
 {
 
-/** @brief A wavetable's place in the list, by name; 0 for none of them. */
+/**
+ * @brief A wavetable's place in the list.
+ * @param[in] name  its name
+ * @return its number, 0 for none of them
+ */
 inline float tableOf( const char *name )
 {
     for ( int i = 0; i < WavetableCount; ++i )

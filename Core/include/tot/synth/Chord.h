@@ -134,7 +134,9 @@ private:
     float        m_filterMode = 0.0f;   ///< its mode
     float        m_res = 0.0f;          ///< its resonance
     bool         m_filtLink = true;     ///< the filter follows the amp's decay
-    float        m_filtA = 0.2f, m_filtD = 0.8f, m_filtS = 0.3f;   ///< its own envelope: seconds, seconds, 0..1
+    float        m_filtA = 0.2f;        ///< its own envelope: the attack, seconds
+    float        m_filtD = 0.8f;        ///< its decay, seconds
+    float        m_filtS = 0.3f;        ///< its sustain, 0..1
     WaveSettings m_waves;                                          ///< the wavetables
     PadLayer     m_body;                                           ///< the second body and the motion
     Svf    m_bandL;               ///< the bus's band pass, left

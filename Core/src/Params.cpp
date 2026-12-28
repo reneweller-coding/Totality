@@ -263,8 +263,9 @@ const std::array<const char *, WavetableCount + 1> SecondWaveNames = []()
     for ( size_t i = 0; i < static_cast<size_t>( WavetableCount ); ++i ) names[i + 1] = WavetableNames[i];
     return names;
 }();
-const char *const SecondPitchNames[] = { "-1 Octave", "Unison", "+1 Octave", "+1 Octave + Fifth", "+2 Octaves" };
-const char *const SubWaveNames[] = { "Sine", "Triangle", "Saw", "Square" };
+const char *const SecondPitchNames[] = { "-1 Octave", "Unison", "+1 Octave", "+1 Octave + Fifth",
+                                         "+2 Octaves" };                      ///< the second oscillator's interval
+const char *const SubWaveNames[] = { "Sine", "Triangle", "Saw", "Square" };   ///< the sub oscillator's wave
 /** @brief A voice's further oscillators (waves::, WaveSource.h). */
 #define TOT_WAVES()                                                                                                    \
     { "table", "Wavetable", "", 0.0f, static_cast<float>( WavetableCount ), 0.0f, CurveE::CHOICE, VoiceTableNames },   \
@@ -306,7 +307,7 @@ const char *const SubWaveNames[] = { "Sine", "Triangle", "Saw", "Square" };
 const char *const ToneFilterNames[] = { "Two Poles",    "Moog Ladder", "Prophet (SSM2040)",  "Juno (IR3109)",
                                         "Oberheim SEM", "Xpander",     "Diode Ladder (303)", "Korg35 (MS-20)",
                                         "Polivoks",     "EDP Wasp" };
-const char *const SubModeNames[] = { "-1 Oct", "-2 Oct", "-2 Oct 25%" };
+const char *const SubModeNames[] = { "-1 Oct", "-2 Oct", "-2 Oct 25%" };   ///< the 303's sub
 
 /**
  * A synth voice (PLAN 5.3). The defaults are the bass's (Dok. 8.4: saw or square in the SH-101/303 idiom, the SH-101's
