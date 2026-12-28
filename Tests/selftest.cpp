@@ -24,6 +24,7 @@
 #include "tot/Score.h"
 #include "tot/SetFile.h"
 #include "tot/compose/Composer.h"
+#include "tot/compose/LowEnd.h"
 #include "tot/compose/Set.h"
 #include "tot/compose/Study.h"
 #include "tot/fx/Cloud.h"
@@ -323,6 +324,42 @@ void testRumble()
                    fmt( "worst %.1f degrees", worstDeg ) );
         }
     }
+}
+
+/**
+ * The pull between kick and rumble (LowEnd.h), over pairs from the whole of both banks: the kick out of the way by a third
+ * of the beat, the rumble's swell where it was asked for.
+ */
+void testLowEnd()
+{
+    section( "the kick makes room, the rumble swells" );
+    auto          p = std::make_unique<ParamStore>();
+    const auto   &kicks = factoryPresets( ModuleE::KICK );
+    const auto   &rumbles = factoryPresets( ModuleE::RUMBLE );
+    int           covered = 0, off = 0, atTop = 0;
+    constexpr int Pairs = 40;
+    for ( int i = 0; i < Pairs; ++i )
+    {
+        float kv[64], rv[64];
+        p->readModule( ModuleE::KICK, 0, kv );
+        p->readModule( ModuleE::RUMBLE, 0, rv );
+        for ( const auto &[k, v] :
+              presetKnobs( ModuleE::KICK, 0, kicks[static_cast<size_t>( i ) * 97 % kicks.size()] ) )
+            kv[k] = v;
+        for ( const auto &[k, v] :
+              presetKnobs( ModuleE::RUMBLE, 0, rumbles[static_cast<size_t>( i ) * 89 % rumbles.size()] ) )
+            rv[k] = v;
+        const LowEndFit f = fitLowEnd( kv, rv, 128.0 + i % 8, i % 12, -5.0f, 5 );
+        if ( f.m_kickMidDb > -20.0f && f.m_kickDecayMs > 140.0f ) ++covered;
+        if ( f.m_rumbleDb >= 6.0f )
+            ++atTop;
+        else if ( std::fabs( f.m_swellDb + 5.0f ) > 0.3f )
+            ++off;
+    }
+    check( covered == 0, "every kick is 20 dB down after a third of the beat, or as short as a kick may be",
+           fmt( "%d of %d ring on", covered, Pairs ) );
+    check( off == 0, "the rumble swells to 5 dB under the kick", fmt( "%d of %d beside it", off, Pairs ) );
+    check( atTop <= Pairs / 8, "few rumbles need more than the knob has", fmt( "%d of %d at +6 dB", atTop, Pairs ) );
 }
 
 /**
@@ -4110,6 +4147,7 @@ const TestSection Sections[] = {
     { "testKickTuning", testKickTuning },
     { "testRumble", testRumble },
     { "testRumbleLevel", testRumbleLevel },
+    { "testLowEnd", testLowEnd },
     { "testSubLock", testSubLock },
     { "testMetalTable", testMetalTable },
     { "testKitLevels", testKitLevels },

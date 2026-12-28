@@ -1,5 +1,23 @@
 # Totality release notes
 
+## Unreleased
+
+**A low end that breathes** (28.12.2026). The composer now plays each track's kick and rumble to itself, shortens the kick
+until it is out of the way after a third of the beat, and sets the rumble so that it swells back to a fixed distance. The
+rumble used to come back 4 dB under the kick in one track and 15 dB under it in another, and a long kick could cover it.
+
+**One swing, real accents** (28.12.2026). Everything but the kick swings by the same amount, where some layers swung fully,
+some by half and some not at all, with up to 15 ms of delay of their own. Accents are now 7 dB over a soft hit instead of 4,
+toms, shakers and the loops of odd length have accents that come round with the pattern, and the rolling hat leans into the
+next kick, with less of the offbeat over it. Loops of 13 and 15 steps join those of 3, 5, 6, 7 and 12.
+
+**A drier room** (28.12.2026), except in Dub, so that the quiet hits between the kicks can be heard.
+
+**The ping steps back** (28.12.2026). It led four to seven tracks in ten in three of the styles, partly through a fault.
+Now the chord, the 303 and the bass lead, and the ping is a rare accent among the percussion.
+
+Tracks composed before sound different: the same seed plays another groove.
+
 ## 1.4.0 (28.12.2026): every sound new, warmer chords, five ways back to the kick
 
 **Warmer chords** (27.12.2026). The chords sit an octave lower, on roots from A2 to G#3. Over the lowest roots the third is

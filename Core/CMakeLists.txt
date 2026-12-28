@@ -34,6 +34,7 @@ add_library(TotalityCore STATIC
     src/compose/Style.cpp
     src/compose/GestureEngine.cpp
     src/compose/Corridor.cpp
+    src/compose/LowEnd.cpp
     src/compose/Composer.cpp
     src/compose/Set.cpp
     src/SetFile.cpp

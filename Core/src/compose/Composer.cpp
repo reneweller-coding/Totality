@@ -7,6 +7,7 @@
 #include "tot/Presets.h"
 #include "tot/Dsp.h"
 #include "tot/compose/Corridor.h"
+#include "tot/compose/LowEnd.h"
 #include "tot/compose/GestureEngine.h"
 #include "tot/pattern/Rack.h"
 #include <algorithm>
@@ -282,6 +283,8 @@ const std::vector<int> &managedKnobs( const ParamStore &p )
             for ( const SoundRange &r : prof.m_sounds )
                 if ( const int id = p.find( r.m_key ); id >= 0 ) s.insert( id );
         }
+        // The rumble's level is measured for every track (LowEnd.h).
+        s.insert( p.id( ModuleE::RUMBLE, 0, rumble::LEVEL ) );
         // Phase 13: what the archetypes lift (archetypeMix).
         for ( const char *key : ArchetypeKeys )
             if ( const int id = p.find( key ); id >= 0 ) s.insert( id );
@@ -1068,6 +1071,23 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         const ModuleE m = p.moduleOf( id );
         const bool    sound = hasPresets( m ) && !presetLeaves( m, p.indexOf( id ) );
         knobs.m_value.emplace( id, sound ? p.get( id ) : p.defaultValue( id ) );
+    }
+    // The pull between kick and rumble (LowEnd.h): the kick out of the way after a third of the beat (Dub's long ones by its
+    // middle), the rumble swelling to a distance that is the style's, whatever the two presets are. Where the sub bass owns the low end the
+    // rumble stands back.
+    if ( pickSounds )
+    {
+        static const float Swell[4] = { -3.0f, -7.5f, -5.5f, -2.5f };
+        float              kv[kick::COUNT], rv[rumble::COUNT];
+        for ( int k = 0; k < kick::COUNT; ++k ) kv[k] = knobs.get( pid( ModuleE::KICK, 0, k ) );
+        for ( int k = 0; k < rumble::COUNT; ++k ) rv[k] = knobs.get( pid( ModuleE::RUMBLE, 0, k ) );
+        if ( subOwns ) rv[rumble::SUB] = -60.0f;   // as the deck does
+        float swell = subOwns ? -6.0f : 0.0f;
+        for ( int s = 0; s < 4; ++s ) swell += prof.m_styleMix[s] * Swell[s];
+        const LowEndFit fit = fitLowEnd( kv, rv, bpm, key, swell, prof.m_styleMix[2] > 0.5f ? 7 : 5 );
+        knobs.m_value[pid( ModuleE::KICK, 0, kick::AMP_HOLD )] = fit.m_kickHoldMs;
+        knobs.m_value[pid( ModuleE::KICK, 0, kick::AMP_DECAY )] = fit.m_kickDecayMs;
+        knobs.m_value[pid( ModuleE::RUMBLE, 0, rumble::LEVEL )] = fit.m_rumbleDb;
     }
     // Phase 13: the archetype's mix -- the Roller's and the Tribal track's percussion up, the figure's voice up.
     {

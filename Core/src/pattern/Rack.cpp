@@ -50,53 +50,56 @@ const LayerDef Layers[NumLayers] = {
     { LayerKindE::MOTION,
       { 0, 0, 0, .25f, 0, 0, 0, 0, 0, 0, 0, .25f, 0, 0, 0, .10f },
       { 0, 0, 0, V( 50 ), 0, 0, 0, 0, 0, 0, 0, V( 50 ), 0, 0, 0, V( 50 ) },
-      V( 10 ),
+      V( 5 ),
       0.0f,
       0.0f,
-      0.0f,
+      1.0f,
       0.25,
       false },
-    // Closed hat on the offbeat: 80 .. 90 (capped at 89), pushed 0 .. 9 ms.
+    // Closed hat on the offbeat: 81 .. 87, pushed 0 .. 2 ms.
     { LayerKindE::ANCHOR,
       { 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0 },
       { 0, 0, V( 84 ), 0, 0, 0, V( 84 ), 0, 0, 0, V( 84 ), 0, 0, 0, V( 84 ), 0 },
-      V( 5 ),
+      V( 3 ),
       0.0f,
-      9.0f,
+      2.0f,
       1.0f,
       0.1,
       false },
-    // Rolling hat: .9 / .7; base 64, accents 100 on the quarters and 80 before them; swung. Motion, as Dok. 8.2 says: the
+    // Rolling hat: the sixteenths between, 84 after the kick and 100 before the next, so the roll leans into it (the records'
+    // highs, Raw: 0.68 and 0.80; its accent used to be the quarter's, which the kick owns and never let sound); swung. Nine
+    // in ten sound: with seven in ten the roll had holes, others every bar (28.12.2026). Motion, as Dok. 8.2 says: the
     // reference measurement (PLAN 13.4, 27.09.2026) puts the hypnotic records' bar similarity at 0.87, and the study with
     // this layer rolled anew each bar at 0.87 too; as a loop it read 0.98 (steadier than any profile's references).
     { LayerKindE::MOTION,
-      { .9f, .7f, .9f, .7f, .9f, .7f, .9f, .7f, .9f, .7f, .9f, .7f, .9f, .7f, .9f, .7f },
-      { V( 100 ), V( 64 ), V( 64 ), V( 80 ), V( 100 ), V( 64 ), V( 64 ), V( 80 ), V( 100 ), V( 64 ), V( 64 ), V( 80 ),
-        V( 100 ), V( 64 ), V( 64 ), V( 80 ) },
-      V( 12 ),
+      { 0, .9f, .9f, .9f, 0, .9f, .9f, .9f, 0, .9f, .9f, .9f, 0, .9f, .9f, .9f },
+      { 0, V( 84 ), V( 88 ), V( 100 ), 0, V( 84 ), V( 88 ), V( 100 ), 0, V( 84 ), V( 88 ), V( 100 ), 0, V( 84 ),
+        V( 88 ), V( 100 ) },
+      V( 4 ),
       0.0f,
       0.0f,
       1.0f,
       0.1,
       false },
-    // Open hat on the offbeats, 64 .. 90 (the one on beat 2 at 64), pushed 5 .. 15 ms.
+    // Open hat on every offbeat alike, 77 .. 83, pushed 1 .. 3 ms. (It fell on some offbeats only and was softer on beat
+    // 2: beat against beat our highs differed by 0.09 to 0.13, the records' by 0.02 to 0.04, 28.12.2026.)
     { LayerKindE::LOOP,
-      { 0, 0, .6f, 0, 0, 0, .9f, 0, 0, 0, .6f, 0, 0, 0, .9f, 0 },
-      { 0, 0, V( 77 ), 0, 0, 0, V( 64 ), 0, 0, 0, V( 77 ), 0, 0, 0, V( 77 ), 0 },
-      V( 8 ),
-      5.0f,
-      15.0f,
+      { 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0 },
+      { 0, 0, V( 80 ), 0, 0, 0, V( 80 ), 0, 0, 0, V( 80 ), 0, 0, 0, V( 80 ), 0 },
+      V( 3 ),
+      1.0f,
+      3.0f,
       1.0f,
       0.5,
       false },
-    // Ride on the eighths, 100 and 70 alternating, half swung.
+    // Ride on the eighths, 100 and 70 alternating, swung.
     { LayerKindE::LOOP,
       { .8f, 0, .8f, 0, .8f, 0, .8f, 0, .8f, 0, .8f, 0, .8f, 0, .8f, 0 },
       { V( 100 ), 0, V( 70 ), 0, V( 100 ), 0, V( 70 ), 0, V( 100 ), 0, V( 70 ), 0, V( 100 ), 0, V( 70 ), 0 },
-      V( 5 ),
+      V( 3 ),
       0.0f,
-      5.0f,
-      0.5f,
+      2.0f,
+      1.0f,
       0.5,
       false },
     // Clap A: 2 and 4, 110 .. 127, straight.
@@ -112,75 +115,75 @@ const LayerDef Layers[NumLayers] = {
     // Clap B: displaced.
     { LayerKindE::LOOP,
       { 0, 0, 0, 0, .8f, 0, 0, .5f, 0, .5f, 0, 0, .8f, 0, 0, .5f },
-      { 0, 0, 0, 0, V( 118 ), 0, 0, V( 105 ), 0, V( 105 ), 0, 0, V( 118 ), 0, 0, V( 105 ) },
-      V( 8 ),
+      { 0, 0, 0, 0, V( 118 ), 0, 0, V( 96 ), 0, V( 88 ), 0, 0, V( 118 ), 0, 0, V( 96 ) },
+      V( 4 ),
       0.0f,
       0.0f,
-      0.0f,
+      1.0f,
       0.25,
       false },
-    // Clap ghosts: 50 .. 70, pushed 5 .. 12 ms, swung.
+    // Clap ghosts: 55 .. 65, pushed 1 .. 3 ms, swung.
     { LayerKindE::MOTION,
       { 0, .15f, 0, .15f, 0, .15f, 0, .2f, 0, .15f, 0, .15f, 0, .15f, 0, .25f },
       { 0, V( 60 ), 0, V( 60 ), 0, V( 60 ), 0, V( 60 ), 0, V( 60 ), 0, V( 60 ), 0, V( 60 ), 0, V( 60 ) },
-      V( 10 ),
-      5.0f,
-      12.0f,
+      V( 5 ),
+      1.0f,
+      3.0f,
       1.0f,
       0.25,
       true },
-    // Shaker: 70 .. 100, pushed 5 .. 15 ms, swung.
+    // Shaker: 92 on the first and third offbeat, 72 between, pushed 1 .. 4 ms, swung.
     { LayerKindE::MOTION,
       { 0, 0, .7f, 0, 0, 0, .4f, 0, 0, 0, .7f, 0, 0, 0, .4f, 0 },
-      { 0, 0, V( 85 ), 0, 0, 0, V( 85 ), 0, 0, 0, V( 85 ), 0, 0, 0, V( 85 ), 0 },
-      V( 14 ),
-      5.0f,
-      15.0f,
+      { 0, 0, V( 92 ), 0, 0, 0, V( 72 ), 0, 0, 0, V( 92 ), 0, 0, 0, V( 72 ), 0 },
+      V( 4 ),
+      1.0f,
+      4.0f,
       1.0f,
       0.25,
       true },
-    // Tom/conga in the gaps.
+    // Tom/conga in the gaps: soft after the kick, its accent before the next one, the loudest before the bar's.
     { LayerKindE::LOOP,
       { 0, .3f, 0, .3f, 0, .3f, 0, .3f, 0, .3f, 0, .3f, 0, .4f, .2f, .5f },
-      { 0, V( 85 ), 0, V( 85 ), 0, V( 85 ), 0, V( 85 ), 0, V( 85 ), 0, V( 85 ), 0, V( 85 ), V( 85 ), V( 85 ) },
-      V( 14 ),
-      5.0f,
-      15.0f,
+      { 0, V( 66 ), 0, V( 88 ), 0, V( 66 ), 0, V( 88 ), 0, V( 66 ), 0, V( 88 ), 0, V( 66 ), V( 76 ), V( 100 ) },
+      V( 4 ),
+      1.0f,
+      4.0f,
       1.0f,
       0.25,
       true },
-    // Rim: 70 .. 90, straight; 4 ms early where it meets the kick.
+    // Rim: 76 .. 84, swung with the rest; 4 ms early where it meets the kick.
     { LayerKindE::LOOP,
       { .4f, 0, 0, 0, 0, 0, .2f, 0, 0, 0, 0, 0, 0, 0, .2f, 0 },
       { V( 80 ), 0, 0, 0, 0, 0, V( 80 ), 0, 0, 0, 0, 0, 0, 0, V( 80 ), 0 },
-      V( 5 ),
+      V( 4 ),
       0.0f,
       0.0f,
-      0.0f,
+      1.0f,
       0.1,
       true },
-    // Bass: the sixteenth ostinato around the kicks, 90 .. 110, half swung.
+    // Bass: the sixteenth ostinato around the kicks, 95 .. 105, swung.
     { LayerKindE::LOOP,
       { 0, .5f, .8f, .5f, 0, .5f, .8f, .5f, 0, .5f, .8f, .5f, 0, .5f, .8f, .6f },
       { 0, V( 100 ), V( 100 ), V( 100 ), 0, V( 100 ), V( 100 ), V( 100 ), 0, V( 100 ), V( 100 ), V( 100 ), 0, V( 100 ),
         V( 100 ), V( 100 ) },
       V( 5 ),
       0.0f,
-      5.0f,
-      0.5f,
+      1.0f,
+      1.0f,
       0.2,
       false },
     // Ping: its figure is cyclic (RackPlan::cycle); the table only gives its velocity, spread and feel.
-    { LayerKindE::LOOP, { 0 }, { V( 95 ) }, V( 14 ), 0.0f, 6.0f, 0.5f, 0.25, true },
+    { LayerKindE::LOOP, { 0 }, { V( 95 ) }, V( 5 ), 0.0f, 2.0f, 1.0f, 0.25, true },
     // Chord: Dok. 8.2's stab -- the downbeat .6, the third eighth .3, beat 3's offbeat .4; 79 % velocity with a wide spread
-    // (Brootle's "Random Velocity 79 %"), straight, an eighth long.
+    // (Brootle's "Random Velocity 79 %"), swung with the rest, an eighth long.
     { LayerKindE::LOOP,
       { .6f, 0, 0, 0, 0, 0, .3f, 0, 0, 0, .4f, 0, 0, 0, 0, 0 },
       { V( 100 ), 0, 0, 0, 0, 0, V( 100 ), 0, 0, 0, V( 100 ), 0, 0, 0, 0, 0 },
       V( 20 ),
       0.0f,
       0.0f,
-      0.0f,
+      1.0f,
       0.5,
       false },
     // Drone: a note on the downbeat of every eighth bar, held for them (realizeBar).
@@ -200,8 +203,8 @@ const LayerDef Layers[NumLayers] = {
         V( 96 ), V( 96 ), V( 96 ), V( 96 ) },
       V( 6 ),
       0.0f,
-      3.0f,
-      0.5f,
+      1.0f,
+      1.0f,
       0.18,
       false },
     // Texture: a note a bar, which gates it (Drone.h).
@@ -244,7 +247,8 @@ enum SaltE : uint64_t
     JITTER = 16,
     CYCLE = 17,
     FILL = 18,
-    ACID = 19
+    ACID = 19,
+    ACCENT = 20
 };
 
 /**
@@ -481,14 +485,16 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
     {
         LayerIdE candidates[] = { LayerIdE::TOM_CONGA, LayerIdE::RIM, LayerIdE::SHAKER };
         for ( int i = 2; i > 0; --i ) std::swap( candidates[i], candidates[rng.below( i + 1 )] );
-        static const int Periods[] = { 3, 5, 6, 7, 12 };
+        static const int Periods[] = {
+            3, 5, 6, 7, 12, 13, 15
+        };   // (28.12.2026: 13 and 15 slip by a step or three a bar)
         const int        polys = rng.uniform() < st.m_polymeterChance ? ( rng.uniform() < 0.5f ? 2 : 1 ) : 0;
         for ( int c = 0; c < 3; ++c )
         {
             const int li = static_cast<int>( candidates[c] );
             if ( c < polys )
             {
-                const int period = Periods[rng.below( 5 )];
+                const int period = Periods[rng.below( 7 )];
                 const int k = std::max( 1, static_cast<int>( std::lround( period / 3.0 ) ) );
                 plan.m_period[li] = period;
                 plan.m_resetBars[li] = 16;
@@ -1003,16 +1009,24 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
         {
             if ( !on[i][s] ) continue;
             NoteEvent n;
-            // Velocity: the step's (a cyclic or Euclidean layer: its loudest step's), a random spread, the collision dip.
-            const float base = pattern || d.m_vel[s] <= 0.0f ? baseVelocity( d ) : d.m_vel[s];
+            // Velocity: the step's, a small random spread, the collision dip. A cyclic or Euclidean layer's accents are its
+            // own (28.12.2026: every hit had the loudest step's, and a loop without accents does not groove): one place in
+            // three at full strength, the others at 0.6 or 0.75, drawn once for the track, so they come round with the loop.
+            float base = pattern || d.m_vel[s] <= 0.0f ? baseVelocity( d ) : d.m_vel[s];
+            if ( pattern )
+            {
+                const int   place = isCyclic( plan, i ) ? cyclePos( plan, i, spec.m_bar, s ) : s;
+                const float a = roll( seedOf( plan, i, 0 ), i, ACCENT, static_cast<uint64_t>( place ) );
+                base *= a < 0.34f ? 1.0f : a < 0.67f ? 0.75f : 0.6f;
+            }
             float       vel = base + d.m_velRandom * ( 2.0f * roll( seedOf( plan, i, variant ), i, VEL,
                                                                     static_cast<uint64_t>( spec.m_bar ) * 16 + s ) -
                                                        1.0f );
             double      offMs = plan.m_offsetMs[i];
             const bool  kickHere = on[L( LayerIdE::KICK )][s] || on[L( LayerIdE::GHOST_KICK )][s];
-            const bool  hatHere =
-                on[L( LayerIdE::CLOSED_HAT )][s] || on[L( LayerIdE::ROLLING_HAT )][s] || on[L( LayerIdE::OPEN_HAT )][s];
-            if ( d.m_perc && ( kickHere || hatHere ) )
+            // (On a hat's step the percussion no longer dips: the rolling hat is drawn anew every bar, and the loops under it
+            // went up and down with its dice.)
+            if ( d.m_perc && kickHere )
             {
                 if ( id == LayerIdE::RIM && kickHere )
                     offMs = -4.0;   // the sidestick 4 ms before the kick (Dok. 8.3)

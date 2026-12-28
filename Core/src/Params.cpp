@@ -80,7 +80,7 @@ const ParamDesc ComposeParams[compose::COUNT] = {
     { "style", "Style", "", 0.0f, 3.0f, 0.0f, CurveE::CHOICE, StyleNames },
     { "minutes", "Length", "min", 2.0f, 16.0f, 7.0f, CurveE::LINEAR },
     { "swing", "Swing", "%", 50.0f, 66.0f, 53.0f, CurveE::LINEAR },   // MPC scale, Dok. 8.3
-    { "humanize", "Humanize", "ms", 0.0f, 10.0f, 3.0f, CurveE::LINEAR },
+    { "humanize", "Humanize", "ms", 0.0f, 10.0f, 0.7f, CurveE::LINEAR },
     { "low_owner", "Low End", "", 0.0f, 1.0f, 0.0f, CurveE::CHOICE, LowOwnerNames },
     { "auto", "Auto", "", 0.0f, 1.0f, 1.0f, CurveE::TOGGLE },
     { "form", "Form", "", 0.0f, 3.0f, 0.0f, CurveE::CHOICE, FormChoiceNames },

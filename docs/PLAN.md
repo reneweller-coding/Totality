@@ -21,6 +21,42 @@ aus einer zitierten Quelle, **[A]** daraus abgeleitet, **[I]** inferiert und zu 
 wird, ist [I], bis es gemessen ist.
 
 
+## Ping und Groove (28.12.2026)
+
+**Ping.** Der Nutzer: Gibt es das im echten Berlin-Techno überhaupt? Als Leitstimme kaum. Die Rolle stammte ungeprüft aus
+der Ergänzung vom 27.09. (Punkt 1), und ein Fehler machte sie zur Regel: `applyArchetype` setzt die Chancen der drei
+Leitstimmen auf null, danach gewann in Tool und Roller immer die erste der Liste. Anteil als Leitstimme vorher und nachher
+(je 100 Seeds): Hypnotic 69 und 14, Ostgut 41 und 4, Dub 26 und 5, Raw 57 und 5. Die Leitstimme hat eine eigene Tabelle
+(`LeadW`); wo der Ping spielt, ist er ein Akzent (2,9 statt 6,4 Anschläge je Takt, meist ein Ton, Pegel bei Conga und Rim).
+
+**Groove.** Der Nutzer: Es groovt noch nicht. Seine fünf Hinweise (atmender Rumble, Swing und Gegenrhythmen, Anschläge und
+Geisternoten, Raum, Sättigung) gab es im Code alle, sie kamen nur nicht an. Gemessen an zwölf Tracks (vier Stile, Seeds 201
+bis 203) gegen `ref_stats.json`:
+
+- **Kick und Rumble** (`compose/LowEnd.*`): In vier zerlegten Tracks schwoll der Rumble bis 4, 14, 14 und 15 dB unter die Kick
+  an, je nach Presets, und in fünf der zwölf klang der Bassbereich nach der Kick nur ab. Der Komponist spielt sich beide jetzt fünf Schläge lang selbst
+  vor (etwa 20 ms je Track; dasselbe Paar nur einmal), kürzt die Kick, bis sie nach einem Drittel des Schlags 20 dB gefallen ist (Dub: kurz vor der Hälfte), und stellt den Rumble
+  auf einen Abstand je Stil. Reicht der Regler nicht (etwa jeder achte Rumble), bleibt er bei +6 dB.
+- **Ein Swing für alle:** Hats swingten ganz, Bass, Ride, 303 und Ping halb, Claps, Rim und Akkord gar nicht, dazu feste
+  Verspätungen bis 15 ms und 3 ms Zufall. Jetzt swingt alles außer der Kick gleich weit, die festen Verspätungen bleiben
+  unter 4 ms, der Zufall bei 0,7 ms. Bereiche: Hypnotic 53 bis 58 %, Ostgut 52 bis 57, Dub 51 bis 54, Raw 52 bis 56. Sie
+  folgen den Hinweisen des Nutzers; an den Platten ist der Swing nicht gemessen.
+- **Akzente:** Die Anschlagstärke war die Amplitude selbst (100 gegen 64: 3,9 dB). Jetzt 36 dB je Zehnerpotenz um
+  Anschlag 89 (`kitVelocity`), also 7 dB. Toms, Shaker und die zyklischen und euklidischen Muster haben eigene Akzente, die
+  mit dem Muster wiederkehren; vorher war jeder Schlag gleich stark, mit Zufall darauf.
+- **Rollende Hat:** Ihr Akzent lag auf dem Viertel, das der Kick gehört und nie erklang. Jetzt steigt sie zum nächsten
+  Schlag an und spielt neun von zehn Sechzehnteln. Über 5 kHz lag sie 7 bis 13 dB unter dem Offbeat; der ist in Hypnotic,
+  Dub und Raw 4 dB leiser, denn eine Anhebung der Rolle ließ das Profil unverändert.
+- **Gegenrhythmen:** Perioden 13 und 15 dazu; Polymeter in Ostgut 60 %, Dub 50 %, Raw 65 % der Tracks.
+- **Raum:** 5 dB leiser und kürzer (außer Dub). Er lag in den Lücken fast so laut wie die Hats.
+
+Tieftonprofil (Fluss je Sechzehntel, Viertel = 1; e, und, a), Median, gemessen vor der letzten Änderung an den Hats: Hypnotic vorher 0,63 0,75 0,69, jetzt 0,86 0,92 0,86,
+Platten 0,97 0,95 0,96; Dub 0,68 0,70 0,76, jetzt 0,80 0,86 0,78, Platten 0,76 0,85 0,81; Raw 0,55 0,71 0,62, jetzt 0,65
+0,84 0,76, Platten 0,81 0,73 0,80; Ostgut 0,78 0,89 0,73, jetzt 0,82 0,91 0,74, Platten 0,65 0,68 0,74 (zu voll; der Rumble danach dort 2 dB
+leiser, nicht neu gemessen).
+Offen: In den Höhen bleiben die Zwischen-Sechzehntel in Raw und Dub unter denen der Platten, das Komponieren großer Sets dauert
+länger (`testFactorySets` 42 statt 8 s), und nichts davon ist von mir gehört, nur gemessen.
+
 ## Neue Klänge: jedes Preset ein eigener Entwurf (27.12.2026)
 
 Auftrag des Nutzers: Presets reparieren statt überspringen, mehr Vielfalt vor allem bei den Pads, alle Synths prüfen,

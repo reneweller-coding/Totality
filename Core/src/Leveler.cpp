@@ -379,6 +379,10 @@ BalanceDbT corrections( const Engine &e, const LevelMark &m, const BalanceDbT &f
     // (Phase 20: the lane that opens the track keeps its window -- ranked fourth, a Tribal track's conga lay 28 dB under the
     // kick through the intro it carries.)
     if ( m.m_front >= 0 && m.m_front < BalLanes ) lower[m.m_front] = 0.0f;
+    // (28.12.2026: nor does the rolling hat give way: its sixteenths carry the groove, and as the third or fourth of the hats
+    // they lay up to 6 dB under their window, behind the offbeat's.)
+    for ( int l = 0; l < BalLanes; ++l )
+        if ( role[l] == static_cast<int>( PercRoleE::ROLLING_HAT ) ) lower[l] = 0.0f;
     BalanceDbT out{};
     for ( int p = 0; p < BalParts; ++p )
     {
@@ -545,7 +549,13 @@ void balanceWindow( const std::array<float, 4> &styleMix, int part, int role, fl
         const PercRoleE    pr = static_cast<PercRoleE>( r );
         const bool hatLike = pr == PercRoleE::CLOSED_HAT || pr == PercRoleE::ROLLING_HAT || pr == PercRoleE::OPEN_HAT ||
                              pr == PercRoleE::RIDE || pr == PercRoleE::SHAKER;
-        const float shift = dub * ( hatLike ? -6.0f : -3.0f );
+        float shift = dub * ( hatLike ? -6.0f : -3.0f );
+        // The hats against each other by style (28.12.2026): on Hypnotic and Dub records the sixteenths between are nearly as
+        // strong as the offbeat (0.92 of it in the highs), on Raw's 0.7 to 0.85, on Ostgut's half. Ours lay 7 to 13 dB under
+        // it over 5 kHz. The offbeat comes down for the most part: raising the rolling hat alone left the profile as it was.
+        static const float Roll[4] = { 3.0f, -3.0f, 3.0f, 2.0f }, Off[4] = { -4.0f, 0.0f, -4.0f, -4.0f };
+        if ( pr == PercRoleE::ROLLING_HAT || pr == PercRoleE::CLOSED_HAT || pr == PercRoleE::OPEN_HAT )
+            for ( int s = 0; s < 4; ++s ) shift += w[s] / sum * ( pr == PercRoleE::ROLLING_HAT ? Roll[s] : Off[s] );
         lo = LaneLo[r] + shift;
         hi = LaneHi[r] + shift;
         return;

@@ -27,6 +27,17 @@ namespace
 constexpr double PiD = 3.141592653589793;   ///< pi
 constexpr float  BassMinCut =
     100.0f;                        ///< the bass synth's and the 303's lowest low cut: under it only kick, rumble, sub
+/**
+ * @brief The loudness of a kit hit at @p velocity: 36 dB per tenfold about velocity 89, which stays as loud as it was.
+ *        (28.12.2026: the velocity was the amplitude itself, 20 dB per tenfold; an accent at 100 stood 3.9 dB over a hit at
+ *        64, and the hats read as a machine gun. SFZ and DLS instruments take 40.)
+ * @param[in] velocity  0 .. 1
+ * @return the amplitude, 0 .. 1
+ */
+float kitVelocity( float velocity )
+{
+    return std::min( 1.0f, 0.7f * std::pow( std::max( 0.0f, velocity ) / 0.7f, 1.8f ) );
+}
 constexpr float GlueMix = 0.35f;   ///< the glue in parallel (PLAN 8.4)
 /** The room's makeup: the FDN returns quietly (Ephemeris: +4 dB at sends of 0.3); +12 dB made it audible in Phase 2, the
  *  fit against the references' width another +10 dB (Params.cpp, MixParams), so space.level's 0 dB is the fitted room. */
@@ -665,7 +676,7 @@ void Deck::dispatchPlayed( const Ev &e )
     {
         const int lane = laneOf( part );
         if ( lane >= 0 && !muted( m_laneIsHat[lane] ? perform::MUTE_HATS : perform::MUTE_PERC ) )
-            m_kit.trigger( lane, e.m_velocity, e.m_shift, e.m_late );
+            m_kit.trigger( lane, kitVelocity( e.m_velocity ), e.m_shift, e.m_late );
         return;
     }
     }
