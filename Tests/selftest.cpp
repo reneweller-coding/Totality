@@ -1397,6 +1397,45 @@ void testFigure()
            steady == motifs ? fmt( "%d motifs", motifs ) : first );
     check( wavy == bodies && moving == tracks, "the body runs in waves, something moves between the operations",
            wavy == bodies && moving == tracks ? fmt( "%d bodies", bodies ) : first );
+    // 28.12.2026: the ping seldom leads (41 of 100 Ostgut and 57 of 100 Raw tracks before, by a fault: the lead was read
+    // from chances the archetype had just set to nothing), and where it plays it is a struck accent: five hits a bar at most
+    // on one or two pitch classes.
+    int         leads[4] = {}, busy = 0, played = 0;
+    std::string where;
+    for ( int style = 0; style < 4; ++style )
+    {
+        for ( uint64_t seed = 101; seed <= 124; ++seed )
+        {
+            auto p = std::make_unique<ParamStore>();
+            p->set( p->find( "compose.style" ), static_cast<float>( style ) );
+            TrackInfo   info;
+            const Score s = composeTrack( *p, seed, TrackRequest{}, nullptr, std::string(), &info );
+            leads[style] += info.m_figure == static_cast<int>( LayerIdE::PING ) ? 1 : 0;
+            std::map<int, int> hits;
+            std::set<int>      tones;
+            for ( const NoteEvent &n : s.m_notes )
+            {
+                if ( n.m_part != PartE::PING ) continue;
+                ++hits[static_cast<int>( std::floor( n.m_beat / 4.0 + 1e-3 ) )];
+                tones.insert( n.m_pitch % 12 );
+            }
+            if ( hits.empty() ) continue;
+            ++played;
+            int notes = 0;
+            for ( const auto &[bar, count] : hits ) notes += count;
+            if ( notes > 5 * static_cast<int>( hits.size() ) || tones.size() > 2 )
+            {
+                ++busy;
+                if ( where.empty() )
+                    where = fmt( "%s seed %d: %.1f hits a bar, %zu tones", StyleNames[style], static_cast<int>( seed ),
+                                 static_cast<double>( notes ) / static_cast<double>( hits.size() ), tones.size() );
+            }
+        }
+    }
+    check( leads[0] <= 8 && leads[1] <= 4 && leads[2] <= 4 && leads[3] <= 4, "the ping seldom leads a track",
+           fmt( "of 24 each: Hypnotic %d, Ostgut %d, Dub %d, Raw %d", leads[0], leads[1], leads[2], leads[3] ) );
+    check( busy == 0, "where the ping plays it is an accent: five hits a bar at most, one or two tones",
+           busy == 0 ? fmt( "%d tracks", played ) : where );
     // The figure drawn again: another motif for the same voice; the kick stays. (A Stab track: it has one.)
     auto p = std::make_unique<ParamStore>();
     p->set( p->find( "compose.style" ), 1.0f );

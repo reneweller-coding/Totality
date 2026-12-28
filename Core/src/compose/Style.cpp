@@ -21,7 +21,7 @@ using LT = LayerIdE;   ///< The layers, shortly.
 /// Designated initialisers (C++20): every value stands by its name, in the order of Style.h.
 const StyleProfile Profiles[] = {
     // Hypnotic: the centre. The rumble owns the low end (0.7); a processed, rolling 909 kick; two or three cyclic layers;
-    // the ping's ostinato, drones and texture; the chord seldom. Tool 0.5, Endless 0.3, Peak 0.2 (PLAN 2.8).
+    // drones and texture, the ping now and then; the chord seldom. Tool 0.5, Endless 0.3, Peak 0.2 (PLAN 2.8).
     {
         .m_name = "Hypnotic",
         .m_bpmLow = 128.0f,
@@ -40,10 +40,10 @@ const StyleProfile Profiles[] = {
                     { LT::SHAKER, 0.6f },
                     { LT::TOM_CONGA, 0.5f },
                     { LT::RIM, 0.5f },
-                    { LT::PING, 0.9f },
+                    { LT::PING, 0.2f },
                     { LT::ACID, 0.05f },
                     { LT::CHORD, 0.2f },
-                    { LT::DRONE, 0.6f },
+                    { LT::DRONE, 0.8f },
                     { LT::TEXTURE, 0.5f } },
         .m_mutation = 0.25f,
         .m_motionScale = 1.0f,
@@ -106,7 +106,7 @@ const StyleProfile Profiles[] = {
                     { LT::SHAKER, 0.5f },
                     { LT::TOM_CONGA, 0.5f },
                     { LT::RIM, 0.5f },
-                    { LT::PING, 0.3f },
+                    { LT::PING, 0.1f },
                     { LT::ACID, 0.25f },
                     { LT::CHORD, 0.4f },
                     { LT::DRONE, 0.2f },
@@ -166,7 +166,7 @@ const StyleProfile Profiles[] = {
                     { LT::SHAKER, 0.6f },
                     { LT::TOM_CONGA, 0.2f },
                     { LT::RIM, 0.5f },
-                    { LT::PING, 0.3f },
+                    { LT::PING, 0.1f },
                     { LT::ACID, 0.0f },
                     { LT::CHORD, 0.95f },
                     { LT::DRONE, 0.3f },
@@ -234,7 +234,7 @@ const StyleProfile Profiles[] = {
                     { LT::SHAKER, 0.6f },
                     { LT::TOM_CONGA, 0.8f },
                     { LT::RIM, 0.6f },
-                    { LT::PING, 0.3f },
+                    { LT::PING, 0.1f },
                     { LT::ACID, 0.35f },
                     { LT::CHORD, 0.05f },
                     { LT::DRONE, 0.2f },

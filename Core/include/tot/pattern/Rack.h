@@ -236,9 +236,8 @@ RackPlan makeRackPlan( const ParamStore &p, uint64_t seed );
  *   three and an answer of two over two bars, E(5,16) off the downbeat.
  * - **The bass**: a riff off the quarters -- the offbeat bass, the gallop, a rolling line, a syncopated or a sparse
  *   one; the octave on one or two places (p 0.3 each), the alphabet's second tone at the end of the motif.
- * - **The ping**: a cycle of 16 (0.35), 12 (0.2), 7 (0.25) or 5 (0.2) sixteenths, Euclidean and rotated, of up to three
- *   tones -- the root on its first onset, the others root 0.45, a second tone 0.35 (fifth, flat seventh, octave, minor
- *   third, fourth), a third 0.2.
+ * - **The ping**: a cycle of 16 (0.35), 12 (0.2), 7 (0.25) or 5 (0.2) sixteenths, Euclidean and rotated, two to four hits
+ *   a bar on the root; three in ten answer on the fifth or the octave, on the cycle's last hit.
  *
  * LayerId::Count clears the figure. The motif comes from @p seed alone (the composer's stream "figure").
  * @param[in,out] plan   the plan, changed in place

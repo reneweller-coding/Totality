@@ -130,7 +130,7 @@ nothing tonal plays in the first and last 32 bars, so two tracks can be mixed wi
 Every track is of a kind as well as of a style, its archetype: a Tool (the groove and its automation), a Roller (toms,
 shaker and rim in polymeters, the percussion up front), a Stab, an Acid or a Bleep track (the chord's stabs, a 303
 line or the ping as its figure), a Dub Chord track (the chord with its echo chain) or a Tribal track (toms, claps and
-rims, fills, a kick-out). Each style draws them with its own weights -- Hypnotic mostly Rollers and Bleeps, Ostgut
+rims, fills, a kick-out). Each style draws them with its own weights -- Hypnotic mostly Rollers and Tools, Ostgut
 Stabs and Tools, Dub its Dub Chords, Raw Acid and Tribal tracks --; Archetype fixes one, and a set never plays two of a
 kind in a row. The archetypes with a melodic figure play it the same one or two bars from its entry (the body's
 second block; a bass riff with the body) to the end, and it changes only through its filters. Between the operations the body

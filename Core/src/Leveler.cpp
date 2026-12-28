@@ -525,8 +525,9 @@ void balanceWindow( const std::array<float, 4> &styleMix, int part, int role, fl
     // clap under the conga. Dub's hats 6 dB lower and its other percussion 3 (measured apart from the rest by
     // harmonic-percussive separation, the Dub records' hats lie 8 dB under the others'; our Hypnotic hats already over
     // the records', so no window pushes hats up past the closed hat's -8). The tonal voices per style: the lead voices
-    // at the FX's -10, Dub's chord in front, the sustained voices lower, their peak being nearly their level. [I], to be
-    // heard.
+    // at the FX's -10, Dub's chord in front, the sustained voices lower, their peak being nearly their level. The ping with
+    // the conga and the rim (28.12.2026): at the lead voices' level it was louder than the whole percussion in the mids of
+    // six tracks in eight. [I], to be heard.
     float w[4] = { styleMix[0], styleMix[1], styleMix[2], styleMix[3] };
     float sum = w[0] + w[1] + w[2] + w[3];
     if ( sum <= 0.0f )
@@ -550,7 +551,7 @@ void balanceWindow( const std::array<float, 4> &styleMix, int part, int role, fl
         return;
     }
     static const float Lo[BalParts - BalLanes][4] = {
-        { -11.0f, -11.0f, -12.0f, -11.0f },   // ping
+        { -16.0f, -16.0f, -17.0f, -16.0f },   // ping
         { -9.0f, -9.0f, -8.0f, -9.0f },       // bass
         { -11.0f, -11.0f, -12.0f, -10.0f },   // acid
         { -12.0f, -11.0f, -10.0f, -12.0f },   // chord
@@ -558,7 +559,7 @@ void balanceWindow( const std::array<float, 4> &styleMix, int part, int role, fl
         { -22.0f, -22.0f, -20.0f, -22.0f },   // texture
     };
     static const float Hi[BalParts - BalLanes][4] = {
-        { -8.0f, -8.0f, -8.0f, -8.0f }, { -5.0f, -5.0f, -4.0f, -5.0f },     { -8.0f, -8.0f, -8.0f, -7.0f },
+        { -12.0f, -12.0f, -13.0f, -12.0f }, { -5.0f, -5.0f, -4.0f, -5.0f },     { -8.0f, -8.0f, -8.0f, -7.0f },
         { -8.0f, -8.0f, -6.0f, -8.0f }, { -12.0f, -12.0f, -10.0f, -12.0f }, { -16.0f, -16.0f, -14.0f, -16.0f },
     };
     const int k = part - BalLanes;

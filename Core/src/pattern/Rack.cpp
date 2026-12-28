@@ -440,7 +440,8 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
     for ( int i = 0; i < 4; ++i ) plan.m_bassSet[i] = i < pick->m_n ? pick->m_s[i] : 0;
 
     // Phase 2. The ping's figure: a polymeter of 5 or 7 sixteenths (p 0.35 each) or a slipping loop of 15 or 17 (p 0.15
-    // each), Euclidean, rotated; one or two pitch classes around the root in 220 .. 415 Hz (PLAN 5.5).
+    // each), Euclidean, rotated; one pitch, seldom two, around the root in 220 .. 415 Hz (PLAN 5.5). Two or three hits a bar:
+    // with six it stood in front of the percussion like a melody (28.12.2026).
     {
         const int   li = static_cast<int>( LayerIdE::PING );
         const float w = rng.uniform();
@@ -449,7 +450,7 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
             period == 5 ? 2 : ( period == 7 ? 3 : ( period == 15 ? 5 + rng.below( 2 ) : 6 + rng.below( 2 ) ) );
         plan.m_period[li] = period;
         plan.m_resetBars[li] = period > 12 ? 32 : 16;
-        plan.m_cycle[li] = rotateMask( euclidMask( k, period ), period, rng.below( period ) );
+        plan.m_cycle[li] = rotateMask( euclidMask( k / 2, period ), period, rng.below( period ) );
         plan.m_pingRoot = 57 + ( ( plan.m_keyRoot - 9 + 12 ) % 12 );   // A3 = 57 .. G#4 = 68
         static const int   Second[] = { 7, 10, 12, 3, 5 };
         static const float SecondW[] = { 0.35f, 0.25f, 0.20f, 0.10f, 0.10f };
@@ -466,9 +467,13 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
             }
         }
         if ( !inScale( plan.m_scale, second ) ) second = 7;
-        const bool twoTones = rng.uniform() < 0.7f;
+        // (Drawn as when seven in ten had a second tone, so the rest of the plan stays the seed's.)
+        const float tones = rng.uniform();
         for ( int pos = 0; pos < period; ++pos )
-            plan.m_pingNote[pos] = plan.m_pingRoot + ( ( twoTones && rng.uniform() < 0.35f ) ? second : 0 );
+        {
+            const bool other = tones < 0.7f && rng.uniform() < 0.35f;
+            plan.m_pingNote[pos] = plan.m_pingRoot + ( other && tones < 0.2f ? second : 0 );
+        }
     }
     // Polymeter: one percussion layer with p 0.25, two with p 0.25, of period 3, 5, 6, 7 or 12, reset every 16 bars
     // (Dok. 8.2: "1-2 Perc-Layer ... p 0.5 pro Track"); the others Euclidean with p 0.4 -- E(3,8) twice, or five or
@@ -766,29 +771,20 @@ void makeFigure( RackPlan &plan, LayerIdE voice, uint64_t seed )
     }
     case LayerIdE::PING:
     {
+        // A struck accent, not a melody (28.12.2026, the user: what in real Berlin techno is like it?): two to four hits a
+        // bar on one pitch; three in ten answer on the fifth or the octave, on the cycle's last hit.
         const int   li = static_cast<int>( LayerIdE::PING );
         const float u = rng.uniform();
         const int   period = u < 0.35f ? 16 : u < 0.55f ? 12 : u < 0.8f ? 7 : 5;
-        const int   k = period == 16 ? 5 + rng.below( 3 ) : period == 12 ? 4 + rng.below( 2 ) : period == 7 ? 3 : 2;
+        const int   k = period == 16 ? 2 + rng.below( 3 ) : period == 12 ? 2 : period == 7 ? 1 + rng.below( 2 ) : 1;
         plan.m_period[li] = period;
         plan.m_resetBars[li] = 16;
         plan.m_cycle[li] = rotateMask( euclidMask( k, period ), period, rng.below( period ) );
-        static const int   Second[] = { 7, 10, 12, 3, 5 };
-        static const float SecondW[] = { 0.35f, 0.25f, 0.20f, 0.10f, 0.10f };
-        int                second = Second[weighted( SecondW, 5 )];
-        if ( !inKey( second ) ) second = 7;
-        static const int Third[] = { 3, 5, 7, 10, 12, 15 };
-        int              third = Third[rng.below( 6 )];
-        if ( third == second || !inKey( third ) ) third = second == 12 ? 7 : 12;
-        bool first = true;
-        for ( int pos = 0; pos < period; ++pos )
-        {
-            const float v = rng.uniform();
-            const bool  onset = ( ( plan.m_cycle[li] >> pos ) & 1u ) != 0;
-            const int   iv = ( onset && first ) ? 0 : v < 0.45f ? 0 : v < 0.8f ? second : third;
-            if ( onset ) first = false;
-            plan.m_pingNote[pos] = plan.m_pingRoot + iv;
-        }
+        for ( int pos = 0; pos < period; ++pos ) plan.m_pingNote[pos] = plan.m_pingRoot;
+        const bool answers = rng.uniform() < 0.3f;
+        const int  answer = rng.uniform() < 0.5f ? 7 : 12;
+        if ( answers && k > 1 )
+            plan.m_pingNote[std::bit_width( plan.m_cycle[li] ) - 1] = plan.m_pingRoot + answer;
         break;
     }
     default: plan.m_figure = LayerIdE::COUNT; break;

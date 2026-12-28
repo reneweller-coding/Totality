@@ -58,8 +58,8 @@ track's own score cues (the bars, the sections, the drops). `Tools/demo/make_dem
   track is a seed: the same seed gives the same track, sample for sample.
 * **One operation per 32-bar block**, events on the 8-bar lines, automation by two hands; eight candidates per block,
   the one chosen that keeps the bar similarity inside a corridor fitted to thirty reference tracks.
-* **A figure and waves.** Every track has a voice it is remembered by -- a ping motif, a dub stab, a bass riff or a
-  303 line --, and its body runs in waves of 32 or 64 bars that build towards a landing, drop something away just
+* **A figure and waves.** Every track has a voice it is remembered by -- a dub stab, a bass riff, a 303 line, now and then
+  a ping --, and its body runs in waves of 32 or 64 bars that build towards a landing, drop something away just
   before it and breathe in between.
 * **Kinds.** Every track is a Tool, Roller, Stab, Acid, Bleep, Dub Chord or Tribal, drawn by its style; a set never
   plays two of a kind in a row. The thumbs rate what plays, and with Favor Ratings the liked kinds and sounds come more

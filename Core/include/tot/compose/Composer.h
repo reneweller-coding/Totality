@@ -67,17 +67,17 @@ extern const char *const FormNames[];   ///< "Arc", "Peak", "Endless"
 /**
  * @brief Phase 13: what kind of track it is, beside its style -- a set changes between them as the records of a night do.
  *
- * - **Tool**: the DJ's functional track -- the groove and its automation, no melodic figure (a bass riff where the sub
- *   owns the low end, half the time), no stab or 303; Arc rather than Peak.
- * - **Roller**: the hypnotic percussive roller -- toms, shaker, rim and ghosts in polymeters, no ping, stab or 303; the
- *   percussion 3 dB up; Endless and Arc.
+ * - **Tool**: the DJ's functional track -- the groove and its automation, one voice beside it: half the time a bass riff
+ *   where the sub owns the low end, else the style's lead (the chord or the 303, seldom the ping); Arc rather than Peak.
+ * - **Roller**: the hypnotic percussive roller -- toms, shaker, rim and ghosts in polymeters, over them one voice as the
+ *   Tool's (a bass riff wherever the sub owns the low end); the percussion 3 dB up; Endless and Arc.
  * - **Stab**: the chord's stabs as the figure, the echo throws more often.
  * - **Acid**: the 303 line as the figure, its filter waves deeper; Peak more often.
- * - **Bleep**: the ping as the figure, 2 dB up, its waves deeper.
+ * - **Bleep**: the ping as the figure, its waves deeper: a struck accent among the percussion. Rare in every style.
  * - **Dub Chord**: the dub chord with its chain as the figure -- more echo, texture and drone, the throws most often.
- * - **Tribal**: toms, claps, rims and shaker, fills, the percussion 4 dB up; Peak, no melodic figure.
+ * - **Tribal**: toms, claps, rims and shaker, fills, the percussion 4 dB up; Peak; the style's lead as the Tool's.
  *
- * Each style draws them with its own weights (Hypnotic: Roller and Bleep; Ostgut: Stab and Tool; Dub: Dub Chord; Raw:
+ * Each style draws them with its own weights (Hypnotic: Roller and Tool; Ostgut: Stab and Tool; Dub: Dub Chord; Raw:
  * Acid and Tribal); compose.archetype fixes one, a set draws each track's so that none follows its own kind.
  */
 enum class ArchetypeE : int

@@ -139,11 +139,46 @@ const char *const ArchetypeKeys[] = { "mix.perc_level", "chord.level", "chord.du
 /** @brief Phase 13: the archetypes' weights per style (Hypnotic, Ostgut, Dub, Raw): Tool, Roller, Stab, Acid, Bleep, Dub
  *         Chord, Tribal. */
 const float ArchetypeW[4][static_cast<int>( ArchetypeE::COUNT )] = {
-    { 0.15f, 0.35f, 0.05f, 0.05f, 0.25f, 0.10f, 0.05f },
-    { 0.25f, 0.15f, 0.25f, 0.15f, 0.05f, 0.05f, 0.10f },
-    { 0.15f, 0.10f, 0.05f, 0.00f, 0.05f, 0.65f, 0.00f },
-    { 0.15f, 0.10f, 0.05f, 0.30f, 0.10f, 0.00f, 0.30f },
+    { 0.20f, 0.35f, 0.10f, 0.08f, 0.10f, 0.12f, 0.05f },
+    { 0.25f, 0.15f, 0.27f, 0.15f, 0.03f, 0.05f, 0.10f },
+    { 0.15f, 0.10f, 0.07f, 0.00f, 0.03f, 0.65f, 0.00f },
+    { 0.17f, 0.10f, 0.08f, 0.30f, 0.05f, 0.00f, 0.30f },
 };
+
+/** @brief The voices that can lead a Tool, a Roller or a Tribal track where no bass riff does. */
+constexpr LayerIdE LeadVoices[3] = { LayerIdE::CHORD, LayerIdE::ACID, LayerIdE::PING };
+/** @brief How often each of LeadVoices leads such a track, per style (Hypnotic, Ostgut, Dub, Raw). A table of its own
+ *         (28.12.2026): read from the pool's chances, which these archetypes had just set to nothing, the first in the
+ *         list won -- the ping led 41 of 100 Ostgut tracks and 57 of 100 Raw ones. A lead ping is rare on the records. */
+const float LeadW[4][3] = {
+    { 0.45f, 0.40f, 0.15f },
+    { 0.70f, 0.27f, 0.03f },
+    { 0.97f, 0.00f, 0.03f },
+    { 0.50f, 0.47f, 0.03f },
+};
+
+/**
+ * @brief The voice that leads a Tool, a Roller or a Tribal track without a bass riff, by the style's weights (LeadW).
+ * @param[in] prof  the profile (its style mix)
+ * @param[in] u     the draw, 0..1
+ * @return the chord, the 303 or the ping
+ */
+LayerIdE leadVoice( const StyleProfile &prof, float u )
+{
+    float w[3] = {}, sum = 0.0f;
+    for ( int k = 0; k < 3; ++k )
+    {
+        for ( int s = 0; s < 4; ++s ) w[k] += prof.m_styleMix[s] * LeadW[s][k];
+        sum += w[k];
+    }
+    float x = u * sum;
+    for ( int k = 0; k < 2; ++k )
+    {
+        if ( x < w[k] ) return LeadVoices[k];
+        x -= w[k];
+    }
+    return LeadVoices[2];
+}
 
 /**
  * @brief Sets layer @p id's chance in @p prof's pool (adds it where it is missing).
@@ -188,13 +223,13 @@ void applyArchetype( StyleProfile &prof, ArchetypeE a )
     case ArchetypeE::STAB:
         setChance( prof, LayerIdE::CHORD, 1.0f );
         setChance( prof, LayerIdE::ACID, 0.0f );
-        setChance( prof, LayerIdE::PING, 0.2f );
+        setChance( prof, LayerIdE::PING, 0.1f );
         prof.m_throwShare = std::min( 0.9f, prof.m_throwShare + 0.2f );
         break;
     case ArchetypeE::ACID:
         setChance( prof, LayerIdE::ACID, 1.0f );
         setChance( prof, LayerIdE::CHORD, 0.1f );
-        setChance( prof, LayerIdE::PING, 0.2f );
+        setChance( prof, LayerIdE::PING, 0.1f );
         prof.m_peakWeight *= 1.3f;
         break;
     case ArchetypeE::BLEEP:
@@ -214,7 +249,7 @@ void applyArchetype( StyleProfile &prof, ArchetypeE a )
         for ( LayerIdE id : { LayerIdE::TOM_CONGA, LayerIdE::CLAP_A, LayerIdE::RIM } ) setChance( prof, id, 1.0f );
         setChance( prof, LayerIdE::SHAKER, 0.8f );
         setChance( prof, LayerIdE::CHORD, 0.0f );
-        setChance( prof, LayerIdE::PING, 0.2f );
+        setChance( prof, LayerIdE::PING, 0.1f );
         setChance( prof, LayerIdE::ACID, 0.1f );
         prof.m_fillChance = std::min( 0.6f, prof.m_fillChance + 0.2f );
         prof.m_peakWeight *= 2.0f;
@@ -672,38 +707,27 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     // Dub Chord), the 303 (Acid), the ping (Bleep), a bass riff for half the Tools where the sub owns the low end. Phase 18
     // (28.09.2026, the user on a set and a track of the 19:54 build: "zum überwiegenden Teil nur aus Kick und Hi Hats"):
     // every track has one. The Roller rolls a bass riff where the sub owns the low end; the Roller over the rumble, the
-    // Tribal track and the other Tools take the style's lead -- of ping, chord and 303 the one its pool likes best
-    // (Hypnotic the ping, Ostgut and Dub the chord, Raw the 303). A monotonic track keeps its one tone: its figure plays
-    // the root and its octave, a chord's stab goes to the ping. It is in the pool whatever the pool drew, and stays when it
-    // must shrink. The voice is the layers' choice; its motif is the
-    // stream "figure"'s (makeFigure), so a reroll of the figure draws another motif for the same voice.
+    // Tribal track and the other Tools take the style's lead (leadVoice: Ostgut and Dub mostly the chord, Hypnotic
+    // and Raw the chord or the 303, the ping seldom). A monotonic track keeps its one tone: its figure plays the root and its octave, a chord's
+    // stab too. The figure is in the pool whatever the pool drew, and stays when it must shrink. The voice is the layers'
+    // choice; its motif is the stream "figure"'s (makeFigure), so a reroll of the figure draws another motif for the same
+    // voice.
     LayerIdE figure = LayerIdE::COUNT;
     {
         const float u = lr.uniform();
-        const auto  lead = [&prof]()
-        {
-            LayerIdE best = LayerIdE::PING;
-            float    most = -1.0f;
-            for ( const LayerChance &c : prof.m_pool )
-                if ( ( c.m_layer == LayerIdE::PING || c.m_layer == LayerIdE::CHORD || c.m_layer == LayerIdE::ACID ) &&
-                     c.m_chance > most )
-                {
-                    most = c.m_chance;
-                    best = c.m_layer;
-                }
-            return best;
-        };
         switch ( arch )
         {
-        case ArchetypeE::TOOL: figure = subOwns && u < 0.5f ? LayerIdE::BASS : lead(); break;
-        case ArchetypeE::ROLLER: figure = subOwns ? LayerIdE::BASS : lead(); break;
+        case ArchetypeE::TOOL:
+            // (Where the sub owns the low end the draw's lower half is the bass riff's, its upper half the lead's.)
+            figure = !subOwns ? leadVoice( prof, u ) : u < 0.5f ? LayerIdE::BASS : leadVoice( prof, 2.0f * u - 1.0f );
+            break;
+        case ArchetypeE::ROLLER: figure = subOwns ? LayerIdE::BASS : leadVoice( prof, u ); break;
         case ArchetypeE::STAB:
         case ArchetypeE::DUB_CHORD: figure = LayerIdE::CHORD; break;
         case ArchetypeE::ACID: figure = LayerIdE::ACID; break;
         case ArchetypeE::BLEEP: figure = LayerIdE::PING; break;
-        default: figure = lead(); break;   // the Tribal track
+        default: figure = leadVoice( prof, u ); break;   // the Tribal track
         }
-        if ( monotonic && figure == LayerIdE::CHORD ) figure = LayerIdE::PING;
         if ( figure != LayerIdE::COUNT )
         {
             const auto it = std::find( pool.begin(), pool.end(), figure );
@@ -954,8 +978,15 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     }
     makeFigure( plan, figure, streamSeed( tseed, cur, unit, "figure" ) );
     if ( monotonic )
-        for ( int8_t &fp : plan.m_figPitch )
-            fp = fp == 12 ? static_cast<int8_t>( 12 ) : static_cast<int8_t>( 0 );   // (its one tone)
+    {   // its one tone: the root and its octave, the chord's stab too
+        for ( int8_t &fp : plan.m_figPitch ) fp = fp == 12 ? static_cast<int8_t>( 12 ) : static_cast<int8_t>( 0 );
+        for ( int k = 0; k < 64; ++k )
+            if ( ( plan.m_pingNote[k] - plan.m_pingRoot ) % 12 != 0 ) plan.m_pingNote[k] = plan.m_pingRoot;
+        plan.m_shuttleBars = 0;
+        plan.m_nChordTones = 2;
+        plan.m_chordTones[0] = 0;
+        plan.m_chordTones[1] = 12;
+    }
     limitHarmony( plan, pool, subOwns );
     // Phase 21 (01.10.2026, the user on a mix: it "begann ... wieder mit einer Solo-Kick"): the voice that opens the
     // track carries it. A tom or a rim left to the matrix played one or two hits a bar (a set's first track: its tom 24 dB
@@ -1059,7 +1090,6 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
             lift( "dub.feedback", 0.05f );
             break;
         case ArchetypeE::ACID: lift( "acid.level", 2.0f ); break;
-        case ArchetypeE::BLEEP: lift( "ping.level", 2.0f ); break;
         default: break;
         }
     }
