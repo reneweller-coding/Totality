@@ -157,6 +157,20 @@ function(family_doccheck)
     set_tests_properties(doccheck PROPERTIES LABELS "docs")
 endfunction()
 
+# family_harmonycheck(<render target>): the harmony check (Tools/harmonycheck.py, 28.12.2026) as the ctest
+# "harmonycheck", labelled sound and slow: the scores of many seeds composed with <render target>, no audio, and the time
+# measured in which their notes grate. Python with numpy; without it the test reports itself skipped (77).
+function(family_harmonycheck target)
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(NOT Python3_Interpreter_FOUND OR NOT TARGET ${target} OR NOT EXISTS "${CMAKE_SOURCE_DIR}/Tools/harmonycheck.py")
+        message(STATUS "harmonycheck: no python or no ${target}, no test")
+        return()
+    endif()
+    add_test(NAME harmonycheck COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/Tools/harmonycheck.py"
+                                       --exe "$<TARGET_FILE:${target}>" --work "${CMAKE_BINARY_DIR}/harmonycheck")
+    set_tests_properties(harmonycheck PROPERTIES LABELS "sound;slow" SKIP_RETURN_CODE 77 TIMEOUT 1800)
+endfunction()
+
 # family_soundcheck(<render target>): the sound regression check (Tools/soundcheck.py, 02.10.2026) as the ctest
 # "soundcheck", labelled sound and slow: fixed seeds rendered with <render target> and measured against
 # Tests/golden/soundcheck.json. Python with numpy and scipy; without them the test reports itself skipped (77).

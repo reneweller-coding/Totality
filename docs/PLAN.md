@@ -57,6 +57,10 @@ leiser, nicht neu gemessen).
 Offen: In den Höhen bleiben die Zwischen-Sechzehntel in Raw und Dub unter denen der Platten, das Komponieren großer Sets dauert
 länger (`testFactorySets` 42 statt 8 s), und nichts davon ist von mir gehört, nur gemessen.
 
+**Harmonie geprüft:** Bass gegen Akkord 82 bis 100 % der Zeit, keine tiefen Sekunden, nichts zu reparieren. `Tools/harmonycheck.py` (ctest `harmonycheck`) komponiert je Stil viele Stücke und misst Bass gegen
+gehaltenen Akkord, tiefe Sekunden, Halbtöne und große Septimen. Die Grenzen liegen über den Werten vom 28.12.2026: Sie melden
+einen Rückfall, kein Geschmacksurteil. Vorher gab es hier keine solche Prüfung.
+
 ## Neue Klänge: jedes Preset ein eigener Entwurf (27.12.2026)
 
 Auftrag des Nutzers: Presets reparieren statt überspringen, mehr Vielfalt vor allem bei den Pads, alle Synths prüfen,
