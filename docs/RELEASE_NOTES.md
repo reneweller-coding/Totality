@@ -1,6 +1,6 @@
 # Totality release notes
 
-## Unreleased
+## 1.5.0 (28.12.2026): a groove that breathes
 
 **A low end that breathes** (28.12.2026). The composer now plays each track's kick and rumble to itself, shortens the kick
 until it is out of the way after a third of the beat, and sets the rumble so that it swells back to a fixed distance. The

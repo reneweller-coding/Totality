@@ -16,21 +16,21 @@ Quest**. Licence: AGPL-3.0.
 
 ## Download
 
-**[Totality-1.4.0-Setup.exe](https://github.com/reneweller-coding/Totality/releases/download/v1.4.0/Totality-1.4.0-Setup.exe)**
+**[Totality-1.5.0-Setup.exe](https://github.com/reneweller-coding/Totality/releases/download/v1.5.0/Totality-1.5.0-Setup.exe)**
 installs the standalone, the VST3, the offline renderer and the manual. Nothing else has to be installed: the runtime
 is linked in. There is a
-**[portable zip](https://github.com/reneweller-coding/Totality/releases/download/v1.4.0/Totality-1.4.0-portable.zip)**
+**[portable zip](https://github.com/reneweller-coding/Totality/releases/download/v1.5.0/Totality-1.5.0-portable.zip)**
 for anyone who would rather not run an installer, the
-**[Quest app](https://github.com/reneweller-coding/Totality/releases/download/v1.4.0/TotalityQuest-1.4.0.apk)**
+**[Quest app](https://github.com/reneweller-coding/Totality/releases/download/v1.5.0/TotalityQuest-1.5.0.apk)**
 (installed with `adb install -r`, developer mode; not yet run on a headset), and the
-**[manual](https://github.com/reneweller-coding/Totality/releases/download/v1.4.0/Totality-Manual.pdf)** -- every
+**[manual](https://github.com/reneweller-coding/Totality/releases/download/v1.5.0/Totality-Manual.pdf)** -- every
 page of the panel as a picture and what each control does.
 
-**[macOS zip](https://github.com/reneweller-coding/Totality/releases/download/v1.4.0/Totality-1.4.0-macOS.zip)** for Apple Silicon (macOS 12 or newer): the standalone,
+**[macOS zip](https://github.com/reneweller-coding/Totality/releases/download/v1.5.0/Totality-1.5.0-macOS.zip)** for Apple Silicon (macOS 12 or newer): the standalone,
 the VST3 and the Audio Unit, built on GitHub's runners and attached to the release within the hour after it; signed ad hoc,
 not notarized (README-macOS.txt inside says how to open it), and not yet tried on a real Mac.
 
-**[Linux archive](https://github.com/reneweller-coding/Totality/releases/download/v1.4.0/Totality-1.4.0-linux-x86_64.tar.gz)** for x86-64 (glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
+**[Linux archive](https://github.com/reneweller-coding/Totality/releases/download/v1.5.0/Totality-1.5.0-linux-x86_64.tar.gz)** for x86-64 (glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
 Fedora 36 and later): the standalone, the VST3, the LV2 and the renderer, built and tested on GitHub's Ubuntu runners
 and tried under WSL; README-Linux.txt inside says where everything goes.
 
@@ -64,6 +64,8 @@ track's own score cues (the bars, the sections, the drops). `Tools/demo/make_dem
 * **Kinds.** Every track is a Tool, Roller, Stab, Acid, Bleep, Dub Chord or Tribal, drawn by its style; a set never
   plays two of a kind in a row. The thumbs rate what plays, and with Favor Ratings the liked kinds and sounds come more
   often.
+* **One swing for everything but the kick**, between 51 and 58 per cent by style, accents that come round with the
+  pattern, and loops of 3, 5, 6, 7, 12, 13 and 15 steps that move against the bar.
 * **Reroll any part on its own** -- form, harmony, rack, layers, blocks, events, hands, sounds, figure -- and keep
   the result as a small `.totset` file.
 
@@ -81,7 +83,8 @@ track's own score cues (the bars, the sections, the drops). `Tools/demo/make_dem
 ## The sound
 
 * **The low end as one system:** a kick of three engines (Sweep, Resonator, 909) with a 909 top layer; the rumble,
-  which continues the kick's phase under its hall; a sub bass whose notes start in the kick's phase.
+  which continues the kick's phase under its hall and swells back between the kicks, fitted to each track's kick; a sub
+  bass whose notes start in the kick's phase.
 * **A twelve-lane kit** with the 909's metal oscillators, noise, modal, tone and FM voices; **the ping**, FM through a
   low-pass gate; **a bass synth and a 303 line** through ten filters solved as their circuits (Moog ladder, Prophet,
   Juno, Oberheim SEM, Xpander, diode ladder, Korg35, Polivoks, EDP Wasp, comb); **the dub chord** with its tape echo,

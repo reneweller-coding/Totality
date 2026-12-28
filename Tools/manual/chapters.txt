@@ -223,13 +223,16 @@ kick left it, and the sub bass locks its phase to the last kick, so the three ne
 three engines (a swept sine, a resonator, a modelled 909) and a top layer; its drive runs at four times the rate.
 
 The rumble is the kick sent into a hall, cut below the split, clipped and ducked by the next kick -- the dark roll of
-Berlin techno. Either the rumble or the sub bass owns the band under 80 Hz (compose.low_owner): never both at once.
+Berlin techno. For every track the composer plays the chosen kick and rumble to itself, shortens the kick until it is out
+of the way after a third of the beat (later in Dub), and sets the rumble's level so that it swells back between the kicks
+to the distance its style asks for; both knobs show what it found. Either the rumble or the sub bass owns the band under 80 Hz (compose.low_owner): never both at once.
 
 == Drums | perc mix | 6 ==
 
 Twelve lanes, each a small drum synthesiser: a role (the closed and rolling hats, the open hat, the ride, the claps,
 the snare, the rim, the shaker, toms and congas, noise), an engine (noise, metal -- the 909's six square waves -- modal,
-tone, FM), a filter, a shape. They run side by side in the lanes of the processor's vector registers. The hats and the percussion each have
+tone, FM), a filter, a shape. Everything but the kick swings by the same amount, and accents, about 7 dB over a soft hit,
+come round with the pattern; loops of 3, 5, 6, 7, 12, 13 or 15 steps move against the bar. They run side by side in the lanes of the processor's vector registers. The hats and the percussion each have
 a bus with its level and a low pass, then the drum bus's saturation; the ducks let the pads and the rooms step aside
 for the kick, band by band.
 
