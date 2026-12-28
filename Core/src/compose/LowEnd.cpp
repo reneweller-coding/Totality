@@ -19,7 +19,7 @@ namespace
 {
 
 constexpr double Rate = 24000.0;   ///< enough for a band that ends at 150 Hz, and half the work
-constexpr int    Block = 32;
+constexpr int    Block = 32;       ///< samples rendered at a time
 constexpr int    Slots = 16;            ///< the beat in sixteen slots
 constexpr int    Beats = 5;             ///< the hall's level has settled after four beats; the fifth is measured
 constexpr float  KickFreeDb = -20.0f;   ///< the kick re its peak where it is out of the rumble's way
@@ -28,8 +28,17 @@ constexpr float  ShortestDecay = 140;   ///< ms: a kick shorter than that is a c
 /** @brief The power in the sixteen slots of the beat. */
 using BeatT = std::array<double, Slots>;
 
-/** @brief The kick and the rumble over the beat, 30 to 150 Hz, the last beat of @p beats (less than one: from the kick's
- *         start as far as that; without a rumble). */
+/**
+ * @brief The kick and the rumble over the beat, 30 to 150 Hz, the last beat of @p beats (less than one: from the kick's
+ *        start as far as that; without a rumble).
+ * @param[in]  kick       the kick's values
+ * @param[in]  rumble     the rumble's values
+ * @param[in]  bpm        the tempo
+ * @param[in]  keyRoot    the key's root, 0 = C
+ * @param[in]  beats      how many beats are played
+ * @param[out] kickOut    the kick's power per slot
+ * @param[out] rumbleOut  the rumble's power per slot, or null: no rumble is played
+ */
 void play( const float *kick, const float *rumble, double bpm, int keyRoot, double beats, BeatT &kickOut,
            BeatT *rumbleOut )
 {
@@ -98,13 +107,23 @@ void play( const float *kick, const float *rumble, double bpm, int keyRoot, doub
     }
 }
 
-/** @brief A power ratio in dB. */
+/**
+ * @brief A power ratio in dB.
+ * @param[in] a  the power
+ * @param[in] b  the one it is held against
+ * @return the ratio in dB
+ */
 float db( double a, double b )
 {
     return static_cast<float>( 10.0 * std::log10( ( a + 1e-20 ) / ( b + 1e-20 ) ) );
 }
 
-/** @brief @p v on the grid of @p step. */
+/**
+ * @brief @p v on the grid of @p step.
+ * @param[in] v     the value
+ * @param[in] step  the grid
+ * @return the nearest value on it
+ */
 float snap( float v, float step )
 {
     return std::round( v / step ) * step;
@@ -115,7 +134,16 @@ float snap( float v, float step )
 namespace
 {
 
-/** @brief The fit itself (fitLowEnd without its memory). */
+/**
+ * @brief The fit itself (fitLowEnd without its memory).
+ * @param[in] kick     the kick's values
+ * @param[in] rumble   the rumble's values
+ * @param[in] bpm      the tempo
+ * @param[in] keyRoot  the key's root, 0 = C
+ * @param[in] swellDb  how far under the kick the rumble swells back to, in dB
+ * @param[in] free     the sixteenth of the beat by which the kick is out of the way
+ * @return what the kick and the rumble are set to
+ */
 LowEndFit measureFit( const float *kick, const float *rumble, double bpm, int keyRoot, float swellDb, int free )
 {
     LowEndFit fit;
