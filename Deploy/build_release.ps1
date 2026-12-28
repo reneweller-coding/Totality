@@ -11,7 +11,7 @@
       2. run the tests (ctest), unless -SkipTests; pluginval at strictness 10 where it is unpacked
       3. the manual: Tools\manual\make_manual.py with the release's tot_render
       4. stage what is installed under dist\stage, and nothing else
-      5. check the stage: every file there, the binaries without a DLL dependency on the MSVC runtime
+      5. check the stage: every file there, the version in their properties, the binaries without a DLL dependency on the MSVC runtime
       6. SHA256SUMS.txt, the portable zip, and the setup with Inno Setup (ISCC), unless -NoSetup
 
     Signing: with TOT_SIGN_THUMBPRINT (a certificate in the user's store) or TOT_SIGN_PFX and TOT_SIGN_PASSWORD (a .pfx
@@ -39,6 +39,14 @@ $project = Get-Content (Join-Path $root "CMakeLists.txt") -Raw
 if ($project -notmatch 'project\(\s*Totality\s+VERSION\s+([0-9.]+)') { throw "no version in CMakeLists.txt" }
 $Version = $Matches[1]
 Write-Host "Totality $Version"
+
+# (28.12.2026) JUCE writes a program's version resource once and then only for a new icon: in a build folder that has built
+# an older version, the old number would stay in the files' properties. Such a resource is removed, so it is written again.
+foreach ($dir in "build\release", "build\release-msvc") {
+    Get-ChildItem -Recurse (Join-Path $root $dir) -Filter "*_resources.rc" -ErrorAction SilentlyContinue |
+        Where-Object { $_.FullName -notmatch '_deps' -and (Get-Content $_.FullName -Raw) -notmatch ('"FileVersion",\s+"' + [regex]::Escape($Version) + '\\0"') } |
+        ForEach-Object { Write-Host "an older version's resource, written again: $($_.Name)"; Remove-Item $_.FullName }
+}
 
 # 1. Build: with icx where oneAPI is installed (its environment and Visual Studio's, Ninja from Visual Studio), else MSVC.
 $icxVars = Get-ChildItem "C:\Program Files (x86)\Intel\oneAPI\compiler\*\env\vars.bat" -ErrorAction SilentlyContinue | Sort-Object FullName | Select-Object -Last 1
@@ -137,6 +145,11 @@ Copy-Item (Join-Path $root "README.md") (Join-Path $stage "README.txt")
 # 5. Check: the files, and no dependency on the dynamic MSVC runtime.
 $expected = @("Totality.exe", "tot_render.exe", "TotalitySets.exe", "Totality.vst3", "Totality-Manual.pdf", "totality.ico", "LICENSE.txt", "README.txt")
 foreach ($f in $expected) { if (-not (Test-Path (Join-Path $stage $f))) { throw "missing in the stage: $f" } }
+foreach ($f in "Totality.exe", "TotalitySets.exe", "Totality.vst3\Contents\x86_64-win\Totality.vst3") {
+    $has = (Get-Item (Join-Path $stage $f)).VersionInfo.FileVersion
+    if ($has -ne $Version) { throw "$f says it is version $has, not $Version" }
+}
+Write-Host "version $Version in the files' properties"
 $dumpbin = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\*\*\VC\Tools\MSVC\*\bin\Hostx64\x64\dumpbin.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($dumpbin) {
     $binaries = @((Join-Path $stage "Totality.exe"), (Join-Path $stage "tot_render.exe"), (Join-Path $stage "TotalitySets.exe")) +
