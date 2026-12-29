@@ -500,7 +500,7 @@ void limitHarmony( RackPlan &plan, const std::vector<LayerIdE> &pool, bool subOw
     }
     plan.m_nChordTones = 3;   // the chord a triad
     plan.m_chordTones[0] = 0;
-    plan.m_chordTones[1] = 3;
+    plan.m_chordTones[1] = plan.m_chordRoot < 52 ? 15 : 3;   // (no close third under E3)
     plan.m_chordTones[2] = 7;
     if ( pcs().size() <= 4 ) return;
     if ( has( LayerIdE::ACID ) && fig == LayerIdE::ACID )

@@ -50,7 +50,7 @@ STYLES = [
 BASS = [("bass",)]
 LEAST_FIT, MOST_LOW = 75, 3.5
 # The lines against each other, the thirds in the depth, the notes at once from C3 to B3, the loose notes (the mean over the seeds).
-MOST_APART, MOST_THIRDS, MOST_CROWD, MOST_LOOSE = 25, 25, 2.4, 15
+MOST_APART, MOST_THIRDS, MOST_CROWD, MOST_LOOSE = 25, 5, 2.4, 15
 APART = (1, 2, 6, 10, 11, 13, 14)   # semitones between two lines
 # Parts without a pitch that counts.
 UNPITCHED = {"kick", "ghost", "perc", "drums", "fx", "sfx", "texture", "vocal", "field", "atmo"} | {

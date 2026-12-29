@@ -536,10 +536,11 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
         if ( rng.uniform() < 0.3f ) plan.m_displace[static_cast<int>( LayerIdE::CLAP_GHOST )] = 1 + rng.below( 3 );
     }
     // Phase 3: the harmony (Dok. 8.6). The chord from the root in 110 .. 208 Hz (27.12.2026: an octave lower than before);
-    // over a root under C3 its third lies an octave higher, a tenth: no third stands under 130 Hz.
+    // over a root under E3 its third lies an octave higher, a tenth (29.12.2026; until then only under C3): a close third
+    // down there beats more than it sounds. In transcribed music one stands there 5 % of the time, here it was 24.
     {
         plan.m_chordRoot = 45 + ( ( plan.m_keyRoot - 9 + 12 ) % 12 );
-        const int   third = plan.m_chordRoot < 48 ? 15 : 3;
+        const int   third = plan.m_chordRoot < 52 ? 15 : 3;
         const float c = rng.uniform();
         const bool  noNinth = !inScale( plan.m_scale, 2 );   // Phrygian and the pentatonic
         if ( c < 0.5f )
@@ -591,7 +592,7 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
                 plan.m_shuttleTones[t] =
                     plan.m_shuttle + d.m_steps[k % d.m_size] + 12 * ( k / d.m_size ) - d.m_steps[deg];
             }
-            if ( plan.m_chordRoot + plan.m_shuttle < 48 ) plan.m_shuttleTones[1] += 12;
+            if ( plan.m_chordRoot + plan.m_shuttle < 52 ) plan.m_shuttleTones[1] += 12;
         }
         plan.m_droneNote = plan.m_chordRoot + 12 + ( rng.uniform() < 0.7f ? 0 : 7 );   // over 150 Hz
         plan.m_acidRoot = plan.m_bassRoot + 12;

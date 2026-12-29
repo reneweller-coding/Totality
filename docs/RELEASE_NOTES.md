@@ -1,5 +1,12 @@
 # Totality release notes
 
+## Unreleased
+
+**The dub chord set wider** (29.12.2026). A chord on a root from C3 to D#3 had its third close over the root, where two low
+tones beat against each other more than they sound together. The third now stands an octave higher, as it already did over
+the lowest roots: no third lies under E3 any more, where it was a quarter of the time. The drums and the bass are as they
+were.
+
 ## 1.5.0 (28.12.2026): a groove that breathes
 
 **A low end that breathes** (28.12.2026). The composer now plays each track's kick and rumble to itself, shortens the kick

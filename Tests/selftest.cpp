@@ -2067,7 +2067,7 @@ void testHarmony()
                 {
                     if ( tones[j] <= tones[i] ) continue;
                     const int iv = tones[j] - tones[i];
-                    if ( iv == 3 || iv == 4 ) ok = ok && midiToHz( tones[i] ) >= 130.0;
+                    if ( iv == 3 || iv == 4 ) ok = ok && tones[i] >= 52;   // E3
                     if ( midiToHz( tones[j] ) < 150.0 ) ok = ok && ( iv == 7 || iv == 12 );
                 }
             }
