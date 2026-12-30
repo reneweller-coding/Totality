@@ -1,11 +1,15 @@
 # Totality release notes
 
-## Unreleased
+## 1.5.1 (30.12.2026): a wider dub chord, 48 kHz and ASIO
 
 **The dub chord set wider** (29.12.2026). A chord on a root from C3 to D#3 had its third close over the root, where two low
 tones beat against each other more than they sound together. The third now stands an octave higher, as it already did over
 the lowest roots: no third lies under E3 any more, where it was a quarter of the time. The drums and the bass are as they
 were.
+
+**48 kHz and ASIO from the first start** (30.12.2026). The standalone opens at 48 kHz, and on Windows through ASIO:
+Voicemeeter's output if Voicemeeter runs, else the ASIO driver of the device Windows plays through, else Windows' own output
+as before. What you choose in the audio settings stays.
 
 ## 1.5.0 (28.12.2026): a groove that breathes
 

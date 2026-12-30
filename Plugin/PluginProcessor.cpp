@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "PluginProcessor.h"
+#include "AudioStart.h"
 #include "PluginEditor.h"
 #include "tot/Export.h"
 #include "tot/FactorySets.h"
@@ -164,6 +165,7 @@ TotalityProcessor::TotalityProcessor() : juce::AudioProcessor( busLayout() ), ju
     // TOT_MUTE=1 (and the screenshot mode): silent from the first sample, never unmuted from inside. The house rule for
     // every automated run -- tests, screenshots, the manual -- is that nothing makes a sound.
     m_forceMute = std::getenv( "TOT_MUTE" ) != nullptr || std::getenv( "TOT_SHOT" ) != nullptr;
+    frame::audioStart( m_forceMute );   // 48 kHz and ASIO, as long as nobody has chosen (30.12.2026)
     m_mute = m_forceMute;
     // The performer's controllers, the same in every generator (01.10.2026): CC 74 (brightness) the master filter, the
     // expression pedal (11) the throw. The mod wheel (1) is left free: at rest it would close the filter.
