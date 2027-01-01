@@ -6,7 +6,8 @@
 the old one's, and the bass swapped on a 32-bar line. That long blend is now one of five. The new track's signature voice may
 come first, or its bass, or it enters over the tail of the old one, or at once with a cut. The styles mix differently, Raw Peak
 cuts most and Dub never does, and tracks whose keys lie far apart are only joined where they hardly sound together. The blends
-run from 8 to 48 bars. A set's tracks now vary in their entries and endings as those composed alone do.
+run from 8 to 48 bars. A set's tracks now vary in their entries and endings as those composed alone do. Where the
+voices of two tracks would rub over a blend, one of them is silent for those bars, as a DJ takes its mids out.
 
 **256 more DJ sets** (01.01.2027), 512 in all. The new ones go to the edges of what the instrument can do. Each style comes in
 ten characters: Three decks, Quick changes, Tools, Chords, 303, Tribal, Bare, Restless, Between two styles and All four styles,

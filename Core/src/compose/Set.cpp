@@ -10,6 +10,7 @@
 #include <cctype>
 #include <cmath>
 #include <limits>
+#include <map>
 #include <set>
 
 namespace tot
@@ -292,6 +293,72 @@ bool toTheEnd( BlendE way )
     return way == BlendE::TAIL || way == BlendE::CUT;
 }
 
+/** @brief How much two decks may rub before one of them gives way, in beats. */
+constexpr double RubBeats = 0.25;
+
+/**
+ * @brief Whether a part sings over the bass: the voices that may rub with another deck's.
+ * @param[in] part  the part
+ * @return true for the ping, the 303, the chord and the drone
+ */
+bool sings( PartE part )
+{
+    return part == PartE::PING || part == PartE::ACID || part == PartE::CHORD || part == PartE::DRONE;
+}
+
+/**
+ * @brief How long two notes rub: a semitone, a major seventh or a minor ninth apart, sounding together.
+ * @param[in] a    a note
+ * @param[in] atA  where its track begins, in beats
+ * @param[in] b    the other one
+ * @param[in] atB  where that one's begins
+ * @return the beats
+ */
+double rubOf( const NoteEvent &a, double atA, const NoteEvent &b, double atB )
+{
+    const int apart = std::abs( a.m_pitch - b.m_pitch );
+    if ( apart != 1 && apart != 11 && apart != 13 ) return 0.0;
+    return std::max( 0.0, std::min( atA + a.m_beat + a.m_length, atB + b.m_beat + b.m_length ) -
+                              std::max( atA + a.m_beat, atB + b.m_beat ) );
+}
+
+/**
+ * @brief Takes a voice out of a blend where it rubs with the other deck (01.01.2027).
+ *
+ * The keys of a blend agree, but a chord that moves as a block leaves its key, and two modes on one root differ: a C minor
+ * chord gone up to G sharp minor lay a semitone beside the next track's B flat for 32 bars. A DJ would take the mids of one of
+ * them out. Here the voice is silent for the four bars, counted from its own track's start, in which it rubs.
+ * @param[in,out] yields  the notes of the track that gives way
+ * @param[in]     atY     where that track begins, in beats
+ * @param[in]     stays   the notes of the one that goes on
+ * @param[in]     atS     where that one begins
+ * @param[in]     from    from this beat of the set on
+ * @param[in]     to      up to this one
+ */
+void giveWay( std::vector<NoteEvent> &yields, double atY, const std::vector<NoteEvent> &stays, double atS, double from,
+              double to )
+{
+    std::vector<const NoteEvent *> others;
+    for ( const NoteEvent &s : stays )
+        if ( sings( s.m_part ) && atS + s.m_beat + s.m_length > from && atS + s.m_beat < to + 64.0 )
+            others.push_back( &s );
+    const auto in = [&]( const NoteEvent &y )
+    { return sings( y.m_part ) && atY + y.m_beat >= from - 0.05 && atY + y.m_beat < to - 0.05; };
+    const auto groupOf = []( const NoteEvent &y )
+    { return std::make_pair( static_cast<int>( std::floor( ( y.m_beat + 0.05 ) / 16.0 ) ), static_cast<int>( y.m_part ) ); };
+    std::map<std::pair<int, int>, double> rubs;
+    for ( const NoteEvent &y : yields )
+        if ( in( y ) )
+        {
+            double beats = 0.0;
+            for ( const NoteEvent *s : others ) beats += rubOf( y, atY, *s, atS );
+            rubs[groupOf( y )] += beats;
+        }
+    yields.erase( std::remove_if( yields.begin(), yields.end(),
+                                  [&]( const NoteEvent &y ) { return in( y ) && rubs[groupOf( y )] > RubBeats; } ),
+                  yields.end() );
+}
+
 }   // namespace
 
 SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const Curation *cur, SetInfo *info,
@@ -449,6 +516,18 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         d.m_tempo = tempo;
         d.m_lengthBeats = out.m_lengthBeats;
     }
+    // Where two tracks' voices rub over a blend, one of them is silent: up to the swap the incoming one, behind it the one
+    // that goes -- or from the blend's opening on, where the new voice comes first.
+    std::vector<std::vector<NoteEvent>> plays( n );
+    for ( size_t i = 0; i < n; ++i ) plays[i] = scores[i].m_notes;
+    for ( size_t i = 1; i < n; ++i )
+    {
+        const SetTrack &o = si.m_tracks[i - 1], &t = si.m_tracks[i];
+        const double    turn = t.m_way == BlendE::FIGURE_FIRST ? std::max( t.m_start, t.m_swapIn - t.m_blendBars * Bar )
+                                                               : t.m_swapIn;
+        giveWay( plays[i], t.m_start, plays[i - 1], o.m_start, t.m_start, turn );
+        giveWay( plays[i - 1], o.m_start, plays[i], t.m_start, turn, o.m_end + 16.0 * Bar );
+    }
     // The tracks onto their decks; the mixer's moves at every swap.
     std::vector<std::pair<double, std::vector<Gesture>>> pieces[Decks];
     std::vector<size_t>                                  pieceOf( n );
@@ -456,8 +535,9 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
     {
         const SetTrack &st = si.m_tracks[i];
         Score          &deck = out.m_decks[st.m_deck];
-        Score           shifted;
-        appendShifted( shifted, scores[i], st.m_start );
+        Score           shifted, own = scores[i];
+        own.m_notes = plays[i];
+        appendShifted( shifted, own, st.m_start );
         deck.m_notes.insert( deck.m_notes.end(), shifted.m_notes.begin(), shifted.m_notes.end() );
         deck.m_ops.insert( deck.m_ops.end(), shifted.m_ops.begin(), shifted.m_ops.end() );
         deck.m_markers.insert( deck.m_markers.end(), shifted.m_markers.begin(), shifted.m_markers.end() );
@@ -725,13 +805,23 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
             if ( kept && x.m_beat >= srcBeat - 0.05 && x.m_beat < srcBeat + len - 0.05 ) notes.push_back( x );
         }
         if ( notes.empty() ) continue;
-        Score &c = out.m_decks[2];
+        std::vector<NoteEvent> played;
         for ( double at = lp.m_start; at < lp.m_end - 1e-9; at += len )
             for ( NoteEvent x : notes )
             {
                 x.m_beat = x.m_beat - srcBeat + at;
-                if ( x.m_beat < lp.m_end ) c.m_notes.push_back( x );
+                if ( x.m_beat < lp.m_end ) played.push_back( x );
             }
+        // (01.01.2027: a figure that rubs with what plays on the two decks is not borrowed.)
+        double rubs = 0.0;
+        for ( int d = 0; d < 2; ++d )
+            for ( const NoteEvent &y : out.m_decks[d].m_notes )
+                if ( sings( y.m_part ) && y.m_beat < lp.m_end && y.m_beat + y.m_length > lp.m_start )
+                    for ( const NoteEvent &x : played )
+                        if ( sings( x.m_part ) ) rubs += rubOf( x, 0.0, y, 0.0 );
+        if ( rubs > RubBeats ) continue;
+        Score &c = out.m_decks[2];
+        c.m_notes.insert( c.m_notes.end(), played.begin(), played.end() );
         // Its sounds: the source track's own, set at the loop's start; the low band always killed.
         for ( KnobSet k : src.m_knobs )
         {

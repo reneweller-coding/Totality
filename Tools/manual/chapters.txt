@@ -155,7 +155,8 @@ first body block, its highs first and its mids over the last 16 bars, its low ba
 over in one move; the outgoing track keeps its hats a while, loses its mids and highs and fades. There are four more
 ways: the incoming track's figure comes first and its bass at the swap; its bass comes first and its figure after it; it
 enters over the outgoing track's tail; or it is there at once, with a cut. Each style mixes with its own weights -- Raw
-Peak cuts most, Dub never --, and where two keys lie far apart only the tail and the cut are left. The marks on the
+Peak cuts most, Dub never --, and where two keys lie far apart only the tail and the cut are left. Where the voices of
+two tracks would rub over a blend, one of them is silent for those bars. The marks on the
 Arrange page name the way. The third deck borrows: the hats and percussion of the track
 that just left carry on under the new one, the next track's figure is teased in, high-passed, before its blend (where
 the keys agree), or a percussion loop of the track before last is layered under the one playing. Between the blends

@@ -1703,13 +1703,16 @@ bool blendFits( const SetTrack &o, const SetTrack &k )
 
 /**
  * 01.01.2027: the ways from one track to the next over many sets -- all of them come, each pair lies as its way wants it, no
- * track runs into the next on its deck, a far key is never laid over the old one, and a voice is heard at every swap.
+ * track runs into the next on its deck, a far key is never laid over the old one, no
+ * two voices rub, and a voice is heard at every swap.
  */
 void testBlends()
 {
     section( "the ways from one track to the next" );
     auto p = std::make_unique<ParamStore>();
     int  ways[static_cast<int>( BlendE::COUNT )] = {}, pairs = 0, bad = 0, overlap = 0, distant = 0, silent = 0;
+    int    rubbing = 0;
+    double mostRub = 0.0;
     std::string where;
     for ( int k = 0; k < 24; ++k )
     {
@@ -1727,6 +1730,25 @@ void testBlends()
             overlap += i >= 2 && si.m_tracks[i - 2].m_end > t.m_start + 1e-9 ? 1 : 0;
             const int dk = ( t.m_info.m_key - o.m_info.m_key + 12 ) % 12;
             distant += dk != 0 && dk != 5 && dk != 7 && t.m_way != BlendE::TAIL && t.m_way != BlendE::CUT ? 1 : 0;
+            // How long the two tracks' voices rub while both play: a semitone, a major seventh, a minor ninth.
+            const auto sings = []( const NoteEvent &n )
+            {
+                return n.m_part == PartE::PING || n.m_part == PartE::ACID || n.m_part == PartE::CHORD ||
+                       n.m_part == PartE::DRONE;
+            };
+            double rubs = 0.0;
+            for ( const NoteEvent &a : s.m_decks[o.m_deck].m_notes )
+                if ( sings( a ) && a.m_beat + a.m_length > t.m_start && a.m_beat < o.m_end && a.m_beat >= o.m_start - 0.1 )
+                    for ( const NoteEvent &b : s.m_decks[t.m_deck].m_notes )
+                    {
+                        if ( !sings( b ) || b.m_beat < t.m_start - 0.1 || b.m_beat >= a.m_beat + a.m_length ) continue;
+                        const int apart = std::abs( a.m_pitch - b.m_pitch );
+                        if ( apart == 1 || apart == 11 || apart == 13 )
+                            rubs += std::max( 0.0, std::min( a.m_beat + a.m_length, b.m_beat + b.m_length ) -
+                                                       std::max( a.m_beat, b.m_beat ) );
+                    }
+            mostRub = std::max( mostRub, rubs );
+            rubbing += rubs > 2.0 ? 1 : 0;
             // A pitched voice in every eight bars from the blend's opening to 32 bars behind the swap, on a channel that is
             // open (its fader above -20 dB); a bass counts on the deck that owns the low band.
             for ( double at = t.m_swapIn - 64.0; at < t.m_swapIn + 128.0; at += 32.0 )
@@ -1767,6 +1789,8 @@ void testBlends()
     check( bad == 0, "each pair lies as its way wants it", fmt( "%d", bad ) );
     check( overlap == 0, "no track runs into the next on its deck", fmt( "%d", overlap ) );
     check( distant == 0, "a far key is only cut to or reached over the tail", fmt( "%d", distant ) );
+    check( rubbing == 0, "where the voices of two tracks rub, one of them gives way",
+           fmt( "%d of %d pairs rub for more than two beats, the most %.1f", rubbing, pairs, mostRub ) );
     // (One in twenty-five: inside a body, too, the figure breathes out for eight bars now and then, where nothing else sings.)
     check( silent * 25 <= pairs * 6, "a pitched voice in nearly every eight bars around the swaps",
            fmt( "%d of %d without; first: %s", silent, pairs * 6, where.c_str() ) );
