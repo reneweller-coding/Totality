@@ -160,7 +160,7 @@ float setEnergy( DramaturgyE d, float t );
  * @brief The tempo of dramaturgy @p d at @p t, before the 1-BPM rule.
  * @param[in] d  the dramaturgy
  * @param[in] t  the position in the set, 0..1
- * @return the tempo's position in its range, 0..1
+ * @return the tempo in BPM, for a style whose own lies at 134
  */
 float setTempo( DramaturgyE d, float t );
 

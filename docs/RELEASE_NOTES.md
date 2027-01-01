@@ -1,5 +1,28 @@
 # Totality release notes
 
+## Unreleased: tracks with a course of their own
+
+**Every track has its own length, entries and ending** (01.01.2027). A track composed on its own used to be 224 bars long
+with the bass at bar 33, the signature voice at bar 65 and 32 bars of drums at the end, whatever its style. The length now
+spreads about the knob's (160 to 320 bars at seven minutes, Raw Peak shorter, Dub longer), the signature voice comes in
+with the first bars, with the bass or after it, and a track ends as a DJ's tool, layer by layer, with a tail behind the
+last kick, or at once with everything playing. A fourth opening begins with the signature voice alone, its filter closed.
+The tracks of a set keep the template, since the mixer lays one under the other.
+
+**Chords that fit the style, and chords that move** (01.01.2027). Beside the minor triad there are now the minor seventh,
+the open ninth, stacked fifths, the suspended fourth, the cluster with the eleventh and the fourth in the bass, each style
+with its own weights. In about half of the Dub tracks with a chord, and now and then in the others, the chord moves every
+two, four or eight bars: as a block with every pitched voice going along, as a sampled stab does, or over a pedal where the
+bass stays. A motion that would rub with a voice is not chosen.
+
+**Fewer breaks, and the 303 stays** (01.01.2027). Dub hardly breaks any more, Raw Peak and Ostgut less often, and where the
+303 is the track's signature it plays on through the break.
+
+**Today's tempos** (01.01.2027). Hypnotic 131 to 138 BPM, Ostgut 128 to 137, Dub 124 to 129, Raw Peak 136 to 142; a set's
+tempo follows its style.
+
+Tracks composed before sound different: the same seed plays another track. The drum patterns are the same.
+
 ## 1.5.1 (30.12.2026): a wider dub chord, 48 kHz and ASIO
 
 **The dub chord set wider** (29.12.2026). A chord on a root from C3 to D#3 had its third close over the root, where two low

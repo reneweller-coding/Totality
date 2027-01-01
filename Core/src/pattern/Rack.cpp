@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <bit>
 #include <cmath>
+#include <iterator>
 #include <vector>
 
 namespace tot
@@ -574,26 +575,10 @@ RackPlan makeRackPlan( const RackSettings &st, uint64_t seed )
             plan.m_chordTones[2] = third;
             plan.m_chordTones[3] = 7;
         }
+        // (Until 01.01.2027 a second chord was drawn here; its three draws stay, so the rest of the rack does too. The
+        // chord's motion is Harmony.h's.)
         if ( rng.uniform() < 0.2f )
-        {
-            const float s = rng.uniform();
-            int         shuttle = s < 0.3f ? 1 : ( s < 0.55f ? 10 : ( s < 0.8f ? 5 : 3 ) );   // bII, bVII, iv, bIII
-            if ( !inScale( plan.m_scale, shuttle ) ) shuttle = 10;
-            plan.m_shuttle = shuttle > 6 ? shuttle - 12 : shuttle;
-            plan.m_shuttleBars = rng.uniform() < 0.5f ? 2 : 4;
-            // A triad in the scale's thirds on the shuttle's degree: every second degree up (a quartal shape in the
-            // pentatonic), so the second chord stays in the key and carries no major seventh.
-            const ScaleDef &d = scaleDef( plan.m_scale );
-            int             deg = 0;
-            while ( deg < d.m_size && d.m_steps[deg] != shuttle ) ++deg;
-            for ( int t = 0; t < 3; ++t )
-            {
-                const int k = deg + 2 * t;
-                plan.m_shuttleTones[t] =
-                    plan.m_shuttle + d.m_steps[k % d.m_size] + 12 * ( k / d.m_size ) - d.m_steps[deg];
-            }
-            if ( plan.m_chordRoot + plan.m_shuttle < 52 ) plan.m_shuttleTones[1] += 12;
-        }
+            for ( int k = 0; k < 2; ++k ) rng.uniform();
         plan.m_droneNote = plan.m_chordRoot + 12 + ( rng.uniform() < 0.7f ? 0 : 7 );   // over 150 Hz
         plan.m_acidRoot = plan.m_bassRoot + 12;
         if ( plan.m_acidRoot < 45 )
@@ -716,10 +701,13 @@ void makeFigure( RackPlan &plan, LayerIdE voice, uint64_t seed )
             { 0.15f, 1, ( 1u << 0 ), 3.0 },                  // one long chord
             { 0.15f, 2, ( 1u << 0 ) | ( 1u << 6 ) | ( 1u << 10 ) | ( 1u << 19 ) | ( 1u << 26 ), 0.5 },   // call, answer
             { 0.10f, 1, 0, 0.4 },                                                                        // E(5,16)
+            { 0.10f, 1, ( 1u << 2 ), 0.5 },                                                              // one a bar
+            { 0.10f, 2, ( 1u << 6 ), 0.75 },   // one in two bars: the dub chord and its echo
         };
-        float w[7];
-        for ( int i = 0; i < 7; ++i ) w[i] = Rhythms[i].m_w;
-        const Rhythm &r = Rhythms[weighted( w, 7 )];
+        constexpr int NumRhythms = static_cast<int>( std::size( Rhythms ) );
+        float         w[NumRhythms];
+        for ( int i = 0; i < NumRhythms; ++i ) w[i] = Rhythms[i].m_w;
+        const Rhythm &r = Rhythms[weighted( w, NumRhythms )];
         plan.m_figBars = r.m_bars;
         plan.m_figLength = r.m_length;
         plan.m_figOn = r.m_on;
@@ -959,8 +947,12 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
         if ( id == LayerIdE::CHORD || id == LayerIdE::DRONE || id == LayerIdE::TEXTURE ) continue;
         for ( int s = 0; s < Steps; s += 4 ) on[i][s] = false;
     }
-    // The drone speaks every eighth bar.
-    if ( ( spec.m_bar % 8 ) != 0 )
+    // The drone speaks every eighth bar -- and with every chord it moves with (Harmony.h).
+    const int  slot = plan.moveSlot( spec.m_bar );
+    const int  shift = plan.m_moveAll ? plan.m_moveRoot[slot] : 0;
+    const bool cycling = plan.m_moveN > 1 && plan.m_moveAll && spec.m_bar >= plan.m_moveFrom && spec.m_bar < plan.m_moveTo;
+    const int  droneBars = cycling ? plan.m_moveBars : 8;
+    if ( ( cycling ? spec.m_bar - plan.m_moveFrom : spec.m_bar ) % droneBars != 0 )
         for ( int s = 0; s < Steps; ++s ) on[L( LayerIdE::DRONE )][s] = false;
     // One hat per step.
     for ( int s = 0; s < Steps; ++s )
@@ -990,6 +982,20 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
             if ( i != L( LayerIdE::KICK ) ) on[i][s] = false;
     }
 
+    // The chord of this bar, each tone a note of its own; a figure's stab may be moved as a block (parallel stabs).
+    const auto stackChord = [&]( NoteEvent n, int by )
+    {
+        n.m_part = PartE::CHORD;
+        const int nt = slot > 0 ? plan.m_moveCount[slot] : plan.m_nChordTones;
+        for ( int t = 0; t < nt; ++t )
+        {
+            NoteEvent c = n;
+            c.m_pitch = plan.m_chordRoot + ( slot > 0 ? plan.m_moveTones[slot][t] : plan.m_chordTones[t] ) + by;
+            out.push_back( c );
+        }
+    };
+    // The bass's root under this bar's chord, kept between E1 and F#2.
+    const int bassAt = plan.m_bassRoot + shift, bassRoot = bassAt < 28 ? bassAt + 12 : bassAt > 42 ? bassAt - 12 : bassAt;
     const double msToBeats = spec.m_bpm / 60000.0;
     const double swingBeats =
         ( plan.m_swing - 50.0 ) / 100.0 * 0.5;   // Linn: the even sixteenth late by (S - 50) % of an eighth
@@ -1069,7 +1075,7 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
             if ( figure && id == LayerIdE::BASS )
             {
                 n.m_part = PartE::BASS;
-                n.m_pitch = plan.m_bassRoot + plan.m_figPitch[fig];
+                n.m_pitch = bassRoot + plan.m_figPitch[fig];
             }
             else if ( figure && id == LayerIdE::ACID )
             {
@@ -1084,17 +1090,8 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
             }
             else if ( figure && id == LayerIdE::CHORD )
             {
-                const bool other =
-                    plan.m_shuttleBars > 0 && ( spec.m_bar % plan.m_shuttleBars ) == plan.m_shuttleBars - 1;
-                const int nt = other ? 3 : plan.m_nChordTones;
-                for ( int t = 0; t < nt; ++t )
-                {
-                    NoteEvent c = n;
-                    c.m_part = PartE::CHORD;
-                    c.m_length = plan.m_figLength;
-                    c.m_pitch = plan.m_chordRoot + ( other ? plan.m_shuttleTones[t] : plan.m_chordTones[t] );
-                    out.push_back( c );
-                }
+                n.m_length = plan.m_figLength;
+                stackChord( n, plan.m_figPitch[fig] );
                 continue;
             }
             else if ( kickLike )
@@ -1117,33 +1114,23 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
                     if ( !inScale( plan.m_scale, interval % 12 ) )
                         interval = 7;   // (b2, b5 only in a scale that has them)
                 }
-                n.m_pitch = plan.m_bassRoot + interval;
+                n.m_pitch = bassRoot + interval;
             }
             else if ( id == LayerIdE::PING )
             {
                 n.m_part = PartE::PING;
-                n.m_pitch = plan.m_pingNote[cyclePos( plan, i, spec.m_bar, s )];
+                n.m_pitch = plan.m_pingNote[cyclePos( plan, i, spec.m_bar, s )] + shift;
             }
             else if ( id == LayerIdE::CHORD )
             {
-                // Every tone of the chord (or of the shuttle's, in its bars), each a note of its own.
-                const bool other =
-                    plan.m_shuttleBars > 0 && ( spec.m_bar % plan.m_shuttleBars ) == plan.m_shuttleBars - 1;
-                const int nt = other ? 3 : plan.m_nChordTones;
-                for ( int t = 0; t < nt; ++t )
-                {
-                    NoteEvent c = n;
-                    c.m_part = PartE::CHORD;
-                    c.m_pitch = plan.m_chordRoot + ( other ? plan.m_shuttleTones[t] : plan.m_chordTones[t] );
-                    out.push_back( c );
-                }
+                stackChord( n, 0 );
                 continue;
             }
             else if ( id == LayerIdE::DRONE )
             {
                 n.m_part = PartE::DRONE;
-                n.m_pitch = plan.m_droneNote;
-                n.m_length = 32.0;
+                n.m_pitch = plan.m_droneNote + shift + ( plan.m_droneNote + shift < 51 ? 12 : 0 );   // over 150 Hz
+                n.m_length = 4.0 * droneBars;
             }
             else if ( id == LayerIdE::TEXTURE )
             {
@@ -1161,7 +1148,7 @@ void realizeBar( const RackPlan &plan, const BarSpec &spec, std::vector<NoteEven
                 int            iv =
                     u < 0.45f ? 0 : ( u < 0.65f ? 12 : ( u < 0.75f ? 7 : ( u < 0.85f ? 10 : ( u < 0.95f ? 3 : 5 ) ) ) );
                 if ( !inScale( plan.m_scale, iv ) || !( plan.m_acidMask & ( 1u << ( iv % 12 ) ) ) ) iv = 0;
-                n.m_pitch = plan.m_acidRoot + iv;
+                n.m_pitch = plan.m_acidRoot + iv + shift;
                 n.m_accent = roll( seedOf( plan, i, spec.m_variant ), i, ACID, 1000 + key ) < 0.3f;
                 n.m_slide = roll( seedOf( plan, i, spec.m_variant ), i, ACID, 2000 + key ) < 0.2f;
                 if ( n.m_slide ) n.m_length = 0.3;   // the gate holds into the next sixteenth

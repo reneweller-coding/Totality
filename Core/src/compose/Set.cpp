@@ -221,15 +221,15 @@ float setTempo( DramaturgyE d, float t )
     t = std::clamp( t, 0.0f, 1.0f );
     switch ( d )
     {
-    case DramaturgyE::WARM_UP: return 125.0f + 5.0f * t;
-    case DramaturgyE::CLOSING: return 132.0f - 5.0f * t;
-    case DramaturgyE::SUNDAY: return 126.0f + 2.0f * t;
-    case DramaturgyE::FLAT: return 130.0f;
-    case DramaturgyE::CRUISE: return t < 0.75f ? 129.0f + 2.0f * t : 130.5f + 2.5f * ( t - 0.75f ) / 0.25f;
+    case DramaturgyE::WARM_UP: return 127.0f + 6.0f * t;
+    case DramaturgyE::CLOSING: return 136.0f - 7.0f * t;
+    case DramaturgyE::SUNDAY: return 129.0f + 3.0f * t;
+    case DramaturgyE::FLAT: return 134.0f;
+    case DramaturgyE::CRUISE: return t < 0.75f ? 133.0f + 2.0f * t : 134.5f + 3.0f * ( t - 0.75f ) / 0.25f;
     case DramaturgyE::MARATHON:
-        return t < 0.6f ? 126.0f + 8.0f * t / 0.6f
-                        : 134.0f - 6.0f * ( t - 0.6f ) / 0.4f;   // Nodge's climb, a glide down
-    default: return 128.0f + 6.0f * t;                           // Peak (Dok. 6: Berghain 06 climbs to 134)
+        return t < 0.6f ? 128.0f + 10.0f * t / 0.6f
+                        : 138.0f - 8.0f * ( t - 0.6f ) / 0.4f;   // Nodge's climb, a glide down
+    default: return 131.0f + 8.0f * t;                           // Peak
     }
 }
 
@@ -273,7 +273,10 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         const float        e = setEnergy( dram, t );
         const float        eAll = eHigh - eLow > 0.05f ? ( e - eLow ) / ( eHigh - eLow ) : t;
         const StyleProfile prof = wander ? ladderProfile( all ? eAll : e, p ) : fixed;
-        float              bpm = std::round( 2.0f * setTempo( dram, t ) ) * 0.5f;
+        // (01.01.2027: 0.6 of the way from the middle of the curves to the style's own tempo: a dub set runs at 127 to
+        // 134 where a raw one runs at 134 to 142.)
+        const float own = std::clamp( 0.5f * ( prof.m_bpmLow + prof.m_bpmHigh ) - 134.0f, -12.0f, 12.0f );
+        float       bpm = std::round( 2.0f * ( setTempo( dram, t ) + 0.6f * own ) ) * 0.5f;
         if ( i > 0 ) bpm = std::clamp( bpm, bpmPrev - 1.0f, bpmPrev + 1.0f );
         // The key: a Camelot neighbour (a fifth either way), the same, or any; drawn every time so the stream stays put.
         const float uk = sr.uniform(), ud = sr.uniform();

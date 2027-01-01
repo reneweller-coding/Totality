@@ -1423,6 +1423,8 @@ void ArrangePage::timerCallback()
         // Phase 8: the figure and where the waves land.
         if ( i.m_figure >= 0 )
             text << "; figure: the " << LayerNames[i.m_figure] << " from bar " << ( i.m_figureBar + 1 );
+        if ( !i.m_chords.empty() )
+            text << "; chords: " << juce::String( i.m_chords ) << ", from bar " << ( i.m_chordsFrom + 1 );
         if ( !i.m_landings.empty() )
         {
             text << ", waves land on";
@@ -2015,7 +2017,8 @@ void TotalityEditor::showLength( bool mix )
         m_length.setRange( 2.0, 16.0, 0.1 );
         m_length.setSkewFactor( 1.0 );
         m_length.textFromValueFunction = []( double v ) { return juce::String( v, 1 ) + " min"; };
-        m_length.setTooltip( "The track's length (Compose track makes it)" );
+        m_length.setTooltip( "The track's length, about: each track is some blocks of 32 bars shorter or longer, by its "
+                             "style (Compose track makes it)" );
     }
     m_length.valueFromTextFunction = []( const juce::String &t ) { return t.getDoubleValue(); };
     const ParamStore &st = m_proc.store();

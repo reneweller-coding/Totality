@@ -114,6 +114,8 @@ struct TrigCond
     int      m_b = 4;                        ///< ... of every b (1-based)
 };
 
+constexpr int MoveSlots = 4;   ///< the most chords a cycle has (RackPlan::m_moveN)
+
 /** @brief What a track decides once about its layers. */
 struct RackPlan
 {
@@ -155,17 +157,23 @@ struct RackPlan
     /** @} */
     /**
      * @name Phase 3: the harmony (Dok. 8.6, PLAN 7.5)
-     * One chord a track (p 0.8): i 0.5, i7 0.3, i add9 0.1, i with the fourth in the bass 0.1, in close position from the
-     * root in 110 .. 208 Hz (27.12.2026; thirds from E3 up, a lower one a tenth); with p 0.2 a second chord a shuttle away -- bII 0.3, bVII 0.25,
-     * iv 0.25, bIII 0.2 -- every second or fourth bar, a triad stacked in the scale's thirds (so it stays in the key).
-     * Never V-i, never the leading tone, never a major seventh; add9 only where the scale has the ninth.
+     * One chord a track, in close position from the root in 110 .. 208 Hz (27.12.2026; thirds from E3 up, a lower one a
+     * tenth): i 0.5, i7 0.3, i add9 0.1, i with the fourth in the bass 0.1 as the rack draws it, the style's kinds as the
+     * composer does (Harmony.h: drawChord). Never the leading tone, never a major seventh; the ninth only where the scale
+     * has it. Since 01.01.2027 the chord may move (Harmony.h: drawMotion) in place of the "shuttle" before.
      * @{ */
     int      m_chordRoot = 45;                ///< the chord's root note
     int      m_chordTones[5] = { 0, 3, 7 };   ///< semitones above the root (the fourth in the bass below it: -7)
     int      m_nChordTones = 3;
-    int      m_shuttle = 0;            ///< the second chord's root, semitones from the first (0: none)
-    int      m_shuttleTones[3] = {};   ///< the second chord, semitones above chordRoot
-    int      m_shuttleBars = 0;        ///< it plays every shuttleBars-th bar (2 or 4), 0: never
+    int      m_moveN = 1;              ///< how many chords its cycle has (1: it stays)
+    int      m_moveBars = 4;           ///< how many bars each of them holds
+    int      m_moveFrom = 0;           ///< the bar the cycle starts at
+    int      m_moveTo = 1 << 30;       ///< the bar from which the first chord stays again
+    bool     m_moveAll = false;        ///< every tonal voice moves by the chord's root (planing); else they hold still
+    int      m_moveRoot[MoveSlots] = {};       ///< the chords' roots, semitones from the first
+    int      m_moveTones[MoveSlots][5] = {};   ///< their tones, semitones above chordRoot
+    int      m_moveCount[MoveSlots] = {};      ///< how many tones each has
+    const char *m_moveText = "";               ///< the cycle in words ("i - VII")
     int      m_droneNote = 57;         ///< the drone's note (tonic or fifth; the voice keeps it above 150 Hz)
     int      m_acidRoot = 45;          ///< the 303 line's root, an octave over the bass's
     uint16_t m_acidMask = 0x0FFF;   ///< Phase 4: the pitch classes above the root the 303 may play (bit k: k semitones)
@@ -190,6 +198,16 @@ struct RackPlan
     uint32_t m_figSlide = 0;               ///< places that glide into the next one (the 303)
     double   m_figLength = 0.5;            ///< a stab's length in beats
     /** @} */
+    /**
+     * @brief Which chord of the cycle bar @p bar has.
+     * @param[in] bar  the track's bar
+     * @return its place in the cycle, 0 the track's own chord
+     */
+    int moveSlot( int bar ) const
+    {
+        if ( m_moveN < 2 || bar < m_moveFrom || bar >= m_moveTo ) return 0;
+        return ( ( bar - m_moveFrom ) / m_moveBars ) % m_moveN;
+    }
 };
 
 /** @brief What a track decides about its rack before the rack draws its plan (Phase 4: from the style's profile). */
@@ -233,7 +251,8 @@ RackPlan makeRackPlan( const ParamStore &p, uint64_t seed );
  *   accents 0.3, slides 0.2 into a sounding sixteenth; the second bar answers the first with two to four places changed.
  * - **The chord's stabs**: a rhythm of the dub-techno idiom -- the offbeat eighths (Basic Channel), the downbeat and the
  *   third beat's offbeat (Dok. 8.2's stab), the tresillo 3-3-2, a late pair, one long chord a bar ("Dawning"), a call of
- *   three and an answer of two over two bars, E(5,16) off the downbeat.
+ *   three and an answer of two over two bars, one hit a bar or one in two (the dub chord, its echo fills the rest),
+ *   E(5,16) off the downbeat.
  * - **The bass**: a riff off the quarters -- the offbeat bass, the gallop, a rolling line, a syncopated or a sparse
  *   one; the octave on one or two places (p 0.3 each), the alphabet's second tone at the end of the motif.
  * - **The ping**: a cycle of 16 (0.35), 12 (0.2), 7 (0.25) or 5 (0.2) sixteenths, Euclidean and rotated, two to four hits

@@ -27,8 +27,9 @@
  *
  * **Harmony** (PLAN 7.5, Dok. 8.6): the key drawn (Aeolian 0.6, Dorian 0.15, the hexachord 0.1, Phrygian 0.1, the minor
  * pentatonic 0.05) or monotonic (0.08: no pitched layer but the kick's and the bass's roots); Dok. 8.9's check as a
- * filter -- at most four pitch classes in a track (the shuttle, the ping's second tone and the 303's alphabet give way in
- * that order), the bass at most two; its Camelot label.
+ * filter -- at most four pitch classes at a time (the ping's second tone, the 303's alphabet, the bass's second tone and
+ * the chord's colour give way in that order), the bass at most two; its Camelot label. The chord's kind and its motion are
+ * Harmony.h's (01.01.2027).
  *
  * **Candidates and the hypnosis corridor** (PLAN 7.9): each block is realised eight times, each with its own variant of
  * the rack's rolls (the motion seeds); the one whose corridor measures (Corridor.h) lie nearest the profile's targets is
@@ -101,7 +102,9 @@ extern const char *const ArchetypeNames[];   ///< "Tool", "Roller", "Stab", "Aci
  * (TrackSensei; Dok. 8.5: Kick, closed hat, one perc).
  * - **Drums**: kick, closed hat and the intro's perc from bar 1, the rolling hat on the first 8-bar line;
  * - **PercussionFirst**: closed hat, rolling hat and the perc from bar 1, the kick on bar 9 or 17;
- * - **Atmosphere**: the texture and the perc from bar 1, the hats on the 8- and 16-bar lines, the kick on bar 9 or 17.
+ * - **Atmosphere**: the texture and the perc from bar 1, the hats on the 8- and 16-bar lines, the kick on bar 9 or 17;
+ * - **Figure** (01.01.2027): the track's signature voice and the perc from bar 1, its filter shut and opening over the
+ *   intro, the rest as the atmosphere's: what a record begins with that has a tonal bed first.
  * Each style draws them with its own weights; the Endless has none (everything from its first bar).
  */
 enum class OpeningE : int
@@ -109,9 +112,38 @@ enum class OpeningE : int
     DRUMS = 0,
     PERCUSSION_FIRST,
     ATMOSPHERE,
+    FIGURE,
     COUNT
 };
-extern const char *const OpeningNames[];   ///< "drums", "percussion first", "atmosphere first"
+extern const char *const OpeningNames[];   ///< "drums", "percussion first", "atmosphere first", "figure first"
+
+/**
+ * @brief When a track on its own brings its low end and its signature voice (01.01.2027). Until then every one had the bass at
+ *        bar 33 and the figure at bar 65, a template for DJs' intros; the 222 records a producer measured bring both early
+ *        and the tops between (docs/research/Arrangement-und-Akkorde-2027-01-01.md). A set's tracks keep the template: the
+ *        mixer lays one under the other.
+ */
+enum class EntryE : int
+{
+    FIGURE_FIRST = 0,   ///< the figure from bar 1 or 9, the bass at 17 or 33
+    FIGURE_EARLY,       ///< the figure at 17 or with the body, the bass beside it
+    BASS_FIRST,         ///< the low end with the kick, the figure at 33 or 49
+    LATE,               ///< the template: bass 33, figure 65
+    COUNT
+};
+extern const char *const EntryNames[];   ///< "figure first", ...
+
+/** @brief How a track on its own ends (01.01.2027): of the same records a third have a short tail behind the last kick, an
+ *         eighth each take their layers out one by one or stop with everything playing. */
+enum class EndingE : int
+{
+    DRUMS = 0,   ///< the DJ's outro: 32 bars of drums and the atmosphere, as a set's tracks have it
+    STRIP,       ///< the layers leave one after another, the figure last
+    TAIL,        ///< the groove runs on to the last kick, the figure and its echo carry four or eight bars more
+    ABRUPT,      ///< everything to the last bar
+    COUNT
+};
+extern const char *const EndingNames[];   ///< "drums", "layer by layer", ...
 
 /**
  * @brief How a reduction gives the kick back (25.12.2026, after Iler 2011 on the ways into an arrival): until then every
@@ -173,6 +205,14 @@ struct TrackInfo
     float            m_density = 0.0f;          ///< onsets per bar
     int              m_archetype = 0;           ///< Phase 13: its Archetype
     int              m_opening = 0;             ///< Phase 20: its Opening
+    int              m_entry = 3;               ///< 01.01.2027: its EntryE
+    int              m_ending = 0;              ///< 01.01.2027: its EndingE
+    std::string      m_chords;                  ///< 01.01.2027: how its chord moves (Harmony.h: motionText), empty: it stays
+    int              m_chordsFrom = 0;          ///< the bar the chords start to move at
+    int              m_chordsTo = 0;            ///< the bar the first one stays again from
+    int              m_chordBars = 0;           ///< how long each holds
+    std::vector<int> m_chordRoots;              ///< their roots, semitones from the first
+    bool             m_chordsPlaned = false;    ///< every tonal voice moves with them
     int              m_kickBar = 0;             ///< Phase 20: where its kick enters (0: with its first bar)
     int m_kickLeaves = 0;   ///< Phase 20: how many bars before the end its kick leaves (0: it plays to the end)
     std::vector<std::string> m_groups;   ///< Phase 17: the groups of the presets it plays (what a rating remembers)

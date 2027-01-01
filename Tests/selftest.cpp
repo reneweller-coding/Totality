@@ -29,6 +29,7 @@
 #include "tot/compose/Study.h"
 #include "tot/fx/Cloud.h"
 #include "tot/fx/Dub.h"
+#include "tot/pattern/Harmony.h"
 #include "tot/pattern/Rack.h"
 #include "tot/synth/Drone.h"
 #include "tot/synth/Kick.h"
@@ -975,25 +976,38 @@ void testComposer()
                 if ( endless && o.m_kind == OpKindE::KICK_OUT ) fail( badEndless, who + ": a kick-out" );
             }
             // Tonal material, the bass, the harmony.
-            std::set<int> pcs, bassPcs;
+            // (01.01.2027: since the chord may move, by the time: a stack of four pitch classes at most, the 303, the ping
+            // and the drone no semitone beside it, all in the scale once a planed cycle's shift is taken off.)
+            std::set<int>                                   bassPcs;
+            std::map<int, std::set<int>>                    stacks;   // by the sixteenth
+            std::map<int, std::set<int>>                    chordOfBar, lineOfBar;
+            size_t                                          most = 0;
+            const auto shiftAt = [&]( int bar )
+            {
+                if ( info.m_chordRoots.empty() || !info.m_chordsPlaned || bar < info.m_chordsFrom || bar >= info.m_chordsTo )
+                    return 0;
+                return info.m_chordRoots[static_cast<size_t>( ( bar - info.m_chordsFrom ) / info.m_chordBars ) %
+                                         info.m_chordRoots.size()];
+            };
             int           bassNotes = 0, firstBass = 1 << 30;
             bool          offScale = false;
             for ( const NoteEvent &n : s.m_notes )
             {
                 const bool tonal = n.m_part == PartE::BASS || n.m_part == PartE::ACID || n.m_part == PartE::CHORD ||
                                    n.m_part == PartE::DRONE || n.m_part == PartE::PING;
-                // (Phase 20: the atmosphere's opening begins with the texture.)
-                const bool atmosphere = info.m_opening == static_cast<int>( OpeningE::ATMOSPHERE );
-                // (Phase 20: and it may carry the end with the percussion, as the records' atmospheres do: no key to clash.)
-                if ( n.m_part == PartE::TEXTURE && !endless && !atmosphere && n.m_beat < 128.0 )
-                    fail( badTonal, who + ": texture at the edge" );
                 if ( !tonal ) continue;
-                if ( !endless && ( n.m_beat < 128.0 || n.m_beat >= s.m_lengthBeats - 128.0 ) )
-                    fail( badTonal,
-                          who + fmt( ": %s at beat %.1f", PartNames[static_cast<int>( n.m_part )], n.m_beat ) );
-                const int pc = ( ( n.m_pitch - info.m_key ) % 12 + 12 ) % 12;
-                pcs.insert( pc );
+                const int bar = static_cast<int>( std::floor( n.m_beat / 4.0 + 1e-3 ) );
+                const int pc = ( ( n.m_pitch - info.m_key - shiftAt( bar ) ) % 12 + 12 ) % 12;
                 offScale = offScale || !inScale( info.m_scale, pc );
+                if ( n.m_part == PartE::CHORD )
+                {
+                    std::set<int> &stack = stacks[static_cast<int>( std::floor( n.m_beat * 4.0 + 0.5 ) )];
+                    stack.insert( pc );
+                    most = std::max( most, stack.size() );
+                    chordOfBar[bar].insert( pc );
+                }
+                else if ( n.m_part != PartE::BASS )
+                    lineOfBar[bar].insert( pc );
                 if ( n.m_part == PartE::BASS )
                 {
                     ++bassNotes;
@@ -1003,11 +1017,20 @@ void testComposer()
             }
             if ( info.m_subOwns != ( bassNotes > 0 ) )
                 fail( badBass, who + fmt( ": %d bass notes, sub %d", bassNotes, info.m_subOwns ? 1 : 0 ) );
-            if ( bassNotes > 0 && !endless && firstBass < info.m_bassBar )
+            if ( bassNotes > 0 && !endless && info.m_entry == static_cast<int>( EntryE::LATE ) && firstBass < info.m_bassBar )
                 fail( badBass, who + fmt( ": the bass from bar %d", firstBass + 1 ) );
-            if ( pcs.size() > 4 || bassPcs.size() > 2 || offScale )
-                fail( badHarmony, who + fmt( ": %zu pitch classes, bass %zu%s", pcs.size(), bassPcs.size(),
-                                             offScale ? ", off the scale" : "" ) );
+            int rubs = 0;
+            for ( const auto &[bar, line] : lineOfBar )
+            {
+                const auto c = chordOfBar.find( bar );
+                if ( c == chordOfBar.end() ) continue;
+                for ( int a : line )
+                    for ( int t : c->second )
+                        rubs += c->second.count( a ) == 0 && ( ( a - t + 12 ) % 12 == 1 || ( a - t + 12 ) % 12 == 11 );
+            }
+            if ( most > 4 || bassPcs.size() > 2 || offScale || rubs > 0 )
+                fail( badHarmony, who + fmt( ": %zu pitch classes in a chord, bass %zu, %d semitones%s", most, bassPcs.size(),
+                                             rubs, offScale ? ", off the scale" : "" ) );
             // Two layers entering in the second half; the whole pool in.
             if ( !endless )
             {
@@ -1028,9 +1051,6 @@ void testComposer()
     first.clear();
     check( badLines == 0 && badReturns == 0, "every operation on a four-bar line, every return on a 16-bar line",
            first );
-    check( badTonal == 0,
-           "no tonal material in the first and last 32 bars (the Endless excepted; the texture may end a track)",
-           first );
     // Phase 21: a set's first track opens the mix: never with the kick -- it comes on bar 5 or 9.
     for ( int style = 0; style < 4; ++style )
     {
@@ -1047,6 +1067,13 @@ void testComposer()
             double      firstKick = 1e30;
             for ( const NoteEvent &n : s.m_notes )
                 if ( n.m_part == PartE::KICK ) firstKick = std::min( firstKick, n.m_beat );
+            // (Only a set's tracks keep their edges free of pitched voices: another track lies there.)
+            for ( const NoteEvent &n : s.m_notes )
+                if ( ( n.m_part == PartE::BASS || n.m_part == PartE::ACID || n.m_part == PartE::CHORD ||
+                       n.m_part == PartE::DRONE || n.m_part == PartE::PING ) &&
+                     ( n.m_beat < 128.0 || n.m_beat >= s.m_lengthBeats - 128.0 ) )
+                    fail( badTonal, fmt( "%s seed %d: %s at beat %.1f", StyleNames[style], static_cast<int>( seed ),
+                                         PartNames[static_cast<int>( n.m_part )], n.m_beat ) );
             if ( info.m_opening == static_cast<int>( OpeningE::DRUMS ) || firstKick < 16.0 - 1e-9 ||
                  firstKick > 32.0 + 1e-9 )
             {
@@ -1058,14 +1085,16 @@ void testComposer()
             }
         }
     }
-    check( badOpening == 0 && openings.size() == 3,
+    check( badTonal == 0, "no pitched voice in the first and last 32 bars of a set's track", first );
+    check( badOpening == 0 && openings.size() == 4,
            "never the kick alone: two voices beside it in the first and the last four bars, the kick by bar 17, a tom "
            "or rim that "
-           "opens with three hits a bar; a set's first track without the kick until bar 5 or 9; all three openings",
+           "opens with three hits a bar; a set's first track without the kick until bar 5 or 9; all four openings",
            firstOpening.empty() ? fmt( "%zu openings", openings.size() ) : firstOpening );
     check( badEndless == 0, "the Endless without a kick-out", first );
     check( badBass == 0, "a bass line exactly where the sub owns the low end, from the body on", first );
-    check( badHarmony == 0, "at most four pitch classes, the bass at most two, all in the scale (Dok. 8.9)", first );
+    check( badHarmony == 0, "a chord of four pitch classes at most, no line a semitone beside it, the bass on two at most, all in the scale or "
+           "its planed shift (Dok. 8.9)", first );
     check( badLate == 0, "at least two layers enter in the second half", first );
     check( badPool == 0, "at least four layers beside the kick", first );
     check( badLevel == 0, "a loudness mark in the body", first );
@@ -1278,6 +1307,55 @@ void testReturns()
     check( wrong == 0 && late == 0,
            "a reduction keeps the kick out but for its roll or its one kick, and the line has it",
            wrong ? first : fmt( "%d without a kick on the line", late ) );
+}
+
+/** 01.01.2027: a track on its own has its own course: lengths about the knob's, four ways in and four ways out, the figure in
+ *  the first third mostly; a set's tracks keep the DJ's template. */
+void testCourse()
+{
+    section( "the track's own course" );
+    std::set<int> lengths, entries, endings;
+    int           tracks = 0, early = 0, moved = 0, chordal = 0, breaks[4] = {}, kept = 0;
+    std::string   first;
+    for ( int style = 0; style < 4; ++style )
+    {
+        for ( uint64_t seed = 1; seed <= 24; ++seed )
+        {
+            auto p = std::make_unique<ParamStore>();
+            p->set( p->find( "compose.style" ), static_cast<float>( style ) );
+            TrackInfo info;
+            composeTrack( *p, seed, TrackRequest{}, nullptr, std::string(), &info );
+            lengths.insert( info.m_bars );
+            chordal += std::count( info.m_layers.begin(), info.m_layers.end(), static_cast<int>( LayerIdE::CHORD ) ) > 0;
+            moved += info.m_chords.empty() ? 0 : 1;
+            breaks[style] += info.m_reductions.empty() ? 0 : 1;
+            if ( info.m_form != FormTypeE::ENDLESS )
+            {
+                ++tracks;
+                entries.insert( info.m_entry );
+                endings.insert( info.m_ending );
+                early += info.m_figureBar >= 0 && info.m_figureBar <= info.m_introBars ? 1 : 0;
+            }
+            TrackRequest req;
+            req.m_mixable = true;
+            req.m_blocks = 6;
+            composeTrack( *p, seed, req, nullptr, std::string(), &info );
+            if ( info.m_bars != 192 || info.m_entry != static_cast<int>( EntryE::LATE ) ||
+                 info.m_ending != static_cast<int>( EndingE::DRUMS ) || info.m_figureBar < info.m_introBars )
+            {
+                ++kept;
+                if ( first.empty() ) first = fmt( "%s seed %d in a set", StyleNames[style], static_cast<int>( seed ) );
+            }
+        }
+    }
+    check( lengths.size() >= 6 && entries.size() == 4 && endings.size() == 4 && early * 2 > tracks && early < tracks,
+           "lengths, entries and endings of its own, the figure with the body or before it in most",
+           fmt( "%zu lengths, %zu entries, %zu endings, the figure early in %d of %d", lengths.size(), entries.size(),
+                endings.size(), early, tracks ) );
+    check( moved > 4 && moved < chordal, "some chords move",
+           fmt( "%d of %d tracks with a chord; breaks in %d, %d, %d, %d of 24", moved, chordal, breaks[0], breaks[1],
+                breaks[2], breaks[3] ) );
+    check( kept == 0, "a set's tracks keep the template", first );
 }
 
 /**
@@ -2033,35 +2111,48 @@ void testSynth()
            fmt( "peaks %s (worst: model %d)", peaks.c_str(), worstModel ) );
 }
 
-/** The harmony rules of Dok. 8.6 and 8.9 on the plans of 600 seeds: every chord in the key, no major seventh over its
- *  root (no maj7 chord; the minor add9's third and ninth are one apart by nature), at most four pitch classes, thirds over
- *  130 Hz, under 150 Hz only fifths and octaves; no V; the drone and the 303 in the key. */
+/** The harmony rules of Dok. 8.6 and 8.9 on the plans of 600 seeds: every chord in the key (a planed one in its shape), no
+ *  major seventh over its root (no maj7 chord; the minor add9's third and ninth are one apart by nature), at most four pitch
+ *  classes, thirds over E3, under 150 Hz only fifths and octaves; over a pedal no voice that stays a semitone beside a chord;
+ *  the drone and the 303 in the key. */
 void testHarmony()
 {
     section( "the harmony rules" );
-    int         bad = 0, chords = 0, shuttles = 0;
+    int           bad = 0, chords = 0, moving = 0, planed = 0, stabs = 0;
+    std::set<int> sizes;
+    std::set<std::string> cycles;
     std::string first;
     for ( int k = 0; k < 600; ++k )
     {
         auto p = std::make_unique<ParamStore>();
         p->set( p->find( "compose.key" ), static_cast<float>( k % 12 ) );
         p->set( p->find( "compose.scale" ), static_cast<float>( ( k / 12 ) % 5 ) );
-        const RackPlan plan = makeRackPlan( *p, static_cast<uint64_t>( k ) * 7919u + 1u );
-        auto           inKey = [&]( int pitch )
+        RackPlan plan = makeRackPlan( *p, static_cast<uint64_t>( k ) * 7919u + 1u );
+        HarmonyAsk ask;
+        for ( int s = 0; s < 4; ++s ) ask.m_mix[s] = s == k % 4 ? 1.0f : 0.0f;
+        ask.m_bass = k % 2 == 0;
+        ask.m_ping = k % 3 == 0;
+        ask.m_drone = k % 5 == 0;
+        const LayerIdE figures[3] = { LayerIdE::CHORD, LayerIdE::ACID, LayerIdE::BASS };
+        plan.m_bassSize = std::min( plan.m_bassSize, 2 );
+        makeFigure( plan, figures[k % 3], static_cast<uint64_t>( k ) + 5u );
+        drawChord( plan, ask, static_cast<uint64_t>( k ) * 31u + 7u );
+        const bool moves = drawMotion( plan, ask, static_cast<uint64_t>( k ) * 31u + 7u );
+        auto       inKey = [&]( int pitch )
         { return inScale( plan.m_scale, ( ( pitch - plan.m_keyRoot ) % 12 + 12 ) % 12 ); };
         auto fail = [&]( const std::string &what )
         {
             ++bad;
             if ( first.empty() ) first = what;
         };
-        auto judge = [&]( const std::vector<int> &tones, int root, const char *what )
+        auto judge = [&]( const std::vector<int> &tones, int root, int shift, const char *what )
         {
             ++chords;
             std::set<int> pcs;
             bool          ok = true;
             for ( size_t i = 0; i < tones.size(); ++i )
             {
-                ok = ok && inKey( tones[i] ) && ( ( tones[i] - root ) % 12 + 12 ) % 12 != 11;
+                ok = ok && inKey( tones[i] - shift ) && ( ( tones[i] - root ) % 12 + 12 ) % 12 != 11;
                 pcs.insert( ( ( tones[i] % 12 ) + 12 ) % 12 );
                 for ( size_t j = 0; j < tones.size(); ++j )
                 {
@@ -2076,15 +2167,25 @@ void testHarmony()
         };
         std::vector<int> c;
         for ( int t = 0; t < plan.m_nChordTones; ++t ) c.push_back( plan.m_chordRoot + plan.m_chordTones[t] );
-        judge( c, plan.m_chordRoot, "chord" );
-        if ( plan.m_shuttleBars > 0 )
+        judge( c, plan.m_chordRoot, 0, "chord" );
+        sizes.insert( plan.m_nChordTones );
+        if ( moves )
         {
-            ++shuttles;
-            c.clear();
-            for ( int t = 0; t < 3; ++t ) c.push_back( plan.m_chordRoot + plan.m_shuttleTones[t] );
-            judge( c, plan.m_chordRoot + plan.m_shuttle, "shuttle" );
-            if ( ( ( plan.m_shuttle % 12 ) + 12 ) % 12 == 7 ) fail( fmt( "a V at seed %d", k ) );
+            ++moving;
+            planed += plan.m_moveAll ? 1 : 0;
+            cycles.insert( std::string( plan.m_moveText ) + ( plan.m_moveAll ? " planed" : " over the pedal" ) );
+            for ( int s = 1; s < plan.m_moveN; ++s )
+            {
+                c.clear();
+                for ( int t = 0; t < plan.m_moveCount[s]; ++t ) c.push_back( plan.m_chordRoot + plan.m_moveTones[s][t] );
+                judge( c, plan.m_chordRoot + plan.m_moveRoot[s], plan.m_moveAll ? plan.m_moveRoot[s] : 0,
+                       plan.m_moveText );
+            }
+            if ( plan.m_moveBars != 2 && plan.m_moveBars != 4 && plan.m_moveBars != 8 )
+                fail( fmt( "%d bars a chord at seed %d", plan.m_moveBars, k ) );
         }
+        else if ( plan.m_figure == LayerIdE::CHORD )
+            stabs += std::any_of( plan.m_figPitch, plan.m_figPitch + 32, []( int8_t v ) { return v != 0; } ) ? 1 : 0;
         if ( !inKey( plan.m_droneNote ) || midiToHz( plan.m_droneNote ) < 150.0 ) fail( fmt( "drone of seed %d", k ) );
         if ( k % 20 == 0 )
         {
@@ -2103,8 +2204,11 @@ void testHarmony()
                 }
         }
     }
-    check( bad == 0, "every chord, shuttle, drone and 303 line by the rules",
-           bad == 0 ? fmt( "%d chords, %d shuttles", chords, shuttles ) : first );
+    check( bad == 0, "every chord, cycle, drone and 303 line by the rules",
+           bad == 0 ? fmt( "%d chords", chords ) : first );
+    check( moving > 100 && planed > 30 && moving - planed > 30 && stabs > 5 && cycles.size() >= 9 && sizes.size() >= 2,
+           "chords move planed and over a pedal, stabs move as a block",
+           fmt( "%d of 600 plans move, %d planed, %zu cycles; %d parallel stabs", moving, planed, cycles.size(), stabs ) );
 }
 
 /** The dub chain: the echo dies away at its default feedback and stays bounded beyond one; the multiband duck takes its
@@ -2546,7 +2650,7 @@ void testMix()
            "the DJ's hand moves between the blends, clear of the tracks' own moments",
            fmt( "%zu moves", a.m_moves.size() ) );
     // Phase 11: Klock's cruise starts hard and eases, and builds at its end; a marathon rises, peaks and closes; neither
-    // goes over 136 BPM; the first track of a set is under way in 16 bars.
+    // goes over 140 BPM (136 until 01.01.2027); the first track of a set is under way in 16 bars.
     const auto arc = [&]( const char *dram, double minutes, std::vector<float> &energy, float &topBpm )
     {
         auto q = std::make_unique<ParamStore>();
@@ -2567,8 +2671,8 @@ void testMix()
     arc( "Marathon", 180.0, marathon, marathonTop );
     const float cruiseMid = cruise[cruise.size() / 2],
                 marathonTop3 = *std::max_element( marathon.begin(), marathon.end() );
-    const bool  cruiseOk = cruise.front() > cruiseMid && cruise.back() > cruiseMid && cruiseTop <= 136.0f;
-    const bool  marathonOk = marathon.front() < marathonTop3 && marathon.back() < marathonTop3 && marathonTop <= 136.0f;
+    const bool  cruiseOk = cruise.front() > cruiseMid && cruise.back() > cruiseMid && cruiseTop <= 140.0f;
+    const bool  marathonOk = marathon.front() < marathonTop3 && marathon.back() < marathonTop3 && marathonTop <= 140.0f;
     // Phase 13: no track of a set follows its own kind.
     bool alternate = true;
     for ( size_t i = 1; i < a.m_tracks.size(); ++i )
@@ -2586,7 +2690,7 @@ void testMix()
     }
     const bool quick = quickVoices.size() >= 2 && quickKick <= 32.0 + 1e-9;
     check( cruiseOk && marathonOk && quick,
-           "Cruise and Marathon keep their arcs under 136 BPM; the first track under way in 16 bars",
+           "Cruise and Marathon keep their arcs under 140 BPM; the first track under way in 16 bars",
            fmt( "cruise %.2f / %.2f / %.2f, marathon %.2f .. %.2f .. %.2f, %zu tracks", cruise.front(), cruiseMid,
                 cruise.back(), marathon.front(), marathonTop3, marathon.back(), c.m_tracks.size() ) );
 }
@@ -4161,6 +4265,7 @@ const TestSection Sections[] = {
     { "testBalance", testBalance },
     { "testComposer", testComposer },
     { "testReturns", testReturns },
+    { "testCourse", testCourse },
     { "testDrone", testDrone },
     { "testFigure", testFigure },
     { "testGroove", testGroove },

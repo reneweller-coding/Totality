@@ -9,6 +9,7 @@
 #include "tot/compose/Corridor.h"
 #include "tot/compose/LowEnd.h"
 #include "tot/compose/GestureEngine.h"
+#include "tot/pattern/Harmony.h"
 #include "tot/pattern/Rack.h"
 #include <algorithm>
 #include <cmath>
@@ -20,7 +21,9 @@ namespace tot
 
 const char *const FormNames[] = { "Arc", "Peak", "Endless" };
 const char *const ArchetypeNames[] = { "Tool", "Roller", "Stab", "Acid", "Bleep", "Dub Chord", "Tribal" };
-const char *const OpeningNames[] = { "drums", "percussion first", "atmosphere first" };
+const char *const OpeningNames[] = { "drums", "percussion first", "atmosphere first", "figure first" };
+const char *const EntryNames[] = { "figure first", "figure early", "bass first", "bass, then figure" };
+const char *const EndingNames[] = { "drums", "layer by layer", "a tail behind the last kick", "abrupt" };
 const char *const UnitNames[9] = {
     "form", "harmony", "rack", "layers", "blocks", "events", "hands", "sounds", "figure"
 };
@@ -453,8 +456,6 @@ void limitHarmony( RackPlan &plan, const std::vector<LayerIdE> &pool, bool subOw
         if ( has( LayerIdE::CHORD ) )
         {
             for ( int t = 0; t < plan.m_nChordTones; ++t ) add( plan.m_chordTones[t] );
-            if ( plan.m_shuttleBars > 0 )
-                for ( int t = 0; t < 3; ++t ) add( plan.m_shuttleTones[t] );
         }
         if ( subOwns )
             for ( int t = 0; t < plan.m_bassSize; ++t ) add( plan.m_bassSet[t] );
@@ -470,7 +471,22 @@ void limitHarmony( RackPlan &plan, const std::vector<LayerIdE> &pool, bool subOw
     // The 303's alphabet (root, octave, fifth, flat seventh, minor third, fourth) is its own: narrowed to the pitch
     // classes the rest already plays, else to root and fifth.
     if ( has( LayerIdE::ACID ) )
+    {
         plan.m_acidMask = static_cast<uint16_t>( ( 1u << 0 ) | ( 1u << 7 ) | ( 1u << 10 ) | ( 1u << 3 ) | ( 1u << 5 ) );
+        // (01.01.2027: and none of them a semitone beside a tone of the held chord, now that there is more than the triad.)
+        if ( has( LayerIdE::CHORD ) )
+            for ( int k = 1; k < 12; ++k )
+            {
+                bool inside = false, rubs = false;
+                for ( int t = 0; t < plan.m_nChordTones; ++t )
+                {
+                    const int d = ( ( plan.m_chordTones[t] - k ) % 12 + 12 ) % 12;
+                    inside = inside || d == 0;
+                    rubs = rubs || d == 1 || d == 11;
+                }
+                if ( rubs && !inside ) plan.m_acidMask &= static_cast<uint16_t>( ~( 1u << k ) );
+            }
+    }
     const auto narrowAcid = [&]
     {
         uint16_t      mask = ( 1u << 0 ) | ( 1u << 7 );
@@ -486,16 +502,19 @@ void limitHarmony( RackPlan &plan, const std::vector<LayerIdE> &pool, bool subOw
     // The figure (Phase 8) gives way last: what the track is remembered by keeps its tones longest.
     const LayerIdE fig = plan.m_figure;
     if ( pcs().size() <= 4 ) return;
-    plan.m_shuttleBars = 0;   // the second chord first
-    if ( pcs().size() <= 4 ) return;
     if ( fig != LayerIdE::PING )
-    {   // then the ping's second tone
+    {   // the ping's second tone first
         for ( int k = 0; k < 64; ++k ) plan.m_pingNote[k] = plan.m_pingRoot;
         if ( pcs().size() <= 4 ) return;
     }
     if ( has( LayerIdE::ACID ) && fig != LayerIdE::ACID )
     {   // then the 303's alphabet
         narrowAcid();
+        if ( pcs().size() <= 4 ) return;
+    }
+    if ( subOwns && fig != LayerIdE::BASS )
+    {   // then the bass's second tone: the chord's colour is worth more
+        plan.m_bassSize = 1;
         if ( pcs().size() <= 4 ) return;
     }
     plan.m_nChordTones = 3;   // the chord a triad
@@ -620,13 +639,46 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         }
     }
     if ( req.m_mixable && form == FormTypeE::ENDLESS ) form = FormTypeE::ARC;
-    const int blocks = req.m_blocks > 0
-                           ? req.m_blocks
-                           : std::clamp( static_cast<int>( std::lround(
-                                             p.get( pid( ModuleE::COMPOSE, 0, compose::MINUTES ) ) * bpm / 128.0 ) ),
-                                         4, 12 );
+    // 01.01.2027: a track on its own has a course of its own -- its length about the knob's, its entries, its ending.
+    const bool  alone = !req.m_mixable && !req.m_quickStart;
+    Rng         cr = streamOf( tseed, cur, unit, "course" );
+    const float uLength = cr.uniform(), uEntry = cr.uniform(), uFigureAt = cr.uniform(), uBassAt = cr.uniform(),
+                uEnding = cr.uniform(), uLeadStays = cr.uniform(), uTail = cr.uniform(), uChordsFrom = cr.uniform();
+    const auto drawn = [&]( const float *table, int n, float u )
+    {   // (a row of n weights for each of the four styles)
+        std::vector<float> w( static_cast<size_t>( n ), 0.0f );
+        float              sum = 0.0f;
+        for ( int k = 0; k < n; ++k )
+        {
+            for ( int s = 0; s < 4; ++s ) w[static_cast<size_t>( k )] += prof.m_styleMix[s] * table[s * n + k];
+            sum += w[static_cast<size_t>( k )];
+        }
+        u *= sum;
+        for ( int k = 0; k < n - 1; ++k )
+        {
+            if ( u < w[static_cast<size_t>( k )] ) return k;
+            u -= w[static_cast<size_t>( k )];
+        }
+        return n - 1;
+    };
+    int blocks = req.m_blocks > 0
+                     ? req.m_blocks
+                     : std::clamp( static_cast<int>( std::lround(
+                                       p.get( pid( ModuleE::COMPOSE, 0, compose::MINUTES ) ) * bpm / 128.0 ) ),
+                                   4, 12 );
+    if ( alone && req.m_blocks <= 0 )
+    {
+        // Two blocks of 32 bars less to three more at seven minutes, in proportion at other lengths. The records: Hypnotic
+        // 155 to 289 bars, Ostgut 171 to 306, Dub 180 to 483, Raw 165 to 292.
+        static const float Lengths[4 * 6] = { 0.12f, 0.33f, 0.33f, 0.17f, 0.05f, 0.00f,
+                                              0.05f, 0.27f, 0.35f, 0.20f, 0.10f, 0.03f,
+                                              0.00f, 0.15f, 0.25f, 0.25f, 0.20f, 0.15f,
+                                              0.22f, 0.38f, 0.28f, 0.12f, 0.00f, 0.00f };
+        const int more = drawn( Lengths, 6, uLength ) - 2;
+        blocks = std::clamp( blocks + static_cast<int>( std::lround( more * blocks / 7.0 ) ), 4, 15 );
+    }
     const int bars = blocks * 32;
-    int       introBlocks = form == FormTypeE::ENDLESS ? 0 : ( uIntro < prof.m_intro64Chance && blocks >= 8 ? 2 : 1 );
+    int       introBlocks = form == FormTypeE::ENDLESS ? 0 : ( uIntro < prof.m_intro64Chance * ( alone ? 0.5f : 1.0f ) && blocks >= 8 ? 2 : 1 );
     int       outroBlocks = introBlocks;
     while ( introBlocks > 1 && blocks - introBlocks - outroBlocks < 3 )
     {
@@ -638,7 +690,7 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     // The reduction: its length and its return on a 16- or 32-bar line at 50 .. 65 % of the body.
     int redLen = 0;
     if ( form == FormTypeE::PEAK )
-        redLen = uRedLen < 0.5f ? 8 : uRedLen < 0.85f ? 16 : 32;
+        redLen = uRedLen < 0.5f ? 8 : uRedLen < 0.92f ? 16 : 32;
     else if ( form == FormTypeE::ARC && uRed < prof.m_toolReductionChance )
         redLen = uRedLen < 0.5f ? 4 : 8;
     redLen = std::min( redLen, prof.m_maxReduction );
@@ -811,6 +863,8 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     // 3 / 3 / 5 of 11, Dub 1 / 1 / 3-4 of 6, Raw 4-5 / 1 / 1 of 6. The atmosphere is the texture: in the pool whatever
     // the pool drew (and, where it was drawn, one voice more for the build it no longer serves).
     OpeningE opening = OpeningE::DRUMS;
+    EntryE   entry = EntryE::LATE;
+    EndingE  ending = EndingE::DRUMS;
     int      kickIn = 0, kickLeaves = 0, hatOut = 0;
     if ( form != FormTypeE::ENDLESS )
     {
@@ -827,6 +881,19 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         opening = u < w[0] ? OpeningE::DRUMS : u < w[0] + w[1] ? OpeningE::PERCUSSION_FIRST : OpeningE::ATMOSPHERE;
         if ( req.m_opening >= 0 && req.m_opening < static_cast<int>( OpeningE::COUNT ) )
             opening = static_cast<OpeningE>( req.m_opening );
+        // 01.01.2027: when the low end and the figure come, and the ending (EntryE, EndingE).
+        if ( alone )
+        {
+            static const float Entries[4 * 4] = { 0.30f, 0.35f, 0.20f, 0.15f, 0.25f, 0.35f, 0.20f, 0.20f,
+                                                  0.42f, 0.35f, 0.13f, 0.10f, 0.20f, 0.32f, 0.33f, 0.15f };
+            static const float Endings[4 * 4] = { 0.22f, 0.38f, 0.35f, 0.05f, 0.25f, 0.30f, 0.35f, 0.10f,
+                                                  0.15f, 0.35f, 0.45f, 0.05f, 0.25f, 0.20f, 0.35f, 0.20f };
+            entry = static_cast<EntryE>( drawn( Entries, 4, uEntry ) );
+            ending = static_cast<EndingE>( drawn( Endings, 4, uEnding ) );
+            if ( req.m_opening < 0 && entry == EntryE::FIGURE_FIRST && opening == OpeningE::ATMOSPHERE &&
+                 figure != LayerIdE::BASS )
+                opening = OpeningE::FIGURE;
+        }
         if ( opening != OpeningE::DRUMS ) kickIn = ( uKickIn < 0.6f ? 8 : 16 ) / ( req.m_quickStart ? 2 : 1 );
         // Phase 20: the ending, from the reference records' last 64 bars (Tools, outro measurement): 22 of 30 end without
         // the kick -- it leaves 4 to 36 bars before the end, a third of them earlier still; Hypnotic never has it in its
@@ -857,6 +924,9 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         }
         kickLeaves = std::max( kickLeaves, kickIn );
         hatOut = uHatOut < stay ? 0 : uHatOut < stay + 0.6f * ( 1.0f - stay ) ? 8 : 16;
+        if ( ending == EndingE::STRIP ) kickLeaves = std::min( kickLeaves, 16 );
+        if ( ending == EndingE::TAIL ) kickLeaves = hatOut = uTail < 0.4f ? 4 : 8;
+        if ( ending == EndingE::ABRUPT ) kickLeaves = hatOut = 0;
         if ( opening == OpeningE::ATMOSPHERE )
         {
             if ( std::find( pool.begin(), pool.end(), LayerIdE::TEXTURE ) == pool.end() )
@@ -980,12 +1050,22 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         plan.m_bassSet[1] = 7;
     }
     makeFigure( plan, figure, streamSeed( tseed, cur, unit, "figure" ) );
+    // The chord's kind by the style, its motion further below where the waves are known (Harmony.h).
+    HarmonyAsk ask;
+    for ( int s = 0; s < 4; ++s ) ask.m_mix[s] = prof.m_styleMix[s];
+    const auto inPool = [&]( LayerIdE id ) { return std::find( pool.begin(), pool.end(), id ) != pool.end(); };
+    ask.m_bass = subOwns;
+    ask.m_ping = inPool( LayerIdE::PING );
+    ask.m_acid = inPool( LayerIdE::ACID );
+    ask.m_drone = inPool( LayerIdE::DRONE );
+    ask.m_still = monotonic || !inPool( LayerIdE::CHORD );
+    const uint64_t chordSeed = streamSeed( tseed, cur, unit, "chords" );
+    drawChord( plan, ask, chordSeed );
     if ( monotonic )
     {   // its one tone: the root and its octave, the chord's stab too
         for ( int8_t &fp : plan.m_figPitch ) fp = fp == 12 ? static_cast<int8_t>( 12 ) : static_cast<int8_t>( 0 );
         for ( int k = 0; k < 64; ++k )
             if ( ( plan.m_pingNote[k] - plan.m_pingRoot ) % 12 != 0 ) plan.m_pingNote[k] = plan.m_pingRoot;
-        plan.m_shuttleBars = 0;
         plan.m_nChordTones = 2;
         plan.m_chordTones[0] = 0;
         plan.m_chordTones[1] = 12;
@@ -1206,17 +1286,48 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     // landing something drops away so that it lands -- the centre, the kick and the claps, the figure, or the kick for a
     // bar (Dok. "Spannungsmittel ohne Drop"); in the middle of a wave one element breathes out for 8 or 16 bars and comes
     // back with a throw (The Acid Mind's 64-bar cell: "remove one low element ... return the missing voice").
-    int figureBlock = -1;
+    int figureBar = -1, bassIn = bodyFirst * 32;
     if ( figure != LayerIdE::COUNT )
     {
         // The body's second block (Dok. 8.5's template: +Bass at 33, +Stab at 65); the bass with the body; the Endless's from
         // its first bar.
         if ( form == FormTypeE::ENDLESS )
-            figureBlock = 0;
+            figureBar = 0;
         else if ( figure == LayerIdE::BASS || req.m_quickStart )
-            figureBlock = bodyFirst;   // (Phase 19: the set's first track at once)
+            figureBar = bodyFirst * 32;   // (Phase 19: the set's first track at once)
         else
-            figureBlock = std::min( bodyFirst + 1, bodyEnd - 1 );
+            figureBar = std::min( bodyFirst + 1, bodyEnd - 1 ) * 32;
+        // 01.01.2027: a track on its own brings them earlier, by its EntryE.
+        if ( alone && form != FormTypeE::ENDLESS && entry != EntryE::LATE )
+        {
+            const bool riff = figure == LayerIdE::BASS;
+            if ( entry == EntryE::FIGURE_FIRST )
+            {
+                figureBar = opening == OpeningE::FIGURE || uFigureAt < 0.5f ? 0 : 8;
+                if ( riff ) figureBar = std::max( figureBar, kickIn );   // (no bass line alone in front of the kick)
+                bassIn = uBassAt < 0.5f ? 16 : bodyFirst * 32;
+            }
+            else if ( entry == EntryE::FIGURE_EARLY )
+            {
+                figureBar = riff || uFigureAt < 0.35f ? 16 : bodyFirst * 32;
+                bassIn = figureBar == 16 ? bodyFirst * 32 : uBassAt < 0.5f ? 16 : 24;
+            }
+            else
+            {
+                bassIn = kickIn + ( uBassAt < 0.5f ? 0 : 8 );
+                figureBar = riff ? bassIn : uFigureAt < 0.5f ? bodyFirst * 32 : bodyFirst * 32 + 16;
+            }
+            if ( riff ) bassIn = figureBar;
+        }
+    }
+    const int figureBlock = figureBar >= 0 ? figureBar / 32 : -1;
+    // What enters off the first bar of a body block comes by itself, not as the block's operation.
+    std::vector<std::pair<int, LayerIdE>> ahead;
+    if ( alone && form != FormTypeE::ENDLESS )
+    {
+        const auto plain = [&]( int bar ) { return bar % 32 == 0 && bar / 32 >= bodyFirst; };
+        if ( figureBar >= 0 && !plain( figureBar ) ) ahead.emplace_back( figureBar, figure );
+        if ( subOwns && figure != LayerIdE::BASS && !plain( bassIn ) ) ahead.emplace_back( bassIn, LayerIdE::BASS );
     }
     struct Wave
     {
@@ -1274,7 +1385,7 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
             }
             return n - 1;
         };
-        const int from = form == FormTypeE::ENDLESS ? 32 : ( figureBlock >= 0 ? figureBlock * 32 : bodyFirst * 32 );
+        const int from = form == FormTypeE::ENDLESS ? 32 : std::max( figureBlock, bodyFirst ) * 32;
         const int to = bodyEnd * 32;
         for ( int a = from; to - a >= 32; )
         {
@@ -1309,7 +1420,7 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                 mods[static_cast<size_t>( bar )].m_muteLayers |= mask;
         };
         const auto figureAt = [&]( int bar )
-        { return figureBlock >= 0 && bar >= figureBlock * 32 + 8 && figure != LayerIdE::BASS; };
+        { return figureBar >= 0 && bar >= figureBar + 8 && figure != LayerIdE::BASS; };
         for ( const Wave &w : waves )
         {
             // The down before the landing (not before a kick-out or a return, which have their own, nor into the outro).
@@ -1395,6 +1506,32 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         }
     }
 
+    // ---------------------------------------------------------------- the chord's motion (Harmony.h, 01.01.2027)
+    if ( drawMotion( plan, ask, chordSeed ) )
+    {
+        // A chord figure may have it from its entry (0.45: two chords are what the track is); else the track shows its one
+        // chord first, and the motion starts where a wave lands. In a set it waits until the track has the floor and is
+        // home again before the next one comes in under it.
+        const int body = std::max( figureBar, bodyFirst * 32 );
+        int       from = -1;
+        if ( figure == LayerIdE::CHORD && alone && uChordsFrom < 0.45f )
+            from = figureBar;
+        else
+            for ( const Wave &w : waves )
+                if ( from < 0 && w.m_land >= body + ( alone ? 32 : 64 ) ) from = w.m_land;
+        plan.m_moveTo = form == FormTypeE::ENDLESS || ending == EndingE::ABRUPT ? bars
+                        : !alone                                                ? bodyEnd * 32 - 32
+                        : ending == EndingE::DRUMS                              ? bodyEnd * 32
+                                                                                : bars - 16;
+        if ( from < 0 || plan.m_moveTo - from < 2 * plan.m_moveN * plan.m_moveBars )
+            plan.m_moveN = 1;
+        else
+        {
+            plan.m_moveFrom = from;
+            moments.emplace_back( from, "the chords move: " + motionText( plan ) );
+        }
+    }
+
     // ---------------------------------------------------------------- blocks, their operation and their candidates
     const uint64_t blocksSeed = streamSeed( tseed, cur, unit, "blocks" );
     LayerState     st;
@@ -1403,7 +1540,8 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     std::vector<LayerIdE> queue;   // what may still enter, in order
     for ( LayerIdE id : order )
         if ( ( id != introPerc || form == FormTypeE::ENDLESS ) &&
-             !( opening == OpeningE::ATMOSPHERE && id == LayerIdE::TEXTURE ) )
+             !( opening == OpeningE::ATMOSPHERE && id == LayerIdE::TEXTURE ) &&
+             std::none_of( ahead.begin(), ahead.end(), [&]( const auto &e ) { return e.second == id; } ) )
             queue.push_back( id );
     std::vector<LayerIdE> entered = { LayerIdE::KICK };
     std::vector<int>      entryBar( NumLayers, -1 );
@@ -1483,7 +1621,8 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
             if ( id == LayerIdE::KICK || id == LayerIdE::CLOSED_HAT || id == LayerIdE::ROLLING_HAT ||
                  !s.m_active[L( id )] )
                 continue;
-            if ( spareEnd && ( id == introPerc || id == LayerIdE::TEXTURE ) )
+            if ( spareEnd && ( id == introPerc || id == LayerIdE::TEXTURE ||
+                               ( ending != EndingE::DRUMS && ( id == figure || id == LayerIdE::BASS ) ) ) )
                 continue;   // (Phase 20: they carry the end)
             if ( tonalOnly && !isTonal( id ) ) continue;
             s.m_active[L( id )] = false;
@@ -1542,11 +1681,15 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
             const int                             first = b * 32;
             std::vector<std::pair<int, LayerIdE>> pendings;   // entries inside the block: (bar, layer)
             bool hatGoes = false;   // (Phase 20: the closed hat leaves before the end, in the last block)
+            std::vector<std::pair<int, LayerIdE>> leaves;   // what goes inside the last block: (bar, layer)
+            for ( const auto &[at, layer] : ahead )
+                if ( at > 0 && at / 32 == b ) pendings.emplace_back( at, layer );
             if ( b == 0 )
             {
                 op( first, OpKindE::START,
                     form == FormTypeE::ENDLESS || opening == OpeningE::DRUMS ? LayerIdE::KICK
                     : opening == OpeningE::ATMOSPHERE                        ? LayerIdE::TEXTURE
+                    : opening == OpeningE::FIGURE                            ? figure
                                                                              : LayerIdE::CLOSED_HAT );
             }
             else if ( intro )
@@ -1567,7 +1710,44 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
             }
             else if ( outro )
             {
-                if ( b == blocks - 1 )
+                if ( b == blocks - 1 && ending != EndingE::DRUMS )
+                {
+                    // 01.01.2027: the last block of a track that does not end as a DJ's tool. Layer by layer: the voices
+                    // beside the figure on the block's first three 8-bar lines, the figure on its last. The tail: a third
+                    // of them on the first line, the rest with the last kick. Abrupt: nobody goes.
+                    hatGoes = hatOut > 0;
+                    std::vector<LayerIdE> go;
+                    for ( const bool tonal : { true, false } )
+                        for ( auto it = ent.rbegin(); it != ent.rend(); ++it )
+                            if ( isTonal( *it ) == tonal && s.m_active[L( *it )] && *it != LayerIdE::KICK &&
+                                 *it != LayerIdE::CLOSED_HAT && *it != LayerIdE::ROLLING_HAT && *it != introPerc &&
+                                 *it != LayerIdE::TEXTURE && *it != figure && *it != LayerIdE::BASS &&
+                                 std::find( go.begin(), go.end(), *it ) == go.end() )
+                                go.push_back( *it );
+                    if ( s.m_active[L( LayerIdE::BASS )] && figure != LayerIdE::BASS ) go.push_back( LayerIdE::BASS );
+                    const int n = static_cast<int>( go.size() );
+                    if ( ending == EndingE::STRIP )
+                    {
+                        for ( int i = 0; i < n; ++i )
+                            leaves.emplace_back( first + 8 * ( 3 * i / std::max( 1, n ) ), go[static_cast<size_t>( i )] );
+                        // (Where the closed hat goes before the end, the figure is the last one to sound.)
+                        if ( figure != LayerIdE::COUNT && !hatGoes ) leaves.emplace_back( first + 24, figure );
+                        s.m_density[L( LayerIdE::ROLLING_HAT )] = 0.5f;
+                    }
+                    else if ( ending == EndingE::TAIL )
+                        for ( int i = 0; i < n; ++i )
+                            leaves.emplace_back( 3 * i < n ? first : first + 32 - kickLeaves, go[static_cast<size_t>( i )] );
+                    bool any = false;
+                    for ( const auto &[at, layer] : leaves )
+                    {
+                        if ( at != first ) continue;
+                        if ( !any ) op( first, OpKindE::REMOVE, layer );
+                        s.m_active[L( layer )] = false;
+                        any = true;
+                    }
+                    if ( !any ) op( first, OpKindE::HOLD, LayerIdE::COUNT );
+                }
+                else if ( b == blocks - 1 )
                 {
                     // Phase 20: the last block keeps the intro's perc and the atmosphere to the end (the records' last bars
                     // are percussion and an atmosphere); where the closed hat leaves before the end, a second percussion
@@ -1740,11 +1920,14 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                         eb[L( LayerIdE::ROLLING_HAT )] = bar;
                         if ( logOp ) op( bar, OpKindE::ADD, LayerIdE::ROLLING_HAT );
                     };
-                    if ( opening == OpeningE::ATMOSPHERE )
+                    if ( bar == 0 )
+                        for ( const auto &[at, layer] : ahead )
+                            if ( at == 0 ) enter( 0, layer, false );
+                    if ( opening == OpeningE::ATMOSPHERE || opening == OpeningE::FIGURE )
                     {
                         if ( bar == 0 )
                         {
-                            enter( 0, LayerIdE::TEXTURE, false );
+                            if ( opening == OpeningE::ATMOSPHERE ) enter( 0, LayerIdE::TEXTURE, false );
                             if ( introPerc != LayerIdE::COUNT ) enter( 0, introPerc, false );
                         }
                         if ( bar == step ) enter( bar, LayerIdE::CLOSED_HAT, true );
@@ -1764,7 +1947,13 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                     }
                     if ( kickIn > 0 && bar == kickIn ) enter( bar, LayerIdE::KICK, true );
                 }
-                if ( outro && b < blocks - 1 && in % 8 == 0 )
+                if ( outro && b < blocks - 1 && in % 8 == 0 &&
+                     ( ending == EndingE::ABRUPT || ( ending == EndingE::TAIL && in % 16 != 0 ) ) )
+                {
+                    // (The tail and the abrupt ending keep the groove: two voices go in this block, or none.)
+                    if ( in == 0 ) op( bar, OpKindE::HOLD, LayerIdE::COUNT );
+                }
+                else if ( outro && b < blocks - 1 && in % 8 == 0 )
                 {
                     LayerIdE gone = LayerIdE::COUNT;
                     if ( removeLatest( s, ent, true, &gone, true ) || removeLatest( s, ent, false, &gone, true ) )
@@ -1772,7 +1961,14 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                     else if ( in == 0 )
                         op( bar, OpKindE::HOLD, LayerIdE::COUNT );
                 }
-                if ( form != FormTypeE::ENDLESS && bar == bars - 16 )
+                for ( const auto &[at, layer] : leaves )
+                    if ( bar == at && at > first && s.m_active[L( layer )] )
+                    {
+                        s.m_active[L( layer )] = false;
+                        op( bar, OpKindE::REMOVE, layer );
+                    }
+                if ( form != FormTypeE::ENDLESS && ending != EndingE::ABRUPT &&
+                     bar == bars - ( ending == EndingE::TAIL ? kickLeaves : 16 ) )
                 {
                     s.m_active[L( LayerIdE::ROLLING_HAT )] = false;
                     op( bar, OpKindE::REMOVE, LayerIdE::ROLLING_HAT );
@@ -1807,8 +2003,11 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                 const bool kickOut = m.m_dropout || inReduction( bar );
                 if ( kickOut )
                 {
+                    // (01.01.2027: the lead runs on through the break in 18 of 21 measured records -- the 303 too where it
+                    // is the figure.)
                     for ( LayerIdE id : { LayerIdE::KICK, LayerIdE::GHOST_KICK, LayerIdE::BASS, LayerIdE::ACID } )
-                        spec.m_active[L( id )] = false;
+                        if ( id != LayerIdE::ACID || figure != LayerIdE::ACID || uLeadStays >= 0.85f )
+                            spec.m_active[L( id )] = false;
                     if ( inReduction( bar ) && form == FormTypeE::PEAK )
                     {
                         spec.m_active[L( LayerIdE::ROLLING_HAT )] = false;
@@ -1979,24 +2178,32 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     if ( form != FormTypeE::ENDLESS )
     {
         // (Phase 20: from the hats' entry -- the first bar, but in the atmosphere's opening.)
-        const double open = opening == OpeningE::ATMOSPHERE ? ( req.m_quickStart ? 4.0 : 8.0 ) * Bar : 0.0;
+        const double open = opening == OpeningE::ATMOSPHERE || opening == OpeningE::FIGURE
+                                ? ( req.m_quickStart ? 4.0 : 8.0 ) * Bar
+                                : 0.0;
         const double over = req.m_quickStart ? 8.0 * Bar : introEnd - open;
         // (Phase 20: from 4 kHz -- from 1.5 kHz the hats lay 30 to 40 dB under the kick for the intro's first half, and
         // a drums opening sounded as the kick alone.)
         sc.m_gestures.push_back(
             knobs.ramp( hatsCut, open, over, 4000.0f, knobs.get( hatsCut ), GestureShapeE::LINEAR, 0 ) );
-        sc.m_gestures.push_back( knobs.ramp( hatsCut, static_cast<double>( bars - 16 ) * Bar, 16.0 * Bar,
-                                             knobs.get( hatsCut ), 2500.0f, GestureShapeE::LINEAR, 0 ) );
+        if ( ending != EndingE::ABRUPT )
+            sc.m_gestures.push_back( knobs.ramp( hatsCut, static_cast<double>( bars - 16 ) * Bar, 16.0 * Bar,
+                                                 knobs.get( hatsCut ), 2500.0f, GestureShapeE::LINEAR, 0 ) );
     }
     // The rumble with the body (p 0.7; PLAN 7.2's intro is "Kick (+Rumble)"): out in the intro and the outro, in on the
     // body's first bar -- the low end arrives where a set swaps it, and the edges of a track are lighter, as the
     // references' are (their outros 4 to 19 dB under the body, ours 1 to 4 with the rumble through, 27.09.2026).
-    if ( form != FormTypeE::ENDLESS && uRumble < 0.7f )
+    // 01.01.2027: on its own a track has its low end from the kick's first bar more often (the records bring the bass or the
+    // rumble first), and keeps it as long as its ending keeps the kick.
+    const float rumbleLate = alone ? ( entry == EntryE::BASS_FIRST ? 0.0f : entry == EntryE::LATE ? 0.7f : 0.35f ) : 0.7f;
+    if ( form != FormTypeE::ENDLESS && uRumble < rumbleLate )
     {
         const int rl = pid( ModuleE::RUMBLE, 0, rumble::LEVEL );
         sc.m_gestures.push_back( knobs.step( rl, 0.0, -60.0f ) );
         sc.m_gestures.push_back( knobs.step( rl, introEnd, knobs.get( rl ) ) );
-        sc.m_gestures.push_back( knobs.step( rl, outroStart, -60.0f ) );
+        if ( ending == EndingE::DRUMS || ending == EndingE::STRIP )
+            sc.m_gestures.push_back( knobs.step(
+                rl, ending == EndingE::DRUMS ? outroStart : static_cast<double>( bars - 16 ) * Bar, -60.0f ) );
     }
     // Macro: the rumble's hall and the stab's brightness grow by a fifth over the track (Dok. 8.5, "Track-Drift").
     {
@@ -2109,6 +2316,16 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         wk.push_back( { hatsLevel, -0.08f * hatDepth, 0.0f, 0.0 } );
         const auto real = [&]( int id, float off )
         { return p.fromNormalised( id, std::clamp( p.toNormalised( id, knobs.get( id ) ) + off, 0.0f, 1.0f ) ); };
+        // 01.01.2027: a figure that comes in the intro comes shut and opens until the first wave; the first of its knobs is
+        // its filter or its brightness.
+        if ( figure != LayerIdE::COUNT && has( figure ) && !waves.empty() && !wk.empty() && form != FormTypeE::ENDLESS &&
+             wk.front().m_id != hatsCut )
+        {
+            const double a = entryBeat( figure ), z = static_cast<double>( waves.front().m_start ) * Bar;
+            if ( z - a >= 8.0 * Bar )
+                sc.m_gestures.push_back( knobs.ramp( wk.front().m_id, a, z - a, real( wk.front().m_id, -0.30f ),
+                                                     real( wk.front().m_id, 0.0f ), GestureShapeE::EASE_IN, 0 ) );
+        }
         for ( const WaveKnob &k : wk )
         {
             float at = 0.0f;
@@ -2162,8 +2379,9 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     if ( form != FormTypeE::ENDLESS && uEdges < prof.m_edgeChance )
     {
         sc.m_gestures.push_back( knobs.ramp( lowCut, 0.0, 16.0 * Bar, 250.0f, 20.0f, GestureShapeE::EASE_IN, 1 ) );
-        sc.m_gestures.push_back( knobs.ramp( lowCut, static_cast<double>( bars - 16 ) * Bar, 16.0 * Bar, 20.0f, 300.0f,
-                                             GestureShapeE::EASE_IN, 1 ) );
+        if ( ending != EndingE::ABRUPT )
+            sc.m_gestures.push_back( knobs.ramp( lowCut, static_cast<double>( bars - 16 ) * Bar, 16.0 * Bar, 20.0f,
+                                                 300.0f, GestureShapeE::EASE_IN, 1 ) );
     }
     // Meso: two hands on a 16-beat grid over the body, on the filters and sends of what plays; their centre follows the
     // density (the energy of the moment).
@@ -2283,6 +2501,17 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         t.m_density = cs.m_density;
         t.m_archetype = static_cast<int>( arch );
         t.m_opening = static_cast<int>( opening );
+        t.m_entry = static_cast<int>( entry );
+        t.m_ending = static_cast<int>( ending );
+        if ( plan.m_moveN > 1 )
+        {
+            t.m_chords = motionText( plan );
+            t.m_chordsFrom = plan.m_moveFrom;
+            t.m_chordsTo = plan.m_moveTo;
+            t.m_chordBars = plan.m_moveBars;
+            t.m_chordsPlaned = plan.m_moveAll;
+            t.m_chordRoots.assign( plan.m_moveRoot, plan.m_moveRoot + plan.m_moveN );
+        }
         t.m_kickBar = kickIn;
         t.m_kickLeaves = kickLeaves;
         for ( const SoundPick &k : picks )

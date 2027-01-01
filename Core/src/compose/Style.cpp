@@ -24,8 +24,8 @@ const StyleProfile Profiles[] = {
     // drones and texture, the ping now and then; the chord seldom. Tool 0.5, Endless 0.3, Peak 0.2 (PLAN 2.8).
     {
         .m_name = "Hypnotic",
-        .m_bpmLow = 128.0f,
-        .m_bpmHigh = 133.0f,
+        .m_bpmLow = 131.0f,   // 01.01.2027, after the releases of 2026 (until then 128 to 133)
+        .m_bpmHigh = 138.0f,
         .m_arcWeight = 0.5f,
         .m_peakWeight = 0.2f,
         .m_endlessWeight = 0.3f,
@@ -52,7 +52,7 @@ const StyleProfile Profiles[] = {
         .m_swingLow = 53.0f,
         .m_swingHigh = 58.0f,
         .m_fillChance = 0.15f,
-        .m_toolReductionChance = 0.5f,
+        .m_toolReductionChance = 0.4f,   // 01.01.2027: the records have a break of four bars or more in 3 of 7
         .m_edgeChance = 0.5f,
         .m_maxReduction = 32,
         .m_eventRate = 0.35f,
@@ -87,13 +87,13 @@ const StyleProfile Profiles[] = {
         .m_styleMix = { 1.0f, 0.0f, 0.0f, 0.0f },
     },
     // Ostgut: the clap on 2 and 4, the ride's eighths, the open hat on the offbeat, one cyclic layer; dub stabs sparingly,
-    // a 303 seldom. Tool 0.6, Peak 0.4.
+    // a 303 seldom. Tool 0.65, Peak 0.35.
     {
         .m_name = "Ostgut",
-        .m_bpmLow = 125.0f,
-        .m_bpmHigh = 131.0f,
-        .m_arcWeight = 0.6f,
-        .m_peakWeight = 0.4f,
+        .m_bpmLow = 128.0f,   // 01.01.2027, after the releases of 2026 (until then 125 to 131)
+        .m_bpmHigh = 137.0f,
+        .m_arcWeight = 0.65f,
+        .m_peakWeight = 0.35f,
         .m_endlessWeight = 0.0f,
         .m_subChance = 0.5f,
         .m_intro64Chance = 0.4f,
@@ -118,7 +118,7 @@ const StyleProfile Profiles[] = {
         .m_swingLow = 52.0f,
         .m_swingHigh = 57.0f,
         .m_fillChance = 0.25f,
-        .m_toolReductionChance = 0.5f,
+        .m_toolReductionChance = 0.35f,   // 01.01.2027: the records have a break of four bars or more in 6 of 11
         .m_edgeChance = 0.5f,
         .m_maxReduction = 32,
         .m_eventRate = 0.3f,
@@ -150,8 +150,8 @@ const StyleProfile Profiles[] = {
     // dub chord with its whole chain, vinyl crackle. Tool 0.7, Endless 0.2, Peak 0.1.
     {
         .m_name = "Dub",
-        .m_bpmLow = 125.0f,
-        .m_bpmHigh = 130.0f,
+        .m_bpmLow = 124.0f,   // 01.01.2027, after the releases of 2026 (until then 125 to 130)
+        .m_bpmHigh = 129.0f,
         .m_arcWeight = 0.7f,
         .m_peakWeight = 0.1f,
         .m_endlessWeight = 0.2f,
@@ -178,7 +178,7 @@ const StyleProfile Profiles[] = {
         .m_swingLow = 51.0f,
         .m_swingHigh = 54.0f,
         .m_fillChance = 0.1f,
-        .m_toolReductionChance = 0.4f,
+        .m_toolReductionChance = 0.12f,   // 01.01.2027: the records have a break of four bars or more in 1 of 6
         .m_edgeChance = 0.6f,
         .m_maxReduction = 32,
         .m_eventRate = 0.45f,
@@ -215,13 +215,14 @@ const StyleProfile Profiles[] = {
         .m_styleMix = { 0.0f, 0.0f, 1.0f, 0.0f },
     },
     // Raw/Peak: the kick harder, distortion before the low pass, the rumble overdriven; denser, sixteenth hats, toms,
-    // longer reductions; noise and metallic pings. Peak 0.6, Tool 0.4.
+    // longer reductions; noise and metallic pings. Tool 0.8, Peak 0.2 (until 01.01.2027 Peak 0.6: the records hardly
+    // break).
     {
         .m_name = "Raw Peak",
-        .m_bpmLow = 131.0f,
-        .m_bpmHigh = 136.0f,
-        .m_arcWeight = 0.4f,
-        .m_peakWeight = 0.6f,
+        .m_bpmLow = 136.0f,   // 01.01.2027, after the releases of 2026 (until then 131 to 136)
+        .m_bpmHigh = 142.0f,
+        .m_arcWeight = 0.8f,
+        .m_peakWeight = 0.2f,
         .m_endlessWeight = 0.0f,
         .m_subChance = 0.2f,
         .m_intro64Chance = 0.3f,
@@ -246,7 +247,7 @@ const StyleProfile Profiles[] = {
         .m_swingLow = 52.0f,
         .m_swingHigh = 56.0f,
         .m_fillChance = 0.3f,
-        .m_toolReductionChance = 0.6f,
+        .m_toolReductionChance = 0.3f,   // 01.01.2027: the records have a break of four bars or more in 1 of 6
         .m_edgeChance = 0.1f,   // Raw records are flat (LRA 1.25): filtered edges put it at 2.4 .. 4.8
         .m_maxReduction = 8,    // the Raw references cut short: 0.5 reductions a track, median 3 bars (PLAN 13.4)
         .m_eventRate = 0.3f,

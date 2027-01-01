@@ -29,6 +29,7 @@ add_library(TotalityCore STATIC
     src/fx/Dub.cpp
     src/fx/BarberPole.cpp
     src/fx/Cloud.cpp
+    src/pattern/Harmony.cpp
     src/pattern/Rack.cpp
     src/compose/Study.cpp
     src/compose/Style.cpp

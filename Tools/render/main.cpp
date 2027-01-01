@@ -454,10 +454,13 @@ int main( int argc, char **argv )
                                  : ", the kick from bar 1" );
             if ( info.m_form != FormTypeE::ENDLESS )
                 std::printf(
-                    "ending: %s\n",
+                    "entries: %s; ending: %s, %s\n", EntryNames[info.m_entry], EndingNames[info.m_ending],
                     info.m_kickLeaves > 0
                         ? ( "the kick leaves " + std::to_string( info.m_kickLeaves ) + " bars before the end" ).c_str()
                         : "the kick to the end" );
+            if ( !info.m_chords.empty() )
+                std::printf( "chords: %s, bars %d .. %d\n", info.m_chords.c_str(), info.m_chordsFrom + 1,
+                             info.m_chordsTo );
             // Phase 8: the figure, the waves' landings and what moves between the operations.
             if ( info.m_figure >= 0 )
                 std::printf( "figure: the %s, a motif of %d bar%s, from bar %d\n", LayerNames[info.m_figure],
