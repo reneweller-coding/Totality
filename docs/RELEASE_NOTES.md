@@ -1,13 +1,23 @@
 # Totality release notes
 
-## Unreleased: tracks with a course of their own
+## 1.6.0 (01.01.2027): tracks with a course of their own, five ways to mix them, 256 more sets
+
+**Five ways from one track to the next** (01.01.2027). Every blend of a set used to go the same way: the new track's drums over
+the old one's, and the bass swapped on a 32-bar line. That long blend is now one of five. The new track's signature voice may
+come first, or its bass, or it enters over the tail of the old one, or at once with a cut. The styles mix differently, Raw Peak
+cuts most and Dub never does, and tracks whose keys lie far apart are only joined where they hardly sound together. The blends
+run from 8 to 48 bars. A set's tracks now vary in their entries and endings as those composed alone do.
+
+**256 more DJ sets** (01.01.2027), 512 in all. The new ones go to the edges of what the instrument can do. Each style comes in
+ten characters: Three decks, Quick changes, Tools, Chords, 303, Tribal, Bare, Restless, Between two styles and All four styles,
+and there are 16 more long nights. 600 candidates were composed and described by their tempi, voices, tracks, ways from one to
+the next and course, and those that lie farthest from the first 256 and from each other were taken.
 
 **Every track has its own length, entries and ending** (01.01.2027). A track composed on its own used to be 224 bars long
 with the bass at bar 33, the signature voice at bar 65 and 32 bars of drums at the end, whatever its style. The length now
 spreads about the knob's (160 to 320 bars at seven minutes, Raw Peak shorter, Dub longer), the signature voice comes in
 with the first bars, with the bass or after it, and a track ends as a DJ's tool, layer by layer, with a tail behind the
 last kick, or at once with everything playing. A fourth opening begins with the signature voice alone, its filter closed.
-The tracks of a set keep the template, since the mixer lays one under the other.
 
 **Chords that fit the style, and chords that move** (01.01.2027). Beside the minor triad there are now the minor seventh,
 the open ninth, stacked fifths, the suspended fourth, the cluster with the eleventh and the fourth in the bass, each style

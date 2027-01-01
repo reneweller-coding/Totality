@@ -16,21 +16,21 @@ Quest**. Licence: AGPL-3.0.
 
 ## Download
 
-**[Totality-1.5.1-Setup.exe](https://github.com/reneweller-coding/Totality/releases/download/v1.5.1/Totality-1.5.1-Setup.exe)**
+**[Totality-1.6.0-Setup.exe](https://github.com/reneweller-coding/Totality/releases/download/v1.6.0/Totality-1.6.0-Setup.exe)**
 installs the standalone, the VST3, the offline renderer and the manual. Nothing else has to be installed: the runtime
 is linked in. There is a
-**[portable zip](https://github.com/reneweller-coding/Totality/releases/download/v1.5.1/Totality-1.5.1-portable.zip)**
+**[portable zip](https://github.com/reneweller-coding/Totality/releases/download/v1.6.0/Totality-1.6.0-portable.zip)**
 for anyone who would rather not run an installer, the
-**[Quest app](https://github.com/reneweller-coding/Totality/releases/download/v1.5.1/TotalityQuest-1.5.1.apk)**
+**[Quest app](https://github.com/reneweller-coding/Totality/releases/download/v1.6.0/TotalityQuest-1.6.0.apk)**
 (installed with `adb install -r`, developer mode; not yet run on a headset), and the
-**[manual](https://github.com/reneweller-coding/Totality/releases/download/v1.5.1/Totality-Manual.pdf)** -- every
+**[manual](https://github.com/reneweller-coding/Totality/releases/download/v1.6.0/Totality-Manual.pdf)** -- every
 page of the panel as a picture and what each control does.
 
-**[macOS zip](https://github.com/reneweller-coding/Totality/releases/download/v1.5.1/Totality-1.5.1-macOS.zip)** for Apple Silicon (macOS 12 or newer): the standalone,
+**[macOS zip](https://github.com/reneweller-coding/Totality/releases/download/v1.6.0/Totality-1.6.0-macOS.zip)** for Apple Silicon (macOS 12 or newer): the standalone,
 the VST3 and the Audio Unit, built on GitHub's runners and attached to the release within the hour after it; signed ad hoc,
 not notarized (README-macOS.txt inside says how to open it), and not yet tried on a real Mac.
 
-**[Linux archive](https://github.com/reneweller-coding/Totality/releases/download/v1.5.1/Totality-1.5.1-linux-x86_64.tar.gz)** for x86-64 (glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
+**[Linux archive](https://github.com/reneweller-coding/Totality/releases/download/v1.6.0/Totality-1.6.0-linux-x86_64.tar.gz)** for x86-64 (glibc 2.35 or newer: Ubuntu 22.04, Debian 12,
 Fedora 36 and later): the standalone, the VST3, the LV2 and the renderer, built and tested on GitHub's Ubuntu runners
 and tried under WSL; README-Linux.txt inside says where everything goes.
 
@@ -71,10 +71,13 @@ track's own score cues (the bars, the sections, the drops). `Tools/demo/make_dem
 
 ## Sets
 
-* **256 sets to begin with:** the Sets button opens the factory's DJ sets -- each of the four styles through the seven
-  arcs, from a warm-up of an hour to a night of twelve -- and your own; the one taken is composed and plays.
+* **512 sets to begin with:** the Sets button opens the factory's DJ sets -- each of the four styles through the seven
+  arcs, from a warm-up of an hour to a night of twelve, and in ten characters, from three decks to quick changes, from
+  nothing but tools to chords all night -- and your own; the one taken is composed and plays.
 * **One long recomposition**, up to twelve hours: seven dramaturgies of tempo and energy, tracks in neighbouring
   Camelot keys, the tempo drifting by at most 1 BPM a track, about twenty tracks an hour.
+* **Five ways from one track to the next:** the long blend below, the new track's voice first, its bass first, over the old
+  one's tail, or a cut; each style mixes with its own weights, and keys far apart meet only over a tail or at a cut.
 * **Blends as a Berlin DJ mixes:** the highs first, the mids over the last 16 bars, the bass swapped hard on a 32-bar
   line through the isolator where the incoming track's figure lands; a third deck that borrows (the last track's hats
   carried on, the next one's figure teased in, a loop of the one before layered under); the DJ's hand on the EQs,
@@ -191,7 +194,7 @@ bin/msvc/tot_render.exe --seed 7 --reroll block4 --reroll rack.ch --save-set tra
 ```
 
 **Totality Sets** (`TotalitySets.exe`, in the Start menu) does the same with a small window of its own: the four
-styles, the factory's 256 DJ sets and the sets you saved (`.totset` in Documents/Totality), each listed with the length
+styles, the factory's 512 DJ sets and the sets you saved (`.totset` in Documents/Totality), each listed with the length
 of its rendering, as a track
 or a DJ set of half an hour to three hours, written as WAV or FLAC (24 bit), Ogg Vorbis or MP3 (320 kbit/s), faster than
 real time; `TotalitySets --render Dub --what "DJ set, 1 hour" --format flac` without the window.

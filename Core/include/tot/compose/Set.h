@@ -20,7 +20,17 @@
  * bars each that lie under its neighbours -- about twenty tracks an hour, each heard for four to five minutes, a third of
  * it under another.
  *
- * **The blend** (Dok. 6, 8.8; Mix-Dok. 7, "Ablauf Takt für Takt"). The outgoing track's outro begins on a 32-bar line; that
+ * **Five ways from one track to the next** (01.01.2027, BlendE). Until then every pair was blended alike, the incoming
+ * track's voice landing with its bass, and every track of a set was built alike for it. Each pair draws its own, by the
+ * outgoing track's style: the long blend below; the incoming voice first, over the outgoing track, its bass with the swap;
+ * the incoming bass first, under the outgoing voice, which sings on until the new one is there; over the tail, where the
+ * outgoing kick leaves four or eight bars before its end and the new one lands on the line; and the cut, both tracks whole
+ * to the line. What the two tracks need for it -- entry, ending, length -- is asked of the composer (TrackRequest::m_entry,
+ * m_ending), and a far key is only ever cut to or reached over the tail. The blends are 8 to 48 bars long, in steps of 8:
+ * in 20,765 measured transitions the lengths cluster at the multiples of 32 beats (Kim et al., ISMIR 2020, fig. 6). How
+ * often each way comes is a judgement by the styles' descriptions, not a measurement.
+ *
+ * **The long blend** (Dok. 6, 8.8; Mix-Dok. 7, "Ablauf Takt für Takt"). The outgoing track's outro begins on a 32-bar line; that
  * line is the **bass swap**: the incoming track, on the other deck, is placed so its figure's entry -- its body's second
  * block, bar 65 -- lands exactly there (Phase 19, 29.09.2026: placed by its bass's entry, bar 33, the swap left the
  * incoming track alone with its kick, its hats and its bass for the 32 bars to its figure, over the outgoing track's
@@ -70,17 +80,31 @@ namespace tot
 
 extern const char *const DramaturgyNames[];   ///< "Warm-up", "Peak", "Closing", "Sunday", "Flat"
 
+/** @brief How one track gives way to the next (01.01.2027). */
+enum class BlendE : int
+{
+    LONG = 0,       ///< the template: under the outgoing track's last bars, voice and bass with the swap
+    FIGURE_FIRST,   ///< the incoming voice over the outgoing track, its bass with the swap
+    BASS_FIRST,     ///< the incoming bass under the outgoing voice, the new voice 8 or 16 bars later
+    TAIL,           ///< the outgoing kick leaves 4 or 8 bars before the line, the incoming one lands on it
+    CUT,            ///< both whole to the line
+    COUNT
+};
+extern const char *const BlendWayNames[];   ///< "long blend", "voice first", "bass first", "over the tail", "cut"
+
 /** @brief One track of a set, where it lies. */
 struct SetTrack
 {
     int    m_deck = 0;       ///< 0 or 1
     double m_start = 0.0;    ///< set beat of its first bar
-    double m_swapIn = 0.0;   ///< set beat where its low end opens (its body's first bar; the set's start for the first)
+    double m_swapIn = 0.0;   ///< set beat where its low end opens (its body's first or second block; the set's start)
     double m_swapOut = 0.0;   ///< set beat where it gives the low end up (the next track's swap; its end for the last)
     double m_end = 0.0;       ///< set beat of its end
     float  m_energy = 0.0f;   ///< the set's energy at its start
     uint64_t  m_seed = 0;     ///< its seed
-    TrackInfo m_info;         ///< what it told
+    BlendE    m_way = BlendE::LONG;   ///< how it comes in (the first one: no meaning)
+    int       m_blendBars = 32;       ///< how many bars before its swap its fader opens; a cut's 0
+    TrackInfo m_info;                 ///< what it told
 };
 
 /** @brief What the third deck borrows (Phase 9). */

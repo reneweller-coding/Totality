@@ -233,6 +233,67 @@ float setTempo( DramaturgyE d, float t )
     }
 }
 
+const char *const BlendWayNames[] = { "long blend", "voice first", "bass first", "over the tail", "cut" };
+
+namespace
+{
+
+/**
+ * @brief How a track gives way to the next one, by its own style (01.01.2027, BlendE): Dub layers and never cuts, Raw cuts
+ *        most often.
+ * @param[in] prof  the outgoing track's profile
+ * @param[in] distant   whether the two keys are neither the same nor a fifth apart
+ * @param[in] u     a uniform draw
+ * @return the way
+ */
+BlendE drawBlend( const StyleProfile &prof, bool distant, float u )
+{
+    static const float Ways[4][static_cast<int>( BlendE::COUNT )] = { { 0.36f, 0.22f, 0.26f, 0.12f, 0.04f },
+                                                                      { 0.32f, 0.20f, 0.20f, 0.16f, 0.12f },
+                                                                      { 0.32f, 0.28f, 0.28f, 0.12f, 0.00f },
+                                                                      { 0.30f, 0.12f, 0.18f, 0.16f, 0.24f } };
+    float w[static_cast<int>( BlendE::COUNT )] = {}, sum = 0.0f;
+    for ( int k = 0; k < static_cast<int>( BlendE::COUNT ); ++k )
+    {
+        for ( int s = 0; s < 4; ++s ) w[k] += prof.m_styleMix[s] * Ways[s][k];
+        if ( distant && k < static_cast<int>( BlendE::TAIL ) ) w[k] = 0.0f;
+        sum += w[k];
+    }
+    u *= sum;
+    for ( int k = 0; k < static_cast<int>( BlendE::COUNT ) - 1; ++k )
+    {
+        if ( u < w[k] ) return static_cast<BlendE>( k );
+        u -= w[k];
+    }
+    return w[static_cast<int>( BlendE::CUT )] > 0.0f ? BlendE::CUT : BlendE::TAIL;
+}
+
+/**
+ * @brief How many bars before its swap a track's fader opens, in steps of eight around the knob's.
+ * @param[in] way   how it comes in
+ * @param[in] knob  set.blend, bars: 16 or 32
+ * @param[in] u     a uniform draw
+ * @return the bars, 0 for a cut
+ */
+int blendLength( BlendE way, int knob, float u )
+{
+    switch ( way )
+    {
+    case BlendE::CUT: return 0;
+    case BlendE::TAIL: return knob / 2;
+    case BlendE::LONG: return u < 0.55f ? knob : u < 0.8f ? knob * 3 / 2 : knob / 2;
+    default: return knob > 16 && u < 0.4f ? 24 : knob;   // (its intro of 32 bars is all there is)
+    }
+}
+
+/** @param[in] way  how the next track comes in. @return whether the track before it plays to its very end. */
+bool toTheEnd( BlendE way )
+{
+    return way == BlendE::TAIL || way == BlendE::CUT;
+}
+
+}   // namespace
+
 SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const Curation *cur, SetInfo *info,
                      const Preferences *prefs, const std::function<bool()> &stop )
 {
@@ -265,7 +326,10 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
     TempoMap           tempo;
     double             seconds = 0.0;   // the set's length so far, estimated at the tracks' tempos
     float              bpmPrev = 0.0f;
-    int                keyPrev = -1;
+    // 01.01.2027: the next track's key and the way to it are drawn with the track before, whose ending they decide.
+    int    key = sr.below( 12 );
+    BlendE way = BlendE::LONG;
+    int    wayBars = blendBars;
     for ( int i = 0; i < 256; ++i )
     {
         if ( i > 0 && stop && stop() ) break;   // (a newer set is wanted)
@@ -278,11 +342,13 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         const float own = std::clamp( 0.5f * ( prof.m_bpmLow + prof.m_bpmHigh ) - 134.0f, -12.0f, 12.0f );
         float       bpm = std::round( 2.0f * ( setTempo( dram, t ) + 0.6f * own ) ) * 0.5f;
         if ( i > 0 ) bpm = std::clamp( bpm, bpmPrev - 1.0f, bpmPrev + 1.0f );
-        // The key: a Camelot neighbour (a fifth either way), the same, or any; drawn every time so the stream stays put.
-        const float uk = sr.uniform(), ud = sr.uniform();
+        // The next one's key: a Camelot neighbour (a fifth either way), the same, or any; drawn every time so the stream
+        // stays put. Then the way to it, and how long.
+        const float uk = sr.uniform(), ud = sr.uniform(), uWay = sr.uniform(), uBars = sr.uniform();
         const int   anyKey = sr.below( 12 );
-        int         key = anyKey;
-        if ( i > 0 ) key = uk < 0.6f ? ( keyPrev + ( ud < 0.5f ? 7 : 5 ) ) % 12 : uk < 0.85f ? keyPrev : anyKey;
+        const int   keyNext = uk < 0.6f ? ( key + ( ud < 0.5f ? 7 : 5 ) ) % 12 : uk < 0.85f ? key : anyKey;
+        const int   apart = ( keyNext - key + 12 ) % 12;
+        BlendE      wayNext = drawBlend( prof, apart != 0 && apart != 5 && apart != 7, uWay );
         // Phase 9: the track's own time -- its body, swap to swap -- in whole blocks near set.track_minutes at its tempo
         // (the fraction drawn), and an intro and an outro of a block each. Phase 19: from the second track on, one
         // more block -- the body's first, which runs under the outgoing track before the swap (Set.h); three at least,
@@ -290,7 +356,10 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         const double want = static_cast<double>( trackMinutes ) * bpm / 4.0 / 32.0;
         const int    body = std::clamp(
             static_cast<int>( std::floor( want ) ) + ( sr.uniform() < want - std::floor( want ) ? 1 : 0 ), 3, 8 );
-        const int         blocks = body + ( i == 0 ? 2 : 3 );
+        // (01.01.2027: that block only where the swap waits for it, and the outro is the track's own time where it is heard
+        // whole to its end.)
+        const bool        lead = i > 0 && way != BlendE::FIGURE_FIRST && way != BlendE::BASS_FIRST;
+        const int         blocks = std::max( 5, body + 1 + ( lead ? 1 : 0 ) + ( toTheEnd( wayNext ) ? 0 : 1 ) );
         const std::string unit = "track" + std::to_string( i + 1 ) + ".";
         const uint64_t    trackSeed =
             mixSeed( mixSeed( seed, 0x545241434Bull + static_cast<uint64_t>( i ) ),
@@ -303,6 +372,17 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         req.m_energy = e;
         req.m_mixable = true;
         req.m_quickStart = i == 0;   // (Phase 11: nothing lies under the first one's intro)
+        const float uFirst = sr.uniform();
+        if ( i == 0 )   // (a set opens with its first track's voice more often than without it)
+            req.m_entry = uFirst < 0.45f  ? static_cast<int>( EntryE::FIGURE_FIRST )
+                          : uFirst < 0.7f ? static_cast<int>( EntryE::FIGURE_EARLY )
+                                          : -1;
+        else if ( !lead )
+            req.m_entry = static_cast<int>( way == BlendE::FIGURE_FIRST ? EntryE::FIGURE_FIRST : EntryE::BASS_FIRST );
+        req.m_ending = static_cast<int>( wayNext == BlendE::BASS_FIRST ? EndingE::STRIP
+                                         : wayNext == BlendE::TAIL     ? EndingE::TAIL
+                                         : wayNext == BlendE::CUT      ? EndingE::ABRUPT
+                                                                       : EndingE::DRUMS );
         // Phase 13: the track's archetype by its style, never its predecessor's (compose.archetype fixes one for all).
         const float ua = sr.uniform();
         if ( p.getInt( p.id( ModuleE::COMPOSE, 0, compose::ARCHETYPE ) ) == 0 )
@@ -312,7 +392,13 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         SetTrack st;
         st.m_energy = e;
         st.m_seed = trackSeed;
+        st.m_way = way;
+        st.m_blendBars = wayBars;
         Score sc = composeTrack( p, trackSeed, req, cur, unit, &st.m_info );
+        // (No voice of its own to sing on over the next one's bass: the long blend.)
+        if ( wayNext == BlendE::BASS_FIRST &&
+             ( st.m_info.m_figure < 0 || st.m_info.m_figure == static_cast<int>( LayerIdE::BASS ) ) )
+            wayNext = BlendE::LONG;
         if ( i == 0 )
         {
             st.m_deck = 0;
@@ -323,16 +409,24 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         else
         {
             SetTrack    &prev = si.m_tracks.back();
-            const double swap = prev.m_start + prev.m_info.m_outroBar * Bar;
+            const double swap = prev.m_start + ( toTheEnd( way ) ? prev.m_info.m_bars : prev.m_info.m_outroBar ) * Bar;
             prev.m_swapOut = swap;
             st.m_deck = 1 - prev.m_deck;
             // Phase 19: the swap on the incoming track's figure -- the first bar of its body's second block (its bass,
-            // in from the body's first bar, is killed at the isolator until then and lands with the figure).
-            st.m_start = swap - ( st.m_info.m_bassBar + 32 ) * Bar;
+            // in from the body's first bar, is killed at the isolator until then and lands with the figure). Where the
+            // voice or the bass comes first it is the body's own first bar.
+            st.m_start = swap - ( st.m_info.m_bassBar + ( lead ? 32 : 0 ) ) * Bar;
             st.m_swapIn = swap;
             // The tempo ramps through the blend, to the swap.
-            tempo.add( swap - blendBars * Bar, bpmPrev, true );
+            tempo.add( swap - std::max( 8, wayBars ) * Bar, bpmPrev, true );
             tempo.add( swap, bpm, false );
+        }
+        const bool last = tempo.secondsAt( st.m_start + st.m_info.m_outroBar * Bar ) >= totalSeconds;
+        if ( last && req.m_ending == static_cast<int>( EndingE::ABRUPT ) )
+        {
+            // (The set's last track has nothing to cut to: it ends on its tail.)
+            req.m_ending = static_cast<int>( EndingE::TAIL );
+            sc = composeTrack( p, trackSeed, req, cur, unit, &st.m_info );
         }
         st.m_end = st.m_start + st.m_info.m_bars * Bar;
         st.m_swapOut = st.m_end;
@@ -340,9 +434,10 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         si.m_tracks.push_back( st );
         scores.push_back( std::move( sc ) );
         bpmPrev = bpm;
-        keyPrev = key;
-        if ( tempo.secondsAt( st.m_start + st.m_info.m_outroBar * Bar ) >= totalSeconds )
-            break;   // the last one ends the set
+        key = keyNext;
+        way = wayNext;
+        wayBars = blendLength( way, blendBars, uBars );
+        if ( last ) break;   // the last one ends the set
     }
     const size_t n = si.m_tracks.size();
 
@@ -381,16 +476,30 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         {
             // In (Mix-Dok. 7): the low band killed until the swap; the fader opens blend bars before it with the highs
             // 8 dB down (back over a quarter of the blend) and the mids 10 dB down (back over its last 16 bars). (Phase
-            // 10: 18 dB took the incoming track's percussion with it.)
-            const double open = std::max( st.m_start, st.m_swapIn - blendBars * Bar );
-            const double midFrom = std::max( open, st.m_swapIn - 16.0 * Bar );
+            // 10: 18 dB took the incoming track's percussion with it.) 01.01.2027: the voice that comes first has its mids
+            // open by the middle of the blend (its own filter opens through its intro); a cut opens everything on the line.
+            const double blend = st.m_blendBars * Bar, open = std::max( st.m_start, st.m_swapIn - blend );
             g.push_back( stepOf( p, low, st.m_start, -60.0f ) );
             g.push_back( stepOf( p, fader, st.m_start, -60.0f ) );
-            g.push_back( stepOf( p, high, st.m_start, -8.0f ) );
-            g.push_back( stepOf( p, mid, st.m_start, -10.0f ) );
-            g.push_back( rampOf( p, fader, open, 8.0 * Bar, -60.0f, 0.0f, GestureShapeE::EASE_OUT ) );
-            g.push_back( rampOf( p, high, open, blendBars / 4.0 * Bar, -8.0f, 0.0f, GestureShapeE::LINEAR ) );
-            g.push_back( rampOf( p, mid, midFrom, st.m_swapIn - midFrom, -10.0f, 0.0f, GestureShapeE::EASE_IN ) );
+            if ( st.m_way == BlendE::CUT )
+            {
+                g.push_back( stepOf( p, high, st.m_start, 0.0f ) );
+                g.push_back( stepOf( p, mid, st.m_start, 0.0f ) );
+                g.push_back( stepOf( p, fader, st.m_swapIn, 0.0f ) );
+            }
+            else
+            {
+                const bool   voice = st.m_way == BlendE::FIGURE_FIRST;
+                const double midFrom = voice ? open : std::max( open, st.m_swapIn - 16.0 * Bar );
+                const double midLen = voice ? blend / 2.0 : st.m_swapIn - midFrom;
+                g.push_back( stepOf( p, high, st.m_start, -8.0f ) );
+                g.push_back( stepOf( p, mid, st.m_start, -10.0f ) );
+                g.push_back( rampOf( p, fader, open, std::min( 8.0 * Bar, blend / 2.0 ), -60.0f, 0.0f,
+                                     GestureShapeE::EASE_OUT ) );
+                g.push_back( rampOf( p, high, open, blend / 4.0, -8.0f, 0.0f, GestureShapeE::LINEAR ) );
+                g.push_back( rampOf( p, mid, midFrom, midLen, -10.0f, 0.0f,
+                                     voice ? GestureShapeE::EASE_OUT : GestureShapeE::EASE_IN ) );
+            }
             g.push_back( stepOf( p, low, st.m_swapIn, 0.0f ) );
         }
         else
@@ -404,14 +513,44 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         {
             // Out: the low band 6 dB down over the 16 bars before the swap ("A Low auf ~11 Uhr"), closed on it; the
             // outgoing deck keeps its hats and its percussion ("A nur noch Hats/Perc") -- its mids 6 dB down in 8 bars,
-            // its highs out over 16 -- and its fader falls through the 16 bars after eight more.
-            g.push_back( rampOf( p, low, st.m_swapOut - 16.0 * Bar, 16.0 * Bar, 0.0f, -6.0f, GestureShapeE::LINEAR ) );
-            g.push_back( stepOf( p, low, st.m_swapOut, -60.0f ) );
-            g.push_back( rampOf( p, mid, st.m_swapOut, 8.0 * Bar, 0.0f, -6.0f, GestureShapeE::EASE_OUT ) );
-            g.push_back( rampOf( p, high, st.m_swapOut, 16.0 * Bar, 0.0f, -12.0f, GestureShapeE::LINEAR ) );
-            const double from = st.m_swapOut + 8.0 * Bar, to = std::min( st.m_end, st.m_swapOut + 24.0 * Bar );
-            if ( to - from > Bar )
-                g.push_back( rampOf( p, fader, from, to - from, 0.0f, -60.0f, GestureShapeE::EASE_IN ) );
+            // its highs out over 16 -- and its fader falls through the 16 bars after eight more. 01.01.2027, by the way
+            // the next one comes in: its voice first, and the outgoing mids make room over the 16 bars before; its bass
+            // first, and they stay until its voice is there; over the tail, and the channel stays open for eight bars of
+            // hall; the cut closes it on the line.
+            const BlendE nextWay = si.m_tracks[i + 1].m_way;
+            const double off = st.m_swapOut;
+            double       from = off + 8.0 * Bar, to = std::min( st.m_end, off + 24.0 * Bar );
+            if ( !toTheEnd( nextWay ) )
+                g.push_back( rampOf( p, low, off - 16.0 * Bar, 16.0 * Bar, 0.0f, -6.0f, GestureShapeE::LINEAR ) );
+            g.push_back( stepOf( p, low, off, -60.0f ) );
+            if ( nextWay == BlendE::CUT )
+            {
+                g.push_back( stepOf( p, fader, off, -60.0f ) );
+                to = from;
+            }
+            else if ( nextWay == BlendE::TAIL )
+            {
+                g.push_back( rampOf( p, fader, off, 8.0 * Bar, 0.0f, -60.0f, GestureShapeE::EASE_IN ) );
+                to = from;
+            }
+            else
+            {
+                if ( nextWay == BlendE::FIGURE_FIRST )
+                {
+                    g.push_back( rampOf( p, mid, off - 16.0 * Bar, 16.0 * Bar, 0.0f, -6.0f, GestureShapeE::LINEAR ) );
+                    g.push_back( rampOf( p, mid, off, 8.0 * Bar, -6.0f, -12.0f, GestureShapeE::EASE_OUT ) );
+                }
+                else
+                {
+                    const double late = nextWay == BlendE::BASS_FIRST ? 16.0 * Bar : 0.0;
+                    g.push_back( rampOf( p, mid, off + late, 8.0 * Bar, 0.0f, -6.0f, GestureShapeE::EASE_OUT ) );
+                    from += late / 2.0;
+                    to = std::min( st.m_end, to + late / 2.0 );
+                }
+                g.push_back( rampOf( p, high, off, 16.0 * Bar, 0.0f, -12.0f, GestureShapeE::LINEAR ) );
+                if ( to - from > Bar )
+                    g.push_back( rampOf( p, fader, from, to - from, 0.0f, -60.0f, GestureShapeE::EASE_IN ) );
+            }
             // A break from the mixer's effects: the outgoing deck thrown into the echo and the hall for a beat.
             if ( sr.uniform() < breakChance )
             {
@@ -433,7 +572,8 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
                                                          st.m_info.m_camelot } );
         if ( i > 0 )
             out.m_markers.push_back(
-                Marker{ st.m_swapIn, "Swap T" + std::to_string( i ) + " > T" + std::to_string( i + 1 ) } );
+                Marker{ st.m_swapIn, "Swap T" + std::to_string( i ) + " > T" + std::to_string( i + 1 ) + " (" +
+                                         BlendWayNames[static_cast<int>( st.m_way )] + ")" } );
     }
 
     // Phase 9: the DJ's hand between the blends -- on a track's 16-bar lines, never within four bars of its own moments.
@@ -445,7 +585,7 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
                         high = p.id( ModuleE::DECK, d, deck::HIGH );
         const int       filter = p.id( ModuleE::DECK, d, deck::FILTER ), send = p.id( ModuleE::DECK, d, deck::FX_SEND );
         const double    from = ( i == 0 ? st.m_start + st.m_info.m_introBars * Bar : st.m_swapIn ) + 8.0 * Bar;
-        const double    until = i + 1 < n ? si.m_tracks[i + 1].m_swapIn - blendBars * Bar - 8.0 * Bar
+        const double    until = i + 1 < n ? si.m_tracks[i + 1].m_swapIn - ( si.m_tracks[i + 1].m_blendBars + 8 ) * Bar
                                           : st.m_start + st.m_info.m_outroBar * Bar;
         std::vector<double> busy;
         for ( const auto &mo : st.m_info.m_moments ) busy.push_back( st.m_start + mo.first * Bar );
@@ -528,9 +668,10 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
             const int       dk = ( ( nx.m_info.m_key - st.m_info.m_key ) % 12 + 12 ) % 12;
             const int       fig = nx.m_info.m_figure;
             tease = ( dk == 0 || dk == 5 || dk == 7 ) && fig >= 0 && fig != static_cast<int>( LayerIdE::BASS ) &&
-                    nx.m_info.m_figureBar >= 0;
+                    nx.m_info.m_figureBar >= 0 && nx.m_way != BlendE::FIGURE_FIRST;   // (there it comes by itself)
         }
-        const bool  carry = i >= 2, layer = i >= 2;
+        // (Nothing of a track runs on behind its cut or its tail.)
+        const bool  carry = i >= 2 && !toTheEnd( st.m_way ), layer = i >= 2;
         const float w[3] = { carry ? 0.4f : 0.0f, tease ? 0.35f : 0.0f, layer ? 0.25f : 0.0f };
         const float sum = w[0] + w[1] + w[2];
         if ( sum <= 0.0f || u >= std::min( 1.0f, loopChance * 1.4f ) ) continue;
@@ -545,7 +686,8 @@ SetScore composeSet( const ParamStore &p, uint64_t seed, double minutes, const C
         }
         else if ( kind == 1 )
         {
-            const double open = si.m_tracks[i + 1].m_swapIn - blendBars * Bar;
+            // (Before a cut up to the cut itself.)
+            const double open = si.m_tracks[i + 1].m_swapIn - std::max( 8, si.m_tracks[i + 1].m_blendBars ) * Bar;
             const double len = ( ulen < 0.5f ? 16.0 : 32.0 ) * Bar;
             wants.push_back( Want{ open - len, open + 8.0 * Bar, static_cast<int>( i + 1 ), LoopKindE::TEASE, 4 } );
         }

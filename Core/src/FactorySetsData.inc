@@ -13,7 +13,7 @@
       "param set.loops=0.70\n"
       "param set.fx_breaks=0.35\n"
       "param set.dj_hand=0.39\n",
-      3677.2 },
+      3852.2 },
     { "Bunker Chamber", "Hypnotic", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1638711843\n"
@@ -28,7 +28,7 @@
       "param set.loops=0.27\n"
       "param set.fx_breaks=0.20\n"
       "param set.dj_hand=0.49\n",
-      5515.1 },
+      5629.0 },
     { "Cold Loop", "Hypnotic", "Warm-up", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=240792057\n"
@@ -44,7 +44,7 @@
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.21\n"
       "param compose.dub_share=0.34\n",
-      7399.9 },
+      7344.3 },
     { "Ashen Pressure", "Hypnotic", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1259693877\n"
@@ -59,7 +59,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.38\n"
       "param set.dj_hand=0.44\n",
-      3792.6 },
+      3851.2 },
     { "Ashen Gravity", "Hypnotic", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=763181137\n"
@@ -74,7 +74,7 @@
       "param set.loops=0.51\n"
       "param set.fx_breaks=0.36\n"
       "param set.dj_hand=0.25\n",
-      5628.3 },
+      5632.8 },
     { "Mercury Patrol", "Hypnotic", "Warm-up", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=331290986\n"
@@ -89,7 +89,7 @@
       "param set.loops=0.31\n"
       "param set.fx_breaks=0.13\n"
       "param set.dj_hand=0.27\n",
-      7310.1 },
+      7426.4 },
     { "Rust Doctrine", "Hypnotic", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1694821906\n"
@@ -104,7 +104,7 @@
       "param set.loops=0.79\n"
       "param set.fx_breaks=0.19\n"
       "param set.dj_hand=0.32\n",
-      3792.9 },
+      3678.5 },
     { "Bunker Ritual", "Hypnotic", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=537288208\n"
@@ -119,7 +119,7 @@
       "param set.loops=0.65\n"
       "param set.fx_breaks=0.46\n"
       "param set.dj_hand=0.26\n",
-      5745.2 },
+      5804.5 },
     { "Cellar Patrol", "Hypnotic", "Warm-up", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1174301158\n"
@@ -134,7 +134,7 @@
       "param set.loops=0.78\n"
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.33\n",
-      7537.4 },
+      7371.3 },
     { "Night Orbit", "Hypnotic", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=454602422\n"
@@ -149,7 +149,7 @@
       "param set.loops=0.54\n"
       "param set.fx_breaks=0.37\n"
       "param set.dj_hand=0.52\n",
-      3819.8 },
+      3933.1 },
     { "Basement Horizon", "Hypnotic", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=294344263\n"
@@ -164,7 +164,7 @@
       "param set.loops=0.56\n"
       "param set.fx_breaks=0.46\n"
       "param set.dj_hand=0.78\n",
-      5590.5 },
+      5646.0 },
     { "Distant Furnace", "Hypnotic", "Peak", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=705310741\n"
@@ -179,7 +179,7 @@
       "param set.loops=0.74\n"
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.51\n",
-      7376.1 },
+      7433.2 },
     { "Vault Hall", "Hypnotic", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=401708063\n"
@@ -194,7 +194,7 @@
       "param set.loops=0.40\n"
       "param set.fx_breaks=0.10\n"
       "param set.dj_hand=0.88\n",
-      3709.1 },
+      3710.6 },
     { "Silent Hymn", "Hypnotic", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1705165710\n"
@@ -209,7 +209,7 @@
       "param set.loops=0.56\n"
       "param set.fx_breaks=0.20\n"
       "param set.dj_hand=0.74\n",
-      5535.0 },
+      5535.1 },
     { "Raw Floor", "Hypnotic", "Peak", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1174286006\n"
@@ -225,7 +225,7 @@
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.79\n"
       "param compose.dub_share=0.33\n",
-      7351.0 },
+      7296.1 },
     { "Signal Momentum", "Hypnotic", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=236020678\n"
@@ -240,7 +240,7 @@
       "param set.loops=0.63\n"
       "param set.fx_breaks=0.10\n"
       "param set.dj_hand=0.80\n",
-      3875.1 },
+      3820.4 },
     { "Strobe Undertow", "Hypnotic", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=386591179\n"
@@ -255,7 +255,7 @@
       "param set.loops=0.27\n"
       "param set.fx_breaks=0.30\n"
       "param set.dj_hand=0.71\n",
-      5589.2 },
+      5480.1 },
     { "Endless Dawn", "Hypnotic", "Peak", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=414098010\n"
@@ -270,7 +270,7 @@
       "param set.loops=0.63\n"
       "param set.fx_breaks=0.28\n"
       "param set.dj_hand=0.89\n",
-      7322.6 },
+      7322.7 },
     { "Steel Hours", "Hypnotic", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=752633840\n"
@@ -285,7 +285,7 @@
       "param set.loops=0.48\n"
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.67\n",
-      3724.0 },
+      3846.0 },
     { "Cold Labyrinth", "Hypnotic", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1611905335\n"
@@ -300,7 +300,7 @@
       "param set.loops=0.26\n"
       "param set.fx_breaks=0.48\n"
       "param set.dj_hand=0.55\n",
-      5590.9 },
+      5526.8 },
     { "Endless Mechanism", "Hypnotic", "Closing", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1402755310\n"
@@ -315,7 +315,7 @@
       "param set.loops=0.42\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.67\n",
-      7407.0 },
+      7465.3 },
     { "Grey Cathedral", "Hypnotic", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1687595416\n"
@@ -330,7 +330,7 @@
       "param set.loops=0.26\n"
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.46\n",
-      3664.8 },
+      3662.6 },
     { "Cobalt Spiral", "Hypnotic", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1545334083\n"
@@ -345,7 +345,7 @@
       "param set.loops=0.40\n"
       "param set.fx_breaks=0.15\n"
       "param set.dj_hand=0.43\n",
-      5647.4 },
+      5585.3 },
     { "Ritual Circuit", "Hypnotic", "Closing", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=636643249\n"
@@ -360,7 +360,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.10\n"
       "param set.dj_hand=0.69\n",
-      7405.7 },
+      7523.3 },
     { "Distant Pulse", "Hypnotic", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=386900478\n"
@@ -375,7 +375,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.50\n",
-      3787.1 },
+      3783.9 },
     { "Hollow Circuit", "Hypnotic", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1672014917\n"
@@ -390,7 +390,7 @@
       "param set.loops=0.58\n"
       "param set.fx_breaks=0.36\n"
       "param set.dj_hand=0.51\n",
-      5526.7 },
+      5586.6 },
     { "Ritual Momentum", "Hypnotic", "Closing", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=448048352\n"
@@ -406,7 +406,7 @@
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.53\n"
       "param compose.dub_share=0.43\n",
-      7469.2 },
+      7285.0 },
     { "Smoke Mass", "Hypnotic", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=858795155\n"
@@ -421,7 +421,7 @@
       "param set.loops=0.39\n"
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.57\n",
-      7383.1 },
+      7440.2 },
     { "Cellar Momentum", "Hypnotic", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=165035653\n"
@@ -437,7 +437,7 @@
       "param set.fx_breaks=0.40\n"
       "param set.dj_hand=0.49\n"
       "param compose.dub_share=0.39\n",
-      10999.7 },
+      11003.4 },
     { "Night Descent", "Hypnotic", "Sunday", "4 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=240205073\n"
@@ -452,7 +452,7 @@
       "param set.loops=0.58\n"
       "param set.fx_breaks=0.48\n"
       "param set.dj_hand=0.60\n",
-      14735.1 },
+      14506.5 },
     { "Furnace Sermon", "Hypnotic", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=862932096\n"
@@ -467,7 +467,7 @@
       "param set.loops=0.41\n"
       "param set.fx_breaks=0.14\n"
       "param set.dj_hand=0.48\n",
-      7324.1 },
+      7324.9 },
     { "Copper Liturgy", "Hypnotic", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=424808713\n"
@@ -482,7 +482,7 @@
       "param set.loops=0.41\n"
       "param set.fx_breaks=0.51\n"
       "param set.dj_hand=0.31\n",
-      11042.7 },
+      11101.0 },
     { "Vault Session", "Hypnotic", "Sunday", "4 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=609739070\n"
@@ -497,7 +497,7 @@
       "param set.loops=0.70\n"
       "param set.fx_breaks=0.52\n"
       "param set.dj_hand=0.50\n",
-      14737.8 },
+      14738.6 },
     { "Ozone Drift", "Hypnotic", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1425763225\n"
@@ -512,7 +512,7 @@
       "param set.loops=0.42\n"
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.57\n",
-      7442.0 },
+      7442.9 },
     { "Tungsten Frequency", "Hypnotic", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1609217772\n"
@@ -527,7 +527,7 @@
       "param set.loops=0.51\n"
       "param set.fx_breaks=0.47\n"
       "param set.dj_hand=0.40\n",
-      11042.0 },
+      11045.2 },
     { "Mercury Machine", "Hypnotic", "Sunday", "4 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1015845673\n"
@@ -543,7 +543,7 @@
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.59\n"
       "param compose.dub_share=0.23\n",
-      14745.5 },
+      14509.6 },
     { "Chrome Liturgy", "Hypnotic", "Flat", "1 hour, Hypnotic all night",
       "# Totality set\n"
       "seed=1283491433\n"
@@ -558,7 +558,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.49\n"
       "param set.dj_hand=0.46\n",
-      3770.6 },
+      3713.5 },
     { "Ritual Horizon", "Hypnotic", "Flat", "90 min, Hypnotic all night",
       "# Totality set\n"
       "seed=500711764\n"
@@ -574,7 +574,7 @@
       "param set.fx_breaks=0.31\n"
       "param set.dj_hand=0.55\n"
       "param compose.dub_share=0.15\n",
-      5524.7 },
+      5639.8 },
     { "Endless Procession", "Hypnotic", "Flat", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1132758334\n"
@@ -589,7 +589,7 @@
       "param set.loops=0.49\n"
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.48\n",
-      7367.9 },
+      7310.8 },
     { "Cellar Horizon", "Hypnotic", "Flat", "1 hour, Hypnotic all night",
       "# Totality set\n"
       "seed=986273801\n"
@@ -605,7 +605,7 @@
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.48\n"
       "param compose.dub_share=0.24\n",
-      3813.1 },
+      3755.4 },
     { "Ritual Procession", "Hypnotic", "Flat", "90 min, Hypnotic all night",
       "# Totality set\n"
       "seed=2127946811\n"
@@ -620,7 +620,7 @@
       "param set.loops=0.32\n"
       "param set.fx_breaks=0.51\n"
       "param set.dj_hand=0.34\n",
-      5654.9 },
+      5483.6 },
     { "Smoke Dawn", "Hypnotic", "Flat", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=850831048\n"
@@ -636,7 +636,7 @@
       "param set.fx_breaks=0.52\n"
       "param set.dj_hand=0.41\n"
       "param compose.dub_share=0.26\n",
-      7277.8 },
+      7451.0 },
     { "Ozone Loop", "Hypnotic", "Flat", "1 hour, Hypnotic all night",
       "# Totality set\n"
       "seed=1772493610\n"
@@ -666,7 +666,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.40\n"
       "param set.dj_hand=0.57\n",
-      5654.9 },
+      5597.8 },
     { "Distant Horizon", "Hypnotic", "Flat", "2 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=457926644\n"
@@ -681,7 +681,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.36\n",
-      7425.0 },
+      7310.8 },
     { "Electric Ritual", "Hypnotic", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=238117763\n"
@@ -696,7 +696,7 @@
       "param set.loops=0.48\n"
       "param set.fx_breaks=0.28\n"
       "param set.dj_hand=0.60\n",
-      5725.5 },
+      5561.7 },
     { "Copper Corridor", "Hypnotic", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1814593359\n"
@@ -711,7 +711,7 @@
       "param set.loops=0.65\n"
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.48\n",
-      7335.9 },
+      7449.8 },
     { "Chrome Vigil", "Hypnotic", "Cruise", "3 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=508315982\n"
@@ -727,7 +727,7 @@
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.49\n"
       "param compose.dub_share=0.18\n",
-      11025.0 },
+      11079.8 },
     { "Iron Pulse", "Hypnotic", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1909631387\n"
@@ -742,7 +742,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.32\n",
-      5726.4 },
+      5559.5 },
     { "Concrete Patrol", "Hypnotic", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=430040105\n"
@@ -757,7 +757,7 @@
       "param set.loops=0.70\n"
       "param set.fx_breaks=0.48\n"
       "param set.dj_hand=0.42\n",
-      7503.3 },
+      7507.4 },
     { "Static Floor", "Hypnotic", "Cruise", "3 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=2080239630\n"
@@ -773,7 +773,7 @@
       "param set.fx_breaks=0.28\n"
       "param set.dj_hand=0.36\n"
       "param compose.dub_share=0.12\n",
-      10944.9 },
+      10944.4 },
     { "Cobalt Loop", "Hypnotic", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=468038320\n"
@@ -789,7 +789,7 @@
       "param set.fx_breaks=0.50\n"
       "param set.dj_hand=0.41\n"
       "param compose.dub_share=0.34\n",
-      5615.7 },
+      5619.9 },
     { "Rust Shift", "Hypnotic", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=295466463\n"
@@ -804,7 +804,7 @@
       "param set.loops=0.52\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.50\n",
-      7281.8 },
+      7448.5 },
     { "Sublevel Circuit", "Hypnotic", "Cruise", "3 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1464974744\n"
@@ -819,7 +819,7 @@
       "param set.loops=0.60\n"
       "param set.fx_breaks=0.13\n"
       "param set.dj_hand=0.33\n",
-      11010.1 },
+      11012.5 },
     { "Ritual Hours", "Hypnotic", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=895587608\n"
@@ -835,7 +835,7 @@
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.63\n"
       "param compose.dub_share=0.37\n",
-      21791.6 },
+      21732.8 },
     { "Raw Hymn", "Hypnotic", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1262214554\n"
@@ -850,7 +850,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.48\n"
       "param set.dj_hand=0.45\n",
-      28990.5 },
+      28870.3 },
     { "Grey Assembly", "Hypnotic", "Marathon", "10 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=1071239527\n"
@@ -866,7 +866,7 @@
       "param set.fx_breaks=0.53\n"
       "param set.dj_hand=0.76\n"
       "param compose.dub_share=0.40\n",
-      36138.7 },
+      36081.4 },
     { "Steel Mass", "Hypnotic", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=2125785352\n"
@@ -881,7 +881,7 @@
       "param set.loops=0.50\n"
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.74\n",
-      21712.7 },
+      21711.7 },
     { "Sublevel Hymn", "Hypnotic", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1958529540\n"
@@ -896,7 +896,7 @@
       "param set.loops=0.27\n"
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.58\n",
-      28867.9 },
+      29050.3 },
     { "Tunnel Doctrine", "Hypnotic", "Marathon", "10 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=532073017\n"
@@ -911,7 +911,7 @@
       "param set.loops=0.35\n"
       "param set.fx_breaks=0.18\n"
       "param set.dj_hand=0.48\n",
-      36139.8 },
+      36078.5 },
     { "Sublevel Signal", "Hypnotic", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1046521550\n"
@@ -926,7 +926,7 @@
       "param set.loops=0.62\n"
       "param set.fx_breaks=0.42\n"
       "param set.dj_hand=0.51\n",
-      21713.7 },
+      21714.3 },
     { "Bunker Labyrinth", "Hypnotic", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=639247668\n"
@@ -942,7 +942,7 @@
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.52\n"
       "param compose.dub_share=0.42\n",
-      28900.6 },
+      28899.8 },
     { "Chrome Tide", "Hypnotic", "Marathon", "10 hours, Hypnotic all night",
       "# Totality set\n"
       "seed=2061432326\n"
@@ -957,7 +957,7 @@
       "param set.loops=0.30\n"
       "param set.fx_breaks=0.40\n"
       "param set.dj_hand=0.46\n",
-      36077.7 },
+      36136.5 },
     { "Velvet System", "Hypnotic", "Marathon", "12 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1279263735\n"
@@ -972,7 +972,1399 @@
       "param set.loops=0.71\n"
       "param set.fx_breaks=0.52\n"
       "param set.dj_hand=0.58\n",
-      43305.0 },
+      43364.0 },
+    { "Vertical Resonance", "Hypnotic", "Three decks", "2 hours, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1057936181\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=5.91\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.88\n"
+      "param set.fx_breaks=0.09\n"
+      "param set.dj_hand=0.14\n",
+      7601.8 },
+    { "Magnetic Silo", "Hypnotic", "Three decks", "150 min, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=270646632\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=5.84\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=1.00\n"
+      "param set.fx_breaks=0.17\n"
+      "param set.dj_hand=0.27\n",
+      9252.8 },
+    { "Brutal Filament", "Hypnotic", "Three decks", "45 min, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1464263505\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.46\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.97\n"
+      "param set.fx_breaks=0.03\n"
+      "param set.dj_hand=0.15\n",
+      3117.4 },
+    { "Porous Alloy", "Hypnotic", "Three decks", "75 min, Marathon: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=935139444\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.94\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.86\n"
+      "param set.fx_breaks=0.08\n"
+      "param set.dj_hand=0.20\n",
+      4677.4 },
+    { "Second Sediment", "Hypnotic", "Three decks", "210 min, Flat: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1044535561\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=5.66\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.86\n"
+      "param set.fx_breaks=0.17\n"
+      "param set.dj_hand=0.28\n",
+      12840.2 },
+    { "Chalk Piston", "Hypnotic", "Three decks", "2 hours, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1738997851\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=5.23\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.95\n"
+      "param set.fx_breaks=0.12\n"
+      "param set.dj_hand=0.08\n",
+      7546.8 },
+    { "Oblique Aperture", "Hypnotic", "Quick changes", "75 min, Closing: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1428788508\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.35\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.23\n"
+      "param set.fx_breaks=0.68\n"
+      "param set.dj_hand=1.00\n",
+      4746.8 },
+    { "Narrow Staircase", "Hypnotic", "Quick changes", "45 min, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=9182360\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.36\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.06\n"
+      "param set.fx_breaks=0.96\n"
+      "param set.dj_hand=0.92\n",
+      2916.6 },
+    { "Elastic Passage", "Hypnotic", "Quick changes", "45 min, Cruise: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=434402208\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.23\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.33\n"
+      "param set.fx_breaks=0.88\n"
+      "param set.dj_hand=0.90\n",
+      2964.0 },
+    { "Weightless Compline", "Hypnotic", "Quick changes", "45 min, Flat: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=2111495696\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.10\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.03\n"
+      "param set.fx_breaks=0.90\n"
+      "param set.dj_hand=0.98\n",
+      2971.2 },
+    { "Mute Oscillation", "Hypnotic", "Quick changes", "45 min, Flat: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=858350524\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.19\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.34\n"
+      "param set.fx_breaks=0.72\n"
+      "param set.dj_hand=0.78\n",
+      2857.0 },
+    { "Seventh Curfew", "Hypnotic", "Quick changes", "45 min, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=652319257\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.09\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.02\n"
+      "param set.fx_breaks=0.64\n"
+      "param set.dj_hand=0.83\n",
+      2884.8 },
+    { "Wide Platform", "Hypnotic", "Tools", "90 min, Marathon: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1621580563\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.74\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.07\n"
+      "param set.fx_breaks=0.74\n"
+      "param set.dj_hand=0.40\n"
+      "param compose.archetype=Roller\n",
+      5570.1 },
+    { "Northern Piston", "Hypnotic", "Tools", "210 min, Closing: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=781268537\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.87\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.13\n"
+      "param set.fx_breaks=0.04\n"
+      "param set.dj_hand=0.34\n"
+      "param compose.archetype=Tool\n",
+      12736.3 },
+    { "Mute Aperture", "Hypnotic", "Tools", "90 min, Flat: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=629886870\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.90\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.48\n"
+      "param set.fx_breaks=0.52\n"
+      "param set.dj_hand=0.99\n"
+      "param compose.archetype=Tool\n",
+      5540.7 },
+    { "Hammered Rotor", "Hypnotic", "Tools", "90 min, Flat: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=965797472\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=5.04\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.84\n"
+      "param set.fx_breaks=0.68\n"
+      "param set.dj_hand=0.32\n"
+      "param compose.archetype=Tool\n",
+      5504.1 },
+    { "Polished Curfew", "Hypnotic", "Tools", "90 min, Flat: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1902315525\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.44\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.76\n"
+      "param set.fx_breaks=0.23\n"
+      "param set.dj_hand=0.22\n"
+      "param compose.archetype=Tool\n",
+      5540.7 },
+    { "Hammered Curfew", "Hypnotic", "Tools", "90 min, Peak: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=931655204\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.01\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.69\n"
+      "param set.fx_breaks=0.21\n"
+      "param set.dj_hand=0.76\n"
+      "param compose.archetype=Tool\n",
+      5564.2 },
+    { "Brutal Compline", "Hypnotic", "Chords", "150 min, Cruise: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1964606048\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.22\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.57\n"
+      "param set.fx_breaks=0.35\n"
+      "param set.dj_hand=0.07\n"
+      "param compose.archetype=Dub Chord\n",
+      9185.3 },
+    { "Molten Alloy", "Hypnotic", "Chords", "45 min, Warm-up: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1035624191\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.30\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.97\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.70\n"
+      "param compose.archetype=Stab\n",
+      2771.6 },
+    { "August Sediment", "Hypnotic", "Chords", "75 min, Marathon: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=424227456\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.56\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.08\n"
+      "param set.fx_breaks=0.47\n"
+      "param set.dj_hand=0.97\n"
+      "param compose.archetype=Stab\n",
+      4825.0 },
+    { "Plain Extension", "Hypnotic", "Chords", "45 min, Sunday: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=194248963\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.79\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.82\n"
+      "param set.fx_breaks=0.51\n"
+      "param set.dj_hand=0.34\n"
+      "param compose.archetype=Dub Chord\n",
+      2819.4 },
+    { "Third Residue", "Hypnotic", "Chords", "2 hours, Flat: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=494618753\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.29\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.85\n"
+      "param set.fx_breaks=0.62\n"
+      "param set.dj_hand=0.70\n"
+      "param compose.archetype=Dub Chord\n",
+      7510.1 },
+    { "Crude Oscillation", "Hypnotic", "Chords", "210 min, Marathon: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1517325646\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.35\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.58\n"
+      "param set.fx_breaks=0.47\n"
+      "param set.dj_hand=0.51\n"
+      "param compose.archetype=Dub Chord\n",
+      12767.0 },
+    { "Crude Matins", "Hypnotic", "303", "2 hours, Warm-up: the acid line all night",
+      "# Totality set\n"
+      "seed=1582570960\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.15\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.56\n"
+      "param set.fx_breaks=0.11\n"
+      "param set.dj_hand=0.78\n"
+      "param compose.archetype=Acid\n",
+      7367.6 },
+    { "Eastern Alloy", "Hypnotic", "303", "210 min, Sunday: the acid line all night",
+      "# Totality set\n"
+      "seed=1863266376\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.69\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.44\n"
+      "param set.fx_breaks=0.11\n"
+      "param set.dj_hand=0.46\n"
+      "param compose.archetype=Acid\n",
+      12858.1 },
+    { "Radial Reduction", "Hypnotic", "303", "210 min, Peak: the acid line all night",
+      "# Totality set\n"
+      "seed=1860192736\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=4.97\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.74\n"
+      "param set.fx_breaks=0.08\n"
+      "param set.dj_hand=0.79\n"
+      "param compose.archetype=Acid\n",
+      12774.4 },
+    { "Chalk Interval", "Hypnotic", "303", "45 min, Flat: the acid line all night",
+      "# Totality set\n"
+      "seed=1264928339\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.36\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.14\n"
+      "param set.fx_breaks=0.22\n"
+      "param set.dj_hand=0.23\n"
+      "param compose.archetype=Acid\n",
+      3028.3 },
+    { "Second Alloy", "Hypnotic", "303", "2 hours, Cruise: the acid line all night",
+      "# Totality set\n"
+      "seed=1116808708\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=4.17\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.15\n"
+      "param set.fx_breaks=0.23\n"
+      "param set.dj_hand=0.07\n"
+      "param compose.archetype=Acid\n",
+      7448.4 },
+    { "Diesel Girder", "Hypnotic", "303", "90 min, Warm-up: the acid line all night",
+      "# Totality set\n"
+      "seed=1064327347\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.44\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.83\n"
+      "param set.fx_breaks=0.02\n"
+      "param set.dj_hand=0.05\n"
+      "param compose.archetype=Acid\n",
+      5570.2 },
+    { "Asphalt Daybreak", "Hypnotic", "Tribal", "150 min, Flat: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1985515079\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=2.85\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.91\n"
+      "param set.fx_breaks=0.78\n"
+      "param set.dj_hand=0.38\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.42\n"
+      "param custom.reroll=0.15\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.67\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=56.60\n"
+      "param custom.swing_high=59.50\n"
+      "param custom.event_rate=0.35\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.90\n"
+      "param custom.peak_lufs=-10.00\n",
+      9252.3 },
+    { "Mute Resonance", "Hypnotic", "Tribal", "45 min, Warm-up: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1661670469\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.85\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.48\n"
+      "param set.fx_breaks=0.08\n"
+      "param set.dj_hand=0.43\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.46\n"
+      "param custom.reroll=0.15\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.39\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.25\n"
+      "param custom.swing_high=58.76\n"
+      "param custom.event_rate=0.35\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.90\n"
+      "param custom.peak_lufs=-10.00\n",
+      2829.1 },
+    { "Elastic Residue", "Hypnotic", "Tribal", "45 min, Warm-up: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=615675129\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.71\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.95\n"
+      "param set.fx_breaks=0.02\n"
+      "param set.dj_hand=0.17\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.28\n"
+      "param custom.reroll=0.15\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.45\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=57.36\n"
+      "param custom.swing_high=60.26\n"
+      "param custom.event_rate=0.35\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.90\n"
+      "param custom.peak_lufs=-10.00\n",
+      2887.7 },
+    { "Brutal Aperture", "Hypnotic", "Tribal", "150 min, Closing: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=595973375\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.03\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.48\n"
+      "param set.fx_breaks=0.52\n"
+      "param set.dj_hand=0.89\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.30\n"
+      "param custom.reroll=0.15\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.35\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=56.28\n"
+      "param custom.swing_high=60.18\n"
+      "param custom.event_rate=0.35\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.90\n"
+      "param custom.peak_lufs=-10.00\n",
+      9199.1 },
+    { "Radial Girder", "Hypnotic", "Tribal", "75 min, Cruise: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1666094509\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.67\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.45\n"
+      "param set.fx_breaks=0.49\n"
+      "param set.dj_hand=0.89\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.33\n"
+      "param custom.reroll=0.15\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.51\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.76\n"
+      "param custom.swing_high=59.59\n"
+      "param custom.event_rate=0.35\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.90\n"
+      "param custom.peak_lufs=-10.00\n",
+      4621.5 },
+    { "Second Compline", "Hypnotic", "Tribal", "45 min, Marathon: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1384834592\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.00\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.42\n"
+      "param set.fx_breaks=0.61\n"
+      "param set.dj_hand=0.26\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.20\n"
+      "param custom.reroll=0.15\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.47\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=56.70\n"
+      "param custom.swing_high=59.97\n"
+      "param custom.event_rate=0.35\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.90\n"
+      "param custom.peak_lufs=-10.00\n",
+      2884.2 },
+    { "Third Vespers", "Hypnotic", "Bare", "150 min, Flat: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1813042583\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.36\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.17\n"
+      "param set.fx_breaks=0.25\n"
+      "param set.dj_hand=0.21\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.05\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.73\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.07\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-10.00\n",
+      9252.3 },
+    { "Cast Underpass", "Hypnotic", "Bare", "90 min, Cruise: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1712635974\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.47\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.28\n"
+      "param set.fx_breaks=0.74\n"
+      "param set.dj_hand=0.24\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.04\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.45\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.15\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-10.00\n",
+      5701.7 },
+    { "Asphalt Depot", "Hypnotic", "Bare", "210 min, Flat: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1703328225\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.97\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.28\n"
+      "param set.fx_breaks=0.60\n"
+      "param set.dj_hand=0.11\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.01\n"
+      "param custom.reroll=0.02\n"
+      "param custom.polymeter=0.27\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.15\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-10.00\n",
+      12678.3 },
+    { "Lower Alloy", "Hypnotic", "Bare", "90 min, Warm-up: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1706878319\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=5.18\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.26\n"
+      "param set.fx_breaks=0.22\n"
+      "param set.dj_hand=0.58\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.02\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.47\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.18\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-10.00\n",
+      5600.7 },
+    { "Frozen Crossing", "Hypnotic", "Bare", "2 hours, Cruise: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=785869268\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=4.17\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.29\n"
+      "param set.fx_breaks=0.42\n"
+      "param set.dj_hand=0.01\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.06\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.41\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.06\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.95\n"
+      "param custom.peak_lufs=-10.00\n",
+      7416.4 },
+    { "Seventh Lattice", "Hypnotic", "Bare", "45 min, Cruise: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1951716143\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.85\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.39\n"
+      "param set.fx_breaks=0.61\n"
+      "param set.dj_hand=0.37\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.07\n"
+      "param custom.reroll=0.02\n"
+      "param custom.polymeter=0.40\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.18\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-10.00\n",
+      3021.8 },
+    { "Opaque Depot", "Hypnotic", "Restless", "90 min, Marathon: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1567904571\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.60\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.89\n"
+      "param set.fx_breaks=0.60\n"
+      "param set.dj_hand=0.50\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.88\n"
+      "param custom.reroll=0.46\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.35\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.82\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.81\n"
+      "param custom.peak_lufs=-10.00\n",
+      5521.2 },
+    { "Weightless Threshold", "Hypnotic", "Restless", "150 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1004376010\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.58\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.29\n"
+      "param set.fx_breaks=0.44\n"
+      "param set.dj_hand=0.25\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.67\n"
+      "param custom.reroll=0.64\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.30\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.79\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.79\n"
+      "param custom.peak_lufs=-10.00\n",
+      9079.7 },
+    { "Elastic Afterhours", "Hypnotic", "Restless", "150 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=968434501\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.04\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.13\n"
+      "param set.fx_breaks=0.20\n"
+      "param set.dj_hand=0.32\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.63\n"
+      "param custom.reroll=0.73\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.52\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.99\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.79\n"
+      "param custom.peak_lufs=-10.00\n",
+      9252.7 },
+    { "Narrow Depot", "Hypnotic", "Restless", "75 min, Flat: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1768439757\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.44\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.48\n"
+      "param set.fx_breaks=0.55\n"
+      "param set.dj_hand=0.12\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.88\n"
+      "param custom.reroll=0.40\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.43\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.72\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.78\n"
+      "param custom.peak_lufs=-10.00\n",
+      4570.0 },
+    { "Rigid Girder", "Hypnotic", "Restless", "210 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1548342766\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=5.13\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.62\n"
+      "param set.fx_breaks=0.09\n"
+      "param set.dj_hand=0.19\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.89\n"
+      "param custom.reroll=0.51\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.42\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.75\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.78\n"
+      "param custom.peak_lufs=-10.00\n",
+      12676.0 },
+    { "Woven Residue", "Hypnotic", "Restless", "150 min, Peak: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=886560180\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=2.66\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.85\n"
+      "param set.fx_breaks=0.47\n"
+      "param set.dj_hand=0.51\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=131.00\n"
+      "param custom.bpm_high=138.00\n"
+      "param custom.arc=0.50\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.30\n"
+      "param custom.sub_chance=0.30\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.86\n"
+      "param custom.reroll=0.64\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.53\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=53.00\n"
+      "param custom.swing_high=58.00\n"
+      "param custom.event_rate=0.85\n"
+      "param custom.throw_share=0.50\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.76\n"
+      "param custom.peak_lufs=-10.00\n",
+      9084.5 },
+    { "Asphalt Alloy", "Hypnotic", "Between two styles", "45 min, Peak: half way between Hypnotic and Ostgut",
+      "# Totality set\n"
+      "seed=1515959243\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.04\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.96\n"
+      "param set.fx_breaks=0.34\n"
+      "param set.dj_hand=0.79\n"
+      "param compose.morph_to=Ostgut\n"
+      "param compose.morph=0.60\n",
+      2803.1 },
+    { "Rigid Antiphon", "Hypnotic", "Between two styles", "75 min, Marathon: half way between Hypnotic and Raw Peak",
+      "# Totality set\n"
+      "seed=867700392\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.84\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.97\n"
+      "param set.fx_breaks=0.05\n"
+      "param set.dj_hand=0.63\n"
+      "param compose.morph_to=Raw Peak\n"
+      "param compose.morph=0.44\n",
+      4613.1 },
+    { "Weightless Lattice", "Hypnotic", "Between two styles", "75 min, Cruise: half way between Hypnotic and Ostgut",
+      "# Totality set\n"
+      "seed=526978651\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.04\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.91\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.12\n"
+      "param compose.morph_to=Ostgut\n"
+      "param compose.morph=0.44\n",
+      4639.8 },
+    { "Molten Rotor", "Hypnotic", "Between two styles", "150 min, Warm-up: half way between Hypnotic and Dub",
+      "# Totality set\n"
+      "seed=2037168301\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.52\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.52\n"
+      "param set.fx_breaks=0.33\n"
+      "param set.dj_hand=0.16\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.58\n",
+      9096.1 },
+    { "Heavy Depot", "Hypnotic", "Between two styles", "2 hours, Flat: half way between Hypnotic and Dub",
+      "# Totality set\n"
+      "seed=1232139939\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=4.01\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.30\n"
+      "param set.fx_breaks=0.80\n"
+      "param set.dj_hand=0.04\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.46\n",
+      7274.7 },
+    { "Winter Daybreak", "Hypnotic", "Between two styles", "45 min, Sunday: half way between Hypnotic and Dub",
+      "# Totality set\n"
+      "seed=885881677\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.13\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.77\n"
+      "param set.fx_breaks=0.64\n"
+      "param set.dj_hand=0.97\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.57\n",
+      2821.7 },
+    { "Opaque Valve", "Hypnotic", "All four styles", "90 min, Flat: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=815514712\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=All\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.76\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=1.00\n"
+      "param set.fx_breaks=0.56\n"
+      "param set.dj_hand=0.18\n",
+      5635.7 },
+    { "Salt Girder", "Hypnotic", "All four styles", "75 min, Closing: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1709884673\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=All\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.84\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.34\n"
+      "param set.fx_breaks=0.11\n"
+      "param set.dj_hand=0.99\n",
+      4587.5 },
+    { "Wide Extension", "Hypnotic", "All four styles", "75 min, Cruise: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=22677848\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=All\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.96\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.61\n"
+      "param set.fx_breaks=0.01\n"
+      "param set.dj_hand=0.58\n",
+      4650.1 },
+    { "Inner Ordinance", "Hypnotic", "All four styles", "2 hours, Cruise: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=140292550\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=All\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.20\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.33\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.08\n",
+      7402.6 },
+    { "August Exit", "Hypnotic", "All four styles", "45 min, Flat: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1396952428\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.63\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.70\n"
+      "param set.fx_breaks=0.28\n"
+      "param set.dj_hand=0.85\n",
+      2938.6 },
+    { "Heavy Torque", "Hypnotic", "All four styles", "90 min, Warm-up: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=753328091\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=All\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=5.04\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.24\n"
+      "param set.fx_breaks=0.72\n"
+      "param set.dj_hand=0.89\n",
+      5588.9 },
+    { "Rigid Silo", "Hypnotic", "Long night", "5 hours, Sunday: the whole night",
+      "# Totality set\n"
+      "seed=826277617\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=4.43\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.49\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.72\n",
+      18071.1 },
+    { "Third Erosion", "Hypnotic", "Long night", "7 hours, Sunday: the whole night",
+      "# Totality set\n"
+      "seed=30628646\n"
+      "minutes=0\n"
+      "set=420\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=420\n"
+      "param set.track_minutes=5.17\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.10\n"
+      "param set.fx_breaks=0.05\n"
+      "param set.dj_hand=0.89\n",
+      25308.4 },
+    { "Welded Silo", "Hypnotic", "Long night", "7 hours, Sunday: the whole night",
+      "# Totality set\n"
+      "seed=1728990937\n"
+      "minutes=0\n"
+      "set=420\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=420\n"
+      "param set.track_minutes=2.76\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.79\n"
+      "param set.fx_breaks=0.53\n"
+      "param set.dj_hand=0.99\n",
+      25307.5 },
+    { "Opaque Daybreak", "Hypnotic", "Long night", "11 hours, Cruise: the whole night",
+      "# Totality set\n"
+      "seed=1259538463\n"
+      "minutes=0\n"
+      "set=660\n"
+      "param compose.style=Hypnotic\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=660\n"
+      "param set.track_minutes=4.92\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.30\n"
+      "param set.fx_breaks=0.77\n"
+      "param set.dj_hand=0.11\n",
+      39835.1 },
     { "Sodium Pressure", "Ostgut", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=722275856\n"
@@ -987,7 +2379,7 @@
       "param set.loops=0.74\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.30\n",
-      3669.5 },
+      3728.8 },
     { "Bunker Doctrine", "Ostgut", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1513938594\n"
@@ -1003,7 +2395,7 @@
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.38\n"
       "param compose.dub_share=0.13\n",
-      5582.4 },
+      5581.1 },
     { "Silent Undertow", "Ostgut", "Warm-up", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1009608554\n"
@@ -1019,7 +2411,7 @@
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.29\n"
       "param compose.hypnotic_share=0.44\n",
-      7347.4 },
+      7409.1 },
     { "Deep Vigil", "Ostgut", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=932207686\n"
@@ -1034,7 +2426,7 @@
       "param set.loops=0.52\n"
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.28\n",
-      3839.0 },
+      3670.5 },
     { "Fluorescent Signal", "Ostgut", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1636261977\n"
@@ -1051,7 +2443,7 @@
       "param set.dj_hand=0.46\n"
       "param compose.dub_share=0.40\n"
       "param compose.hypnotic_share=0.32\n",
-      5488.4 },
+      5604.8 },
     { "Basement Floor", "Ostgut", "Warm-up", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=201081445\n"
@@ -1066,7 +2458,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.27\n",
-      7375.8 },
+      7320.2 },
     { "Grey Loop", "Ostgut", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=174057390\n"
@@ -1081,7 +2473,7 @@
       "param set.loops=0.51\n"
       "param set.fx_breaks=0.13\n"
       "param set.dj_hand=0.36\n",
-      3668.6 },
+      3841.0 },
     { "Sodium Rite", "Ostgut", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1419317513\n"
@@ -1097,7 +2489,7 @@
       "param set.fx_breaks=0.47\n"
       "param set.dj_hand=0.45\n"
       "param compose.hypnotic_share=0.27\n",
-      5725.3 },
+      5727.4 },
     { "Cobalt Tide", "Ostgut", "Warm-up", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=860691759\n"
@@ -1113,7 +2505,7 @@
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.48\n"
       "param compose.dub_share=0.24\n",
-      7365.0 },
+      7484.2 },
     { "Fluorescent Engine", "Ostgut", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1841321069\n"
@@ -1128,7 +2520,7 @@
       "param set.loops=0.61\n"
       "param set.fx_breaks=0.45\n"
       "param set.dj_hand=0.70\n",
-      3712.5 },
+      3664.3 },
     { "Night Rite", "Ostgut", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=207104645\n"
@@ -1143,7 +2535,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.57\n",
-      5563.3 },
+      5565.9 },
     { "Furnace Session", "Ostgut", "Peak", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=650123365\n"
@@ -1158,7 +2550,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.84\n",
-      7329.3 },
+      7387.7 },
     { "Pressure Discipline", "Ostgut", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1680839484\n"
@@ -1175,7 +2567,7 @@
       "param set.dj_hand=0.88\n"
       "param compose.dub_share=0.30\n"
       "param compose.hypnotic_share=0.16\n",
-      3703.0 },
+      3814.2 },
     { "Ozone Undertow", "Ostgut", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=180283099\n"
@@ -1190,7 +2582,7 @@
       "param set.loops=0.58\n"
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.55\n",
-      5562.8 },
+      5565.1 },
     { "Sodium Orbit", "Ostgut", "Peak", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1949482796\n"
@@ -1205,7 +2597,7 @@
       "param set.loops=0.39\n"
       "param set.fx_breaks=0.38\n"
       "param set.dj_hand=0.73\n",
-      7329.9 },
+      7387.1 },
     { "Carbon Vigil", "Ostgut", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1269604144\n"
@@ -1220,7 +2612,7 @@
       "param set.loops=0.65\n"
       "param set.fx_breaks=0.42\n"
       "param set.dj_hand=0.81\n",
-      3712.3 },
+      3712.6 },
     { "Deep Transmission", "Ostgut", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1249724265\n"
@@ -1235,7 +2627,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.65\n",
-      5621.2 },
+      5623.0 },
     { "Copper Procession", "Ostgut", "Peak", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=2088180853\n"
@@ -1251,7 +2643,7 @@
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.82\n"
       "param compose.hypnotic_share=0.26\n",
-      7369.4 },
+      7259.2 },
     { "Silent Session", "Ostgut", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1699138833\n"
@@ -1266,7 +2658,7 @@
       "param set.loops=0.41\n"
       "param set.fx_breaks=0.50\n"
       "param set.dj_hand=0.66\n",
-      3830.0 },
+      3888.2 },
     { "Night Current", "Ostgut", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=324267749\n"
@@ -1282,7 +2674,7 @@
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.44\n"
       "param compose.dub_share=0.26\n",
-      5621.3 },
+      5557.7 },
     { "Cellar Hymn", "Ostgut", "Closing", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=2015674801\n"
@@ -1297,7 +2689,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.37\n"
       "param set.dj_hand=0.45\n",
-      7417.0 },
+      7415.5 },
     { "Hollow Shift", "Ostgut", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=38315329\n"
@@ -1313,7 +2705,7 @@
       "param set.fx_breaks=0.51\n"
       "param set.dj_hand=0.53\n"
       "param compose.dub_share=0.42\n",
-      3889.0 },
+      3824.2 },
     { "Neon Discipline", "Ostgut", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=442405103\n"
@@ -1328,7 +2720,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.65\n",
-      5506.8 },
+      5683.0 },
     { "Ritual Loop", "Ostgut", "Closing", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1565207903\n"
@@ -1344,7 +2736,7 @@
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.55\n"
       "param compose.hypnotic_share=0.38\n",
-      7270.7 },
+      7271.4 },
     { "Cobalt Discipline", "Ostgut", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1362407916\n"
@@ -1359,7 +2751,7 @@
       "param set.loops=0.65\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.48\n",
-      3889.5 },
+      3827.6 },
     { "Night Momentum", "Ostgut", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1035963470\n"
@@ -1375,7 +2767,7 @@
       "param set.fx_breaks=0.30\n"
       "param set.dj_hand=0.60\n"
       "param compose.hypnotic_share=0.15\n",
-      5683.8 },
+      5561.2 },
     { "Cellar Labyrinth", "Ostgut", "Closing", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=2073820933\n"
@@ -1390,7 +2782,7 @@
       "param set.loops=0.57\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.52\n",
-      7355.0 },
+      7416.0 },
     { "Pressure Liturgy", "Ostgut", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1364885943\n"
@@ -1406,7 +2798,7 @@
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.60\n"
       "param compose.dub_share=0.18\n",
-      7494.8 },
+      7377.2 },
     { "Tunnel Momentum", "Ostgut", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1407907913\n"
@@ -1422,7 +2814,7 @@
       "param set.fx_breaks=0.20\n"
       "param set.dj_hand=0.51\n"
       "param compose.hypnotic_share=0.18\n",
-      10984.9 },
+      10869.9 },
     { "Strobe Furnace", "Ostgut", "Sunday", "4 hours, Ostgut all night",
       "# Totality set\n"
       "seed=103789047\n"
@@ -1437,7 +2829,7 @@
       "param set.loops=0.69\n"
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.30\n",
-      14578.4 },
+      14696.8 },
     { "Black Hall", "Ostgut", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1004826817\n"
@@ -1452,7 +2844,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.50\n"
       "param set.dj_hand=0.54\n",
-      7332.8 },
+      7333.4 },
     { "Granite Sermon", "Ostgut", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=708510132\n"
@@ -1467,7 +2859,7 @@
       "param set.loops=0.26\n"
       "param set.fx_breaks=0.41\n"
       "param set.dj_hand=0.51\n",
-      10880.6 },
+      10881.8 },
     { "Ritual Assembly", "Ostgut", "Sunday", "4 hours, Ostgut all night",
       "# Totality set\n"
       "seed=846608613\n"
@@ -1482,7 +2874,7 @@
       "param set.loops=0.43\n"
       "param set.fx_breaks=0.37\n"
       "param set.dj_hand=0.59\n",
-      14461.0 },
+      14461.6 },
     { "Ozone Horizon", "Ostgut", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=801394156\n"
@@ -1498,7 +2890,7 @@
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.57\n"
       "param compose.dub_share=0.10\n",
-      7411.6 },
+      7353.1 },
     { "Carbon Discipline", "Ostgut", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1803705093\n"
@@ -1514,7 +2906,7 @@
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.30\n"
       "param compose.dub_share=0.38\n",
-      11120.2 },
+      10944.1 },
     { "Carbon Pressure", "Ostgut", "Sunday", "4 hours, Ostgut all night",
       "# Totality set\n"
       "seed=859088308\n"
@@ -1529,7 +2921,7 @@
       "param set.loops=0.55\n"
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.45\n",
-      14578.7 },
+      14522.6 },
     { "Sublevel Frequency", "Ostgut", "Flat", "1 hour, Ostgut all night",
       "# Totality set\n"
       "seed=670644337\n"
@@ -1561,7 +2953,7 @@
       "param set.fx_breaks=0.45\n"
       "param set.dj_hand=0.42\n"
       "param compose.hypnotic_share=0.17\n",
-      5639.8 },
+      5467.2 },
     { "Warehouse Descent", "Ostgut", "Flat", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=974339773\n"
@@ -1577,7 +2969,7 @@
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.47\n"
       "param compose.dub_share=0.19\n",
-      7479.1 },
+      7305.2 },
     { "Cobalt Motion", "Ostgut", "Flat", "1 hour, Ostgut all night",
       "# Totality set\n"
       "seed=111729204\n"
@@ -1592,7 +2984,7 @@
       "param set.loops=0.58\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.55\n",
-      3813.1 },
+      3928.6 },
     { "Deep Furnace", "Ostgut", "Flat", "90 min, Ostgut all night",
       "# Totality set\n"
       "seed=2029771738\n"
@@ -1607,7 +2999,7 @@
       "param set.loops=0.58\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.50\n",
-      5660.9 },
+      5487.7 },
     { "Warehouse Floor", "Ostgut", "Flat", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1278050314\n"
@@ -1622,7 +3014,7 @@
       "param set.loops=0.48\n"
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.56\n",
-      7277.8 },
+      7451.0 },
     { "Carbon Mechanism", "Ostgut", "Flat", "1 hour, Ostgut all night",
       "# Totality set\n"
       "seed=624162544\n"
@@ -1637,7 +3029,7 @@
       "param set.loops=0.62\n"
       "param set.fx_breaks=0.54\n"
       "param set.dj_hand=0.35\n",
-      3813.1 },
+      3870.9 },
     { "Warehouse Heartbeat", "Ostgut", "Flat", "90 min, Ostgut all night",
       "# Totality set\n"
       "seed=508332980\n"
@@ -1653,7 +3045,7 @@
       "param set.fx_breaks=0.33\n"
       "param set.dj_hand=0.41\n"
       "param compose.dub_share=0.26\n",
-      5645.6 },
+      5703.8 },
     { "Concrete Frequency", "Ostgut", "Flat", "2 hours, Ostgut all night",
       "# Totality set\n"
       "seed=410503038\n"
@@ -1669,7 +3061,7 @@
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.55\n"
       "param compose.hypnotic_share=0.27\n",
-      7308.1 },
+      7365.6 },
     { "Sodium Corridor", "Ostgut", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1378397121\n"
@@ -1686,7 +3078,7 @@
       "param set.dj_hand=0.38\n"
       "param compose.dub_share=0.42\n"
       "param compose.hypnotic_share=0.25\n",
-      5519.4 },
+      5633.1 },
     { "Vault Loop", "Ostgut", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1157632355\n"
@@ -1702,7 +3094,7 @@
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.45\n"
       "param compose.dub_share=0.36\n",
-      7412.4 },
+      7412.8 },
     { "Deep Dawn", "Ostgut", "Cruise", "3 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1816006813\n"
@@ -1718,7 +3110,7 @@
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.57\n"
       "param compose.hypnotic_share=0.37\n",
-      11069.7 },
+      11126.7 },
     { "Fluorescent Gravity", "Ostgut", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1263326929\n"
@@ -1734,7 +3126,7 @@
       "param set.fx_breaks=0.42\n"
       "param set.dj_hand=0.31\n"
       "param compose.dub_share=0.39\n",
-      5525.8 },
+      5639.7 },
     { "Static Session", "Ostgut", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=916209798\n"
@@ -1749,7 +3141,7 @@
       "param set.loops=0.51\n"
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.34\n",
-      7411.4 },
+      7464.3 },
     { "Strobe Dawn", "Ostgut", "Cruise", "3 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1306270700\n"
@@ -1764,7 +3156,7 @@
       "param set.loops=0.26\n"
       "param set.fx_breaks=0.46\n"
       "param set.dj_hand=0.30\n",
-      10937.5 },
+      10995.4 },
     { "Mercury Descent", "Ostgut", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1802703032\n"
@@ -1780,7 +3172,7 @@
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.53\n"
       "param compose.hypnotic_share=0.38\n",
-      5673.5 },
+      5510.4 },
     { "Mercury Shift", "Ostgut", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1564028849\n"
@@ -1796,7 +3188,7 @@
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.48\n"
       "param compose.dub_share=0.21\n",
-      7311.2 },
+      7421.3 },
     { "Grey Undertow", "Ostgut", "Cruise", "3 hours, Ostgut all night",
       "# Totality set\n"
       "seed=441681486\n"
@@ -1812,7 +3204,7 @@
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.58\n"
       "param compose.hypnotic_share=0.22\n",
-      11028.0 },
+      10974.6 },
     { "Grey Frequency", "Ostgut", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1823920874\n"
@@ -1828,7 +3220,7 @@
       "param set.fx_breaks=0.18\n"
       "param set.dj_hand=0.67\n"
       "param compose.hypnotic_share=0.25\n",
-      21746.4 },
+      21685.8 },
     { "Iron Machine", "Ostgut", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1327748980\n"
@@ -1843,7 +3235,7 @@
       "param set.loops=0.66\n"
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.74\n",
-      29077.1 },
+      28900.6 },
     { "Turbine Dawn", "Ostgut", "Marathon", "10 hours, Ostgut all night",
       "# Totality set\n"
       "seed=148246272\n"
@@ -1858,7 +3250,7 @@
       "param set.loops=0.26\n"
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.59\n",
-      36114.2 },
+      36175.6 },
     { "Ozone Signal", "Ostgut", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1752868859\n"
@@ -1873,7 +3265,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.43\n",
-      21794.2 },
+      21674.0 },
     { "Cellar Procession", "Ostgut", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=442961676\n"
@@ -1888,7 +3280,7 @@
       "param set.loops=0.42\n"
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.53\n",
-      29075.0 },
+      28960.7 },
     { "Tungsten Orbit", "Ostgut", "Marathon", "10 hours, Ostgut all night",
       "# Totality set\n"
       "seed=1655449588\n"
@@ -1905,7 +3297,7 @@
       "param set.dj_hand=0.53\n"
       "param compose.dub_share=0.20\n"
       "param compose.hypnotic_share=0.25\n",
-      36061.7 },
+      36122.8 },
     { "Electric Labyrinth", "Ostgut", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=514472710\n"
@@ -1920,7 +3312,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.10\n"
       "param set.dj_hand=0.53\n",
-      21788.7 },
+      21791.0 },
     { "Steel Orbit", "Ostgut", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=654882723\n"
@@ -1936,7 +3328,7 @@
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.48\n"
       "param compose.dub_share=0.28\n",
-      28917.3 },
+      29034.3 },
     { "Steel Corridor", "Ostgut", "Marathon", "10 hours, Ostgut all night",
       "# Totality set\n"
       "seed=786966009\n"
@@ -1952,7 +3344,7 @@
       "param set.fx_breaks=0.49\n"
       "param set.dj_hand=0.41\n"
       "param compose.hypnotic_share=0.16\n",
-      36242.8 },
+      36183.6 },
     { "Tunnel Liturgy", "Ostgut", "Marathon", "12 hours, the styles following the energy",
       "# Totality set\n"
       "seed=99124620\n"
@@ -1967,7 +3359,1399 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.13\n"
       "param set.dj_hand=0.57\n",
-      43287.4 },
+      43466.5 },
+    { "Polished Inertia", "Ostgut", "Three decks", "75 min, Warm-up: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1295530624\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.37\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.97\n"
+      "param set.fx_breaks=0.12\n"
+      "param set.dj_hand=0.10\n",
+      4816.9 },
+    { "Narrow Extension", "Ostgut", "Three decks", "2 hours, Cruise: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1518325443\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=5.77\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.86\n"
+      "param set.fx_breaks=0.07\n"
+      "param set.dj_hand=0.28\n",
+      7361.8 },
+    { "Buried Residue", "Ostgut", "Three decks", "150 min, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=2007772220\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=5.60\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.96\n"
+      "param set.fx_breaks=0.00\n"
+      "param set.dj_hand=0.22\n",
+      9276.4 },
+    { "Eastern Entropy", "Ostgut", "Three decks", "75 min, Cruise: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=174339621\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.26\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.12\n",
+      4776.3 },
+    { "Third Lattice", "Ostgut", "Three decks", "2 hours, Sunday: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1036255685\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=5.81\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.99\n"
+      "param set.fx_breaks=0.02\n"
+      "param set.dj_hand=0.37\n",
+      7394.5 },
+    { "Elastic Courtyard", "Ostgut", "Three decks", "75 min, Flat: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=2104359847\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.34\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.87\n"
+      "param set.fx_breaks=0.16\n"
+      "param set.dj_hand=0.06\n",
+      4621.5 },
+    { "Salt Ordinance", "Ostgut", "Quick changes", "1 hour, Flat: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1981944498\n"
+      "minutes=0\n"
+      "set=60\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=60\n"
+      "param set.track_minutes=2.02\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.07\n"
+      "param set.fx_breaks=0.80\n"
+      "param set.dj_hand=0.77\n",
+      3697.6 },
+    { "Blind Erosion", "Ostgut", "Quick changes", "75 min, Flat: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1298483791\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.04\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.17\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.94\n",
+      4644.4 },
+    { "Third Antiphon", "Ostgut", "Quick changes", "1 hour, Sunday: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1935528185\n"
+      "minutes=0\n"
+      "set=60\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=60\n"
+      "param set.track_minutes=2.09\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.25\n"
+      "param set.fx_breaks=0.53\n"
+      "param set.dj_hand=0.89\n",
+      3727.3 },
+    { "Radial Repetition", "Ostgut", "Quick changes", "75 min, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1378622692\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.34\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.26\n"
+      "param set.fx_breaks=0.74\n"
+      "param set.dj_hand=0.81\n",
+      4762.8 },
+    { "August Resonance", "Ostgut", "Quick changes", "45 min, Peak: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=972169680\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.39\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.36\n"
+      "param set.fx_breaks=0.75\n"
+      "param set.dj_hand=0.80\n",
+      2766.5 },
+    { "Blind Extension", "Ostgut", "Quick changes", "75 min, Cruise: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=355518009\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.12\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.04\n"
+      "param set.fx_breaks=0.80\n"
+      "param set.dj_hand=0.89\n",
+      4642.2 },
+    { "Opaque Sediment", "Ostgut", "Tools", "2 hours, Closing: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=887789704\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.38\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.28\n"
+      "param set.fx_breaks=0.17\n"
+      "param set.dj_hand=0.37\n"
+      "param compose.archetype=Roller\n",
+      7419.1 },
+    { "Second Friction", "Ostgut", "Tools", "210 min, Cruise: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=279807030\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.00\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.65\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.15\n"
+      "param compose.archetype=Roller\n",
+      12735.6 },
+    { "Elastic Torque", "Ostgut", "Tools", "2 hours, Sunday: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=189154667\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=2.92\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.72\n"
+      "param set.fx_breaks=0.61\n"
+      "param set.dj_hand=0.41\n"
+      "param compose.archetype=Roller\n",
+      7290.8 },
+    { "Outer Passage", "Ostgut", "Tools", "150 min, Peak: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1937256004\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.42\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.32\n"
+      "param set.fx_breaks=0.58\n"
+      "param set.dj_hand=0.67\n"
+      "param compose.archetype=Tool\n",
+      9167.5 },
+    { "Seventh Courtyard", "Ostgut", "Tools", "210 min, Flat: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1401599656\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.67\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.42\n"
+      "param set.fx_breaks=0.11\n"
+      "param set.dj_hand=0.60\n"
+      "param compose.archetype=Roller\n",
+      12725.6 },
+    { "Welded Matins", "Ostgut", "Tools", "90 min, Peak: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=626910895\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.12\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.36\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.13\n"
+      "param compose.archetype=Tool\n",
+      5500.2 },
+    { "Weightless Crossing", "Ostgut", "Chords", "75 min, Closing: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1741243570\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.34\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.32\n"
+      "param set.fx_breaks=0.67\n"
+      "param set.dj_hand=0.72\n"
+      "param compose.archetype=Dub Chord\n",
+      4852.4 },
+    { "Oblique Piston", "Ostgut", "Chords", "90 min, Cruise: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1516006671\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.35\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.13\n"
+      "param set.fx_breaks=0.23\n"
+      "param set.dj_hand=0.13\n"
+      "param compose.archetype=Stab\n",
+      5658.0 },
+    { "Weightless Sediment", "Ostgut", "Chords", "90 min, Cruise: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=2051168984\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.52\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=1.00\n"
+      "param set.fx_breaks=0.43\n"
+      "param set.dj_hand=0.03\n"
+      "param compose.archetype=Stab\n",
+      5608.9 },
+    { "Buried Sediment", "Ostgut", "Chords", "150 min, Warm-up: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=485641615\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=3.09\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.28\n"
+      "param set.fx_breaks=0.02\n"
+      "param set.dj_hand=0.29\n"
+      "param compose.archetype=Stab\n",
+      9165.1 },
+    { "Hydraulic Friction", "Ostgut", "Chords", "2 hours, Warm-up: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1345590190\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.99\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.78\n"
+      "param set.fx_breaks=0.24\n"
+      "param set.dj_hand=0.92\n"
+      "param compose.archetype=Stab\n",
+      7447.3 },
+    { "Winter Passage", "Ostgut", "Chords", "150 min, Marathon: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=996789591\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=3.18\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.74\n"
+      "param set.fx_breaks=0.71\n"
+      "param set.dj_hand=0.03\n"
+      "param compose.archetype=Stab\n",
+      9222.0 },
+    { "Opaque Reduction", "Ostgut", "303", "90 min, Peak: the acid line all night",
+      "# Totality set\n"
+      "seed=844584437\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.25\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.03\n"
+      "param set.fx_breaks=0.35\n"
+      "param set.dj_hand=0.89\n"
+      "param compose.archetype=Acid\n",
+      5568.4 },
+    { "Salt Valve", "Ostgut", "303", "45 min, Cruise: the acid line all night",
+      "# Totality set\n"
+      "seed=693833550\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.44\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.77\n"
+      "param set.fx_breaks=0.56\n"
+      "param set.dj_hand=0.83\n"
+      "param compose.archetype=Acid\n",
+      2831.1 },
+    { "Brutal Canon", "Ostgut", "303", "90 min, Cruise: the acid line all night",
+      "# Totality set\n"
+      "seed=429659768\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.20\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.55\n"
+      "param set.fx_breaks=0.47\n"
+      "param set.dj_hand=0.43\n"
+      "param compose.archetype=Acid\n",
+      5710.0 },
+    { "Elastic Resonance", "Ostgut", "303", "75 min, Peak: the acid line all night",
+      "# Totality set\n"
+      "seed=261272084\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.67\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.77\n"
+      "param set.fx_breaks=0.30\n"
+      "param set.dj_hand=0.35\n"
+      "param compose.archetype=Acid\n",
+      4613.9 },
+    { "Woven Extension", "Ostgut", "303", "2 hours, Cruise: the acid line all night",
+      "# Totality set\n"
+      "seed=673171401\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=2.59\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.51\n"
+      "param set.fx_breaks=0.42\n"
+      "param set.dj_hand=0.05\n"
+      "param compose.archetype=Acid\n",
+      7311.5 },
+    { "Wide Crossing", "Ostgut", "303", "210 min, Sunday: the acid line all night",
+      "# Totality set\n"
+      "seed=1734683534\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=4.31\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.88\n"
+      "param set.fx_breaks=0.12\n"
+      "param set.dj_hand=0.26\n"
+      "param compose.archetype=Acid\n",
+      12859.3 },
+    { "Polished Variation", "Ostgut", "Tribal", "45 min, Flat: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1576978936\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.72\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.27\n"
+      "param set.dj_hand=0.49\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.42\n"
+      "param custom.reroll=0.08\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.37\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=57.27\n"
+      "param custom.swing_high=59.25\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.99\n"
+      "param custom.peak_lufs=-9.50\n",
+      2947.0 },
+    { "Woven Curfew", "Ostgut", "Tribal", "150 min, Sunday: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=2120439269\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=2.69\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.70\n"
+      "param set.fx_breaks=0.62\n"
+      "param set.dj_hand=0.68\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.49\n"
+      "param custom.reroll=0.08\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.35\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.72\n"
+      "param custom.swing_high=59.43\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.99\n"
+      "param custom.peak_lufs=-9.50\n",
+      9128.1 },
+    { "Hydraulic Interval", "Ostgut", "Tribal", "75 min, Peak: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=335749913\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.73\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.98\n"
+      "param set.fx_breaks=0.24\n"
+      "param set.dj_hand=0.18\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.31\n"
+      "param custom.reroll=0.08\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.46\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=56.39\n"
+      "param custom.swing_high=59.47\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.99\n"
+      "param custom.peak_lufs=-9.50\n",
+      4638.0 },
+    { "Mute Antiphon", "Ostgut", "Tribal", "45 min, Flat: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=878781050\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.40\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.96\n"
+      "param set.fx_breaks=0.71\n"
+      "param set.dj_hand=0.31\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.37\n"
+      "param custom.reroll=0.08\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.52\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=56.32\n"
+      "param custom.swing_high=59.33\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.99\n"
+      "param custom.peak_lufs=-9.50\n",
+      2773.7 },
+    { "Forged Entropy", "Ostgut", "Tribal", "210 min, Marathon: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1421379690\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=2.90\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.38\n"
+      "param set.fx_breaks=0.73\n"
+      "param set.dj_hand=0.72\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.45\n"
+      "param custom.reroll=0.08\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.53\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=57.13\n"
+      "param custom.swing_high=58.55\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.99\n"
+      "param custom.peak_lufs=-9.50\n",
+      12756.1 },
+    { "Molten Curfew", "Ostgut", "Tribal", "2 hours, Closing: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1469450814\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.29\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.77\n"
+      "param set.fx_breaks=0.17\n"
+      "param set.dj_hand=0.16\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.39\n"
+      "param custom.reroll=0.08\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.42\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.71\n"
+      "param custom.swing_high=60.48\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=9.00\n"
+      "param custom.similarity=0.99\n"
+      "param custom.peak_lufs=-9.50\n",
+      7417.5 },
+    { "Narrow Entropy", "Ostgut", "Bare", "75 min, Flat: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=47259374\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.45\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.76\n"
+      "param set.fx_breaks=0.44\n"
+      "param set.dj_hand=0.21\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.09\n"
+      "param custom.reroll=0.01\n"
+      "param custom.polymeter=0.58\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.06\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      4794.8 },
+    { "Welded Compline", "Ostgut", "Bare", "90 min, Peak: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=805203736\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.91\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.58\n"
+      "param set.fx_breaks=0.20\n"
+      "param set.dj_hand=0.13\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.05\n"
+      "param custom.reroll=0.02\n"
+      "param custom.polymeter=0.72\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.07\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-9.50\n",
+      5554.5 },
+    { "Seventh Resonance", "Ostgut", "Bare", "45 min, Closing: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=2113161004\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.84\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.17\n"
+      "param set.fx_breaks=0.40\n"
+      "param set.dj_hand=0.78\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.04\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.52\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.13\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=6.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-9.50\n",
+      2924.3 },
+    { "Blind Alloy", "Ostgut", "Bare", "150 min, Marathon: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1206505213\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.41\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.73\n"
+      "param set.fx_breaks=0.49\n"
+      "param set.dj_hand=0.98\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.08\n"
+      "param custom.reroll=0.06\n"
+      "param custom.polymeter=0.79\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.18\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.98\n"
+      "param custom.peak_lufs=-9.50\n",
+      9162.9 },
+    { "Burnt Ordinance", "Ostgut", "Bare", "45 min, Closing: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=906537555\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.10\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.91\n"
+      "param set.fx_breaks=0.36\n"
+      "param set.dj_hand=0.52\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.09\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.75\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.17\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-9.50\n",
+      3039.6 },
+    { "August Courtyard", "Ostgut", "Bare", "45 min, Cruise: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=173115462\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.54\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.31\n"
+      "param set.fx_breaks=0.23\n"
+      "param set.dj_hand=0.11\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.01\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.77\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.15\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=6.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-9.50\n",
+      2876.8 },
+    { "Asphalt Underpass", "Ostgut", "Restless", "75 min, Marathon: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=531806725\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.45\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.31\n"
+      "param set.fx_breaks=0.02\n"
+      "param set.dj_hand=0.69\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.72\n"
+      "param custom.reroll=0.76\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.31\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.88\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.78\n"
+      "param custom.peak_lufs=-9.50\n",
+      4645.5 },
+    { "Hydraulic Passage", "Ostgut", "Restless", "90 min, Cruise: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=991940593\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.73\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.22\n"
+      "param set.fx_breaks=0.64\n"
+      "param set.dj_hand=0.02\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.67\n"
+      "param custom.reroll=0.44\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.46\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.77\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.76\n"
+      "param custom.peak_lufs=-9.50\n",
+      5526.9 },
+    { "Lucid Silo", "Ostgut", "Restless", "75 min, Closing: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=436153297\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.81\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.54\n"
+      "param set.fx_breaks=0.46\n"
+      "param set.dj_hand=0.52\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.73\n"
+      "param custom.reroll=0.48\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.54\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.79\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.75\n"
+      "param custom.peak_lufs=-9.50\n",
+      4853.4 },
+    { "Elastic Litany", "Ostgut", "Restless", "2 hours, Sunday: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1086795398\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=4.52\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.72\n"
+      "param set.fx_breaks=0.09\n"
+      "param set.dj_hand=0.89\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.84\n"
+      "param custom.reroll=0.40\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.48\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.76\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.76\n"
+      "param custom.peak_lufs=-9.50\n",
+      7527.7 },
+    { "Hydraulic Filament", "Ostgut", "Restless", "90 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=2135859014\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.25\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.20\n"
+      "param set.fx_breaks=0.79\n"
+      "param set.dj_hand=0.63\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.83\n"
+      "param custom.reroll=0.76\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.32\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.83\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.75\n"
+      "param custom.peak_lufs=-9.50\n",
+      5535.5 },
+    { "Winter Compline", "Ostgut", "Restless", "45 min, Cruise: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=621964810\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.18\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.62\n"
+      "param set.fx_breaks=0.73\n"
+      "param set.dj_hand=0.95\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=128.00\n"
+      "param custom.bpm_high=137.00\n"
+      "param custom.arc=0.65\n"
+      "param custom.peak=0.35\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.50\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.88\n"
+      "param custom.reroll=0.63\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.36\n"
+      "param custom.edge=0.50\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=57.00\n"
+      "param custom.event_rate=0.90\n"
+      "param custom.throw_share=0.40\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.75\n"
+      "param custom.peak_lufs=-9.50\n",
+      2822.4 },
+    { "Sunken Curfew", "Ostgut", "Between two styles", "90 min, Flat: half way between Ostgut and Dub",
+      "# Totality set\n"
+      "seed=1222316953\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.80\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.65\n"
+      "param set.fx_breaks=0.21\n"
+      "param set.dj_hand=0.38\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.40\n",
+      5491.9 },
+    { "Oblique Threshold", "Ostgut", "Between two styles", "75 min, Peak: half way between Ostgut and Raw Peak",
+      "# Totality set\n"
+      "seed=342745799\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.07\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.11\n"
+      "param set.fx_breaks=0.64\n"
+      "param set.dj_hand=0.15\n"
+      "param compose.morph_to=Raw Peak\n"
+      "param compose.morph=0.47\n",
+      4801.1 },
+    { "Sunken Staircase", "Ostgut", "Between two styles", "90 min, Sunday: half way between Ostgut and Dub",
+      "# Totality set\n"
+      "seed=619833292\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.41\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.25\n"
+      "param set.fx_breaks=0.14\n"
+      "param set.dj_hand=0.16\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.58\n",
+      5481.9 },
+    { "Polished Extension", "Ostgut", "Between two styles", "45 min, Marathon: half way between Ostgut and Raw Peak",
+      "# Totality set\n"
+      "seed=2070455570\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.59\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.18\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.90\n"
+      "param compose.morph_to=Raw Peak\n"
+      "param compose.morph=0.53\n",
+      2865.0 },
+    { "Second Threshold", "Ostgut", "Between two styles", "45 min, Sunday: half way between Ostgut and Hypnotic",
+      "# Totality set\n"
+      "seed=1387703667\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.20\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.15\n"
+      "param set.fx_breaks=0.57\n"
+      "param set.dj_hand=0.60\n"
+      "param compose.morph_to=Hypnotic\n"
+      "param compose.morph=0.57\n",
+      2831.7 },
+    { "Hydraulic Matins", "Ostgut", "Between two styles", "45 min, Peak: half way between Ostgut and Raw Peak",
+      "# Totality set\n"
+      "seed=577400089\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.07\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.13\n"
+      "param set.fx_breaks=0.36\n"
+      "param set.dj_hand=0.10\n"
+      "param compose.morph_to=Raw Peak\n"
+      "param compose.morph=0.41\n",
+      2829.2 },
+    { "Buried Vespers", "Ostgut", "All four styles", "75 min, Closing: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1859183347\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=All\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.85\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.29\n"
+      "param set.fx_breaks=0.59\n"
+      "param set.dj_hand=0.41\n",
+      4867.9 },
+    { "Burnt Erosion", "Ostgut", "All four styles", "45 min, Sunday: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1237607905\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.93\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.89\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.73\n",
+      2914.2 },
+    { "Forged Residue", "Ostgut", "All four styles", "45 min, Cruise: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1760931057\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.48\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.37\n"
+      "param set.fx_breaks=0.50\n"
+      "param set.dj_hand=0.45\n",
+      2971.4 },
+    { "Third Silo", "Ostgut", "All four styles", "45 min, Peak: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1041553859\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.05\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.32\n"
+      "param set.fx_breaks=0.76\n"
+      "param set.dj_hand=0.48\n",
+      2888.8 },
+    { "Narrow Exit", "Ostgut", "All four styles", "150 min, Closing: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1765511630\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=All\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.86\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.92\n"
+      "param set.fx_breaks=0.24\n"
+      "param set.dj_hand=0.07\n",
+      9194.5 },
+    { "Magnetic Reduction", "Ostgut", "All four styles", "45 min, Peak: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1487288825\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.62\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.82\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.35\n",
+      2774.1 },
+    { "Outer Method", "Ostgut", "Long night", "7 hours, Closing: the whole night",
+      "# Totality set\n"
+      "seed=1604493925\n"
+      "minutes=0\n"
+      "set=420\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=420\n"
+      "param set.track_minutes=4.95\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.67\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.29\n",
+      25512.5 },
+    { "Oblique Depot", "Ostgut", "Long night", "5 hours, Marathon: the whole night",
+      "# Totality set\n"
+      "seed=1206526944\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=2.47\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.87\n"
+      "param set.fx_breaks=0.78\n"
+      "param set.dj_hand=0.66\n",
+      18266.9 },
+    { "Ether Method", "Ostgut", "Long night", "5 hours, Cruise: the whole night",
+      "# Totality set\n"
+      "seed=659221170\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=4.99\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.29\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.72\n",
+      18305.6 },
+    { "Porous Hangar", "Ostgut", "Long night", "5 hours, Cruise: the whole night",
+      "# Totality set\n"
+      "seed=1318323373\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Ostgut\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=2.85\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.32\n"
+      "param set.fx_breaks=0.03\n"
+      "param set.dj_hand=0.20\n",
+      18190.3 },
     { "Steel Spiral", "Dub", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=39074950\n"
@@ -1982,7 +4766,7 @@
       "param set.loops=0.50\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.29\n",
-      3826.6 },
+      3825.3 },
     { "Warehouse Sequence", "Dub", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=929390875\n"
@@ -1997,7 +4781,7 @@
       "param set.loops=0.47\n"
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.32\n",
-      5475.6 },
+      5593.0 },
     { "Rust Liturgy", "Dub", "Warm-up", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1701758428\n"
@@ -2012,7 +4796,7 @@
       "param set.loops=0.37\n"
       "param set.fx_breaks=0.50\n"
       "param set.dj_hand=0.26\n",
-      7403.7 },
+      7285.0 },
     { "Basement Loop", "Dub", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1053645976\n"
@@ -2028,7 +4812,7 @@
       "param set.fx_breaks=0.52\n"
       "param set.dj_hand=0.37\n"
       "param compose.hypnotic_share=0.24\n",
-      3857.7 },
+      3741.8 },
     { "Graphite Liturgy", "Dub", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=788319555\n"
@@ -2043,7 +4827,7 @@
       "param set.loops=0.41\n"
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.44\n",
-      5535.7 },
+      5535.5 },
     { "Cobalt Momentum", "Dub", "Warm-up", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1277979957\n"
@@ -2058,7 +4842,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.35\n"
       "param set.dj_hand=0.47\n",
-      7460.8 },
+      7284.8 },
     { "Neon Floor", "Dub", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=954761851\n"
@@ -2073,7 +4857,7 @@
       "param set.loops=0.69\n"
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.26\n",
-      3945.8 },
+      3946.7 },
     { "Endless Engine", "Dub", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1793965637\n"
@@ -2088,7 +4872,7 @@
       "param set.loops=0.70\n"
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.37\n",
-      5648.4 },
+      5653.4 },
     { "Granite Engine", "Dub", "Warm-up", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=753534635\n"
@@ -2104,7 +4888,7 @@
       "param set.fx_breaks=0.15\n"
       "param set.dj_hand=0.25\n"
       "param compose.hypnotic_share=0.20\n",
-      7289.3 },
+      7412.9 },
     { "Static System", "Dub", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=752755365\n"
@@ -2120,7 +4904,7 @@
       "param set.fx_breaks=0.37\n"
       "param set.dj_hand=0.79\n"
       "param compose.hypnotic_share=0.26\n",
-      3726.0 },
+      3726.8 },
     { "Black Transmission", "Dub", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1730717615\n"
@@ -2136,7 +4920,7 @@
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.80\n"
       "param compose.hypnotic_share=0.17\n",
-      5620.1 },
+      5622.9 },
     { "Hollow Descent", "Dub", "Peak", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=336187040\n"
@@ -2151,7 +4935,7 @@
       "param set.loops=0.79\n"
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.51\n",
-      7412.4 },
+      7299.7 },
     { "Signal System", "Dub", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=782707100\n"
@@ -2166,7 +4950,7 @@
       "param set.loops=0.34\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.66\n",
-      3748.1 },
+      3748.7 },
     { "Concrete Hall", "Dub", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=2010563566\n"
@@ -2181,7 +4965,7 @@
       "param set.loops=0.80\n"
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.72\n",
-      5576.2 },
+      5520.1 },
     { "Copper Shift", "Dub", "Peak", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=658210582\n"
@@ -2196,7 +4980,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.19\n"
       "param set.dj_hand=0.68\n",
-      7468.0 },
+      7470.3 },
     { "Signal Horizon", "Dub", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=740303292\n"
@@ -2212,7 +4996,7 @@
       "param set.fx_breaks=0.40\n"
       "param set.dj_hand=0.64\n"
       "param compose.hypnotic_share=0.37\n",
-      3779.5 },
+      3779.8 },
     { "Hollow Floor", "Dub", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1989658135\n"
@@ -2228,7 +5012,7 @@
       "param set.fx_breaks=0.18\n"
       "param set.dj_hand=0.89\n"
       "param compose.hypnotic_share=0.45\n",
-      5653.7 },
+      5601.1 },
     { "Warehouse Spiral", "Dub", "Peak", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=660509402\n"
@@ -2243,7 +5027,7 @@
       "param set.loops=0.29\n"
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.82\n",
-      7412.0 },
+      7297.8 },
     { "Sublevel Tide", "Dub", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1305417462\n"
@@ -2258,7 +5042,7 @@
       "param set.loops=0.49\n"
       "param set.fx_breaks=0.54\n"
       "param set.dj_hand=0.59\n",
-      3692.4 },
+      3815.6 },
     { "Pressure Hymn", "Dub", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=820686652\n"
@@ -2273,7 +5057,7 @@
       "param set.loops=0.73\n"
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.44\n",
-      5722.9 },
+      5596.1 },
     { "Static Shift", "Dub", "Closing", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1768233757\n"
@@ -2288,7 +5072,7 @@
       "param set.loops=0.62\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.40\n",
-      7509.1 },
+      7322.2 },
     { "Raw Machine", "Dub", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1424617838\n"
@@ -2303,7 +5087,7 @@
       "param set.loops=0.31\n"
       "param set.fx_breaks=0.47\n"
       "param set.dj_hand=0.50\n",
-      3691.7 },
+      3690.5 },
     { "Smoke Signal", "Dub", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1263348239\n"
@@ -2318,7 +5102,7 @@
       "param set.loops=0.69\n"
       "param set.fx_breaks=0.37\n"
       "param set.dj_hand=0.53\n",
-      5539.4 },
+      5659.1 },
     { "Iron Circuit", "Dub", "Closing", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=891880075\n"
@@ -2333,7 +5117,7 @@
       "param set.loops=0.29\n"
       "param set.fx_breaks=0.42\n"
       "param set.dj_hand=0.65\n",
-      7326.0 },
+      7447.7 },
     { "Low Sequence", "Dub", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=745879079\n"
@@ -2348,7 +5132,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.53\n"
       "param set.dj_hand=0.57\n",
-      3753.7 },
+      3751.2 },
     { "Distant System", "Dub", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1192372298\n"
@@ -2363,7 +5147,7 @@
       "param set.loops=0.75\n"
       "param set.fx_breaks=0.49\n"
       "param set.dj_hand=0.44\n",
-      5542.9 },
+      5601.9 },
     { "Mercury Chamber", "Dub", "Closing", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1139218670\n"
@@ -2378,7 +5162,7 @@
       "param set.loops=0.65\n"
       "param set.fx_breaks=0.14\n"
       "param set.dj_hand=0.59\n",
-      7447.7 },
+      7324.9 },
     { "Ashen Hours", "Dub", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1005088229\n"
@@ -2393,7 +5177,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.34\n",
-      7367.9 },
+      7307.8 },
     { "Steel Gravity", "Dub", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1041167647\n"
@@ -2408,7 +5192,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.35\n",
-      10900.7 },
+      11022.4 },
     { "Graphite Mechanism", "Dub", "Sunday", "4 hours, Dub all night",
       "# Totality set\n"
       "seed=347442560\n"
@@ -2423,7 +5207,7 @@
       "param set.loops=0.49\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.59\n",
-      14748.4 },
+      14751.2 },
     { "Tungsten Patrol", "Dub", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=847150216\n"
@@ -2439,7 +5223,7 @@
       "param set.fx_breaks=0.12\n"
       "param set.dj_hand=0.37\n"
       "param compose.hypnotic_share=0.35\n",
-      7334.5 },
+      7334.0 },
     { "Fog Motion", "Dub", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=286982957\n"
@@ -2454,7 +5238,7 @@
       "param set.loops=0.74\n"
       "param set.fx_breaks=0.14\n"
       "param set.dj_hand=0.31\n",
-      10961.1 },
+      11019.8 },
     { "Neon Motion", "Dub", "Sunday", "4 hours, Dub all night",
       "# Totality set\n"
       "seed=1974644261\n"
@@ -2470,7 +5254,7 @@
       "param set.fx_breaks=0.19\n"
       "param set.dj_hand=0.36\n"
       "param compose.hypnotic_share=0.29\n",
-      14649.0 },
+      14591.9 },
     { "Ozone Pulse", "Dub", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=561518899\n"
@@ -2485,7 +5269,7 @@
       "param set.loops=0.52\n"
       "param set.fx_breaks=0.11\n"
       "param set.dj_hand=0.32\n",
-      7486.7 },
+      7611.8 },
     { "Copper Momentum", "Dub", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=2136505452\n"
@@ -2500,7 +5284,7 @@
       "param set.loops=0.27\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.31\n",
-      10961.4 },
+      10961.3 },
     { "Shadow Shift", "Dub", "Sunday", "4 hours, Dub all night",
       "# Totality set\n"
       "seed=947405218\n"
@@ -2515,7 +5299,7 @@
       "param set.loops=0.69\n"
       "param set.fx_breaks=0.33\n"
       "param set.dj_hand=0.55\n",
-      14691.2 },
+      14809.8 },
     { "Concrete Signal", "Dub", "Flat", "1 hour, Dub all night",
       "# Totality set\n"
       "seed=1135222519\n"
@@ -2531,7 +5315,7 @@
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.40\n"
       "param compose.hypnotic_share=0.30\n",
-      3812.7 },
+      3754.1 },
     { "Cellar Signal", "Dub", "Flat", "90 min, Dub all night",
       "# Totality set\n"
       "seed=1854751007\n"
@@ -2546,7 +5330,7 @@
       "param set.loops=0.60\n"
       "param set.fx_breaks=0.18\n"
       "param set.dj_hand=0.36\n",
-      5695.3 },
+      5636.0 },
     { "Bunker Discipline", "Dub", "Flat", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1126800755\n"
@@ -2562,7 +5346,7 @@
       "param set.fx_breaks=0.40\n"
       "param set.dj_hand=0.41\n"
       "param compose.hypnotic_share=0.11\n",
-      7386.6 },
+      7445.7 },
     { "Copper Tide", "Dub", "Flat", "1 hour, Dub all night",
       "# Totality set\n"
       "seed=1773360205\n"
@@ -2578,7 +5362,7 @@
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.48\n"
       "param compose.hypnotic_share=0.38\n",
-      3739.8 },
+      3856.6 },
     { "Neon Ritual", "Dub", "Flat", "90 min, Dub all night",
       "# Totality set\n"
       "seed=1642228464\n"
@@ -2593,7 +5377,7 @@
       "param set.loops=0.32\n"
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.57\n",
-      5695.3 },
+      5576.7 },
     { "Pressure Procession", "Dub", "Flat", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1013203916\n"
@@ -2608,7 +5392,7 @@
       "param set.loops=0.58\n"
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.44\n",
-      7355.8 },
+      7296.5 },
     { "Chrome Hymn", "Dub", "Flat", "1 hour, Dub all night",
       "# Totality set\n"
       "seed=517918272\n"
@@ -2623,7 +5407,7 @@
       "param set.loops=0.56\n"
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.47\n",
-      3738.2 },
+      3856.8 },
     { "Sodium Procession", "Dub", "Flat", "90 min, Dub all night",
       "# Totality set\n"
       "seed=847282930\n"
@@ -2639,7 +5423,7 @@
       "param set.fx_breaks=0.50\n"
       "param set.dj_hand=0.40\n"
       "param compose.hypnotic_share=0.43\n",
-      5491.9 },
+      5608.7 },
     { "Turbine Momentum", "Dub", "Flat", "2 hours, Dub all night",
       "# Totality set\n"
       "seed=1020469066\n"
@@ -2655,7 +5439,7 @@
       "param set.fx_breaks=0.18\n"
       "param set.dj_hand=0.54\n"
       "param compose.hypnotic_share=0.24\n",
-      7299.5 },
+      7476.0 },
     { "Neon Descent", "Dub", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=98012502\n"
@@ -2670,7 +5454,7 @@
       "param set.loops=0.29\n"
       "param set.fx_breaks=0.45\n"
       "param set.dj_hand=0.48\n",
-      5620.0 },
+      5506.6 },
     { "Shadow Pulse", "Dub", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1447070941\n"
@@ -2685,7 +5469,7 @@
       "param set.loops=0.78\n"
       "param set.fx_breaks=0.30\n"
       "param set.dj_hand=0.45\n",
-      7464.5 },
+      7410.2 },
     { "Sodium Dawn", "Dub", "Cruise", "3 hours, Dub all night",
       "# Totality set\n"
       "seed=1320186696\n"
@@ -2700,7 +5484,7 @@
       "param set.loops=0.43\n"
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.53\n",
-      11003.7 },
+      10945.9 },
     { "Velvet Session", "Dub", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1485902493\n"
@@ -2715,7 +5499,7 @@
       "param set.loops=0.46\n"
       "param set.fx_breaks=0.41\n"
       "param set.dj_hand=0.31\n",
-      5670.4 },
+      5614.4 },
     { "Pressure Assembly", "Dub", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1884315388\n"
@@ -2730,7 +5514,7 @@
       "param set.loops=0.59\n"
       "param set.fx_breaks=0.28\n"
       "param set.dj_hand=0.36\n",
-      7353.2 },
+      7410.8 },
     { "Fog Session", "Dub", "Cruise", "3 hours, Dub all night",
       "# Totality set\n"
       "seed=565223979\n"
@@ -2745,7 +5529,7 @@
       "param set.loops=0.34\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.36\n",
-      11059.2 },
+      11061.3 },
     { "Signal Furnace", "Dub", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1615860548\n"
@@ -2760,7 +5544,7 @@
       "param set.loops=0.30\n"
       "param set.fx_breaks=0.49\n"
       "param set.dj_hand=0.52\n",
-      5560.9 },
+      5558.6 },
     { "Warehouse Cathedral", "Dub", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=951481362\n"
@@ -2775,7 +5559,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.48\n",
-      7298.7 },
+      7297.8 },
     { "Low Mechanism", "Dub", "Cruise", "3 hours, Dub all night",
       "# Totality set\n"
       "seed=163178259\n"
@@ -2790,7 +5574,7 @@
       "param set.loops=0.62\n"
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.58\n",
-      10885.7 },
+      10945.4 },
     { "Velvet Hours", "Dub", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=910467835\n"
@@ -2805,7 +5589,7 @@
       "param set.loops=0.45\n"
       "param set.fx_breaks=0.39\n"
       "param set.dj_hand=0.78\n",
-      21704.5 },
+      21762.7 },
     { "Silent Gravity", "Dub", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=911758680\n"
@@ -2820,7 +5604,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.36\n"
       "param set.dj_hand=0.58\n",
-      29059.2 },
+      28873.4 },
     { "Cellar Assembly", "Dub", "Marathon", "10 hours, Dub all night",
       "# Totality set\n"
       "seed=254511906\n"
@@ -2836,7 +5620,7 @@
       "param set.fx_breaks=0.20\n"
       "param set.dj_hand=0.71\n"
       "param compose.hypnotic_share=0.21\n",
-      36066.6 },
+      36066.9 },
     { "Cellar Hours", "Dub", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=451941199\n"
@@ -2851,7 +5635,7 @@
       "param set.loops=0.72\n"
       "param set.fx_breaks=0.45\n"
       "param set.dj_hand=0.76\n",
-      21763.1 },
+      21819.8 },
     { "Raw Procession", "Dub", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1043646973\n"
@@ -2867,7 +5651,7 @@
       "param set.fx_breaks=0.28\n"
       "param set.dj_hand=0.53\n"
       "param compose.hypnotic_share=0.43\n",
-      28878.2 },
+      28933.4 },
     { "Ashen Circuit", "Dub", "Marathon", "10 hours, Dub all night",
       "# Totality set\n"
       "seed=1597253843\n"
@@ -2882,7 +5666,7 @@
       "param set.loops=0.33\n"
       "param set.fx_breaks=0.35\n"
       "param set.dj_hand=0.65\n",
-      36234.8 },
+      36235.5 },
     { "Warehouse Chamber", "Dub", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=384190518\n"
@@ -2897,7 +5681,7 @@
       "param set.loops=0.51\n"
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.49\n",
-      21762.7 },
+      21761.8 },
     { "Basement Drift", "Dub", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=499168304\n"
@@ -2912,7 +5696,7 @@
       "param set.loops=0.60\n"
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.78\n",
-      28876.9 },
+      28871.7 },
     { "Raw Labyrinth", "Dub", "Marathon", "10 hours, Dub all night",
       "# Totality set\n"
       "seed=833062363\n"
@@ -2928,7 +5712,7 @@
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.48\n"
       "param compose.hypnotic_share=0.21\n",
-      36186.8 },
+      36128.8 },
     { "Ashen Sequence", "Dub", "Marathon", "12 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1875847697\n"
@@ -2943,7 +5727,1399 @@
       "param set.loops=0.77\n"
       "param set.fx_breaks=0.14\n"
       "param set.dj_hand=0.61\n",
-      43397.3 },
+      43337.9 },
+    { "Oblique Residue", "Dub", "Three decks", "75 min, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1394270396\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.94\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.18\n"
+      "param set.dj_hand=0.18\n",
+      4652.1 },
+    { "Elastic Blackout", "Dub", "Three decks", "90 min, Warm-up: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1293970281\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=5.48\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.16\n",
+      5631.9 },
+    { "Buried Oscillation", "Dub", "Three decks", "150 min, Cruise: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=390811570\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=5.89\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.95\n"
+      "param set.fx_breaks=0.20\n"
+      "param set.dj_hand=0.11\n",
+      9346.3 },
+    { "Inner Piston", "Dub", "Three decks", "210 min, Cruise: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1384312988\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=5.89\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.90\n"
+      "param set.fx_breaks=0.19\n"
+      "param set.dj_hand=0.32\n",
+      12747.3 },
+    { "Woven Return", "Dub", "Three decks", "150 min, Marathon: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=518882957\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=5.46\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.98\n"
+      "param set.fx_breaks=0.12\n"
+      "param set.dj_hand=0.09\n",
+      9125.0 },
+    { "Hammered Exit", "Dub", "Three decks", "90 min, Closing: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1996830798\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=5.78\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.87\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.17\n",
+      5593.1 },
+    { "Plain Vespers", "Dub", "Quick changes", "75 min, Flat: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=251059396\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.01\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.24\n"
+      "param set.fx_breaks=0.57\n"
+      "param set.dj_hand=0.80\n",
+      4592.3 },
+    { "Frozen Lattice", "Dub", "Quick changes", "30 min, Closing: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=50444997\n"
+      "minutes=0\n"
+      "set=30\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=30\n"
+      "param set.track_minutes=2.24\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.24\n"
+      "param set.fx_breaks=0.76\n"
+      "param set.dj_hand=0.94\n",
+      1884.4 },
+    { "Woven Matins", "Dub", "Quick changes", "45 min, Peak: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=51514309\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.29\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.15\n"
+      "param set.fx_breaks=0.59\n"
+      "param set.dj_hand=0.76\n",
+      2825.8 },
+    { "Winter Silo", "Dub", "Quick changes", "75 min, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1145812165\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.11\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.30\n"
+      "param set.fx_breaks=0.66\n"
+      "param set.dj_hand=0.75\n",
+      4591.4 },
+    { "Tidal Extension", "Dub", "Quick changes", "1 hour, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=248494515\n"
+      "minutes=0\n"
+      "set=60\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=60\n"
+      "param set.track_minutes=2.37\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.27\n"
+      "param set.fx_breaks=0.98\n"
+      "param set.dj_hand=0.76\n",
+      3819.2 },
+    { "Sunken Entropy", "Dub", "Quick changes", "45 min, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=496514750\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.38\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.30\n"
+      "param set.fx_breaks=0.57\n"
+      "param set.dj_hand=0.93\n",
+      2873.4 },
+    { "Ether Platform", "Dub", "Tools", "90 min, Sunday: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1806852010\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.97\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.70\n"
+      "param set.fx_breaks=0.76\n"
+      "param set.dj_hand=0.80\n"
+      "param compose.archetype=Tool\n",
+      5548.1 },
+    { "Weightless Alloy", "Dub", "Tools", "150 min, Peak: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=2105633208\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=3.75\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.30\n"
+      "param set.fx_breaks=0.17\n"
+      "param set.dj_hand=0.12\n"
+      "param compose.archetype=Roller\n",
+      9066.4 },
+    { "Third Reduction", "Dub", "Tools", "45 min, Closing: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1420419003\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.72\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.09\n"
+      "param set.fx_breaks=0.10\n"
+      "param set.dj_hand=0.90\n"
+      "param compose.archetype=Tool\n",
+      2946.0 },
+    { "Ether Ordinance", "Dub", "Tools", "210 min, Closing: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=4936019\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=2.40\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.33\n"
+      "param set.fx_breaks=0.77\n"
+      "param set.dj_hand=0.22\n"
+      "param compose.archetype=Tool\n",
+      12681.1 },
+    { "Brutal Boiler", "Dub", "Tools", "150 min, Cruise: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1335920478\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=2.74\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.72\n"
+      "param set.fx_breaks=0.12\n"
+      "param set.dj_hand=0.25\n"
+      "param compose.archetype=Tool\n",
+      9168.1 },
+    { "Hammered Litany", "Dub", "Tools", "2 hours, Warm-up: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1251386282\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.21\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.68\n"
+      "param set.fx_breaks=0.76\n"
+      "param set.dj_hand=0.34\n"
+      "param compose.archetype=Roller\n",
+      7413.2 },
+    { "Mute Reduction", "Dub", "Chords", "75 min, Peak: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1823759988\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.62\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.43\n"
+      "param set.fx_breaks=0.41\n"
+      "param set.dj_hand=0.53\n"
+      "param compose.archetype=Stab\n",
+      4600.6 },
+    { "Third Sediment", "Dub", "Chords", "75 min, Closing: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1466287253\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.17\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.38\n"
+      "param set.fx_breaks=0.31\n"
+      "param set.dj_hand=0.80\n"
+      "param compose.archetype=Stab\n",
+      4643.9 },
+    { "Hammered Passage", "Dub", "Chords", "2 hours, Sunday: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=380935995\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.96\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.16\n"
+      "param set.fx_breaks=0.63\n"
+      "param set.dj_hand=0.12\n"
+      "param compose.archetype=Stab\n",
+      7308.3 },
+    { "Rigid Lattice", "Dub", "Chords", "45 min, Peak: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=478150261\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.14\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.82\n"
+      "param set.fx_breaks=0.14\n"
+      "param set.dj_hand=0.23\n"
+      "param compose.archetype=Dub Chord\n",
+      2913.3 },
+    { "Porous Daybreak", "Dub", "Chords", "2 hours, Cruise: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=770350499\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=4.85\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.81\n"
+      "param set.fx_breaks=0.77\n"
+      "param set.dj_hand=0.48\n"
+      "param compose.archetype=Stab\n",
+      7358.6 },
+    { "Outer Valve", "Dub", "Chords", "150 min, Flat: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=2115481423\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=2.95\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.87\n"
+      "param set.fx_breaks=0.53\n"
+      "param set.dj_hand=0.42\n"
+      "param compose.archetype=Stab\n",
+      9135.0 },
+    { "Asphalt Valve", "Dub", "303", "150 min, Cruise: the acid line all night",
+      "# Totality set\n"
+      "seed=1993882811\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=2.45\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.67\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.66\n"
+      "param compose.archetype=Acid\n",
+      9167.4 },
+    { "Plain Alloy", "Dub", "303", "75 min, Closing: the acid line all night",
+      "# Totality set\n"
+      "seed=388777696\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.57\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.54\n"
+      "param set.fx_breaks=0.38\n"
+      "param set.dj_hand=0.82\n"
+      "param compose.archetype=Acid\n",
+      4646.7 },
+    { "Opaque Membrane", "Dub", "303", "75 min, Flat: the acid line all night",
+      "# Totality set\n"
+      "seed=1792341172\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.80\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.56\n"
+      "param set.fx_breaks=0.36\n"
+      "param set.dj_hand=0.52\n"
+      "param compose.archetype=Acid\n",
+      4568.5 },
+    { "Asphalt Vespers", "Dub", "303", "90 min, Flat: the acid line all night",
+      "# Totality set\n"
+      "seed=320726770\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.51\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.98\n"
+      "param set.fx_breaks=0.14\n"
+      "param set.dj_hand=0.11\n"
+      "param compose.archetype=Acid\n",
+      5576.7 },
+    { "Welded Curfew", "Dub", "303", "210 min, Peak: the acid line all night",
+      "# Totality set\n"
+      "seed=359462482\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.41\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.99\n"
+      "param set.fx_breaks=0.15\n"
+      "param set.dj_hand=0.52\n"
+      "param compose.archetype=Acid\n",
+      12816.3 },
+    { "Outer Return", "Dub", "303", "90 min, Sunday: the acid line all night",
+      "# Totality set\n"
+      "seed=835519718\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.96\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.78\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.16\n"
+      "param compose.archetype=Acid\n",
+      5663.5 },
+    { "Mute Boiler", "Dub", "Tribal", "45 min, Peak: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=445070364\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.48\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.99\n"
+      "param set.fx_breaks=0.66\n"
+      "param set.dj_hand=0.26\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.45\n"
+      "param custom.reroll=0.12\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.47\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.42\n"
+      "param custom.swing_high=58.49\n"
+      "param custom.event_rate=0.45\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      2882.5 },
+    { "Hammered Daybreak", "Dub", "Tribal", "45 min, Warm-up: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1618793756\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.83\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.75\n"
+      "param set.fx_breaks=0.31\n"
+      "param set.dj_hand=0.29\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.46\n"
+      "param custom.reroll=0.12\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.35\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.67\n"
+      "param custom.swing_high=59.50\n"
+      "param custom.event_rate=0.45\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      2817.7 },
+    { "Brutal Lattice", "Dub", "Tribal", "45 min, Closing: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1123870635\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.27\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.80\n"
+      "param set.fx_breaks=0.79\n"
+      "param set.dj_hand=0.00\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.49\n"
+      "param custom.reroll=0.12\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.54\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.59\n"
+      "param custom.swing_high=58.97\n"
+      "param custom.event_rate=0.45\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      2948.1 },
+    { "Brutal Silo", "Dub", "Tribal", "75 min, Sunday: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=46047325\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.16\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.35\n"
+      "param set.fx_breaks=0.28\n"
+      "param set.dj_hand=0.56\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.38\n"
+      "param custom.reroll=0.12\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.40\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=57.09\n"
+      "param custom.swing_high=60.25\n"
+      "param custom.event_rate=0.45\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      4694.3 },
+    { "Brutal Method", "Dub", "Tribal", "150 min, Peak: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=683975325\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.04\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.72\n"
+      "param set.fx_breaks=0.67\n"
+      "param set.dj_hand=0.89\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.30\n"
+      "param custom.reroll=0.12\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.64\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=55.14\n"
+      "param custom.swing_high=58.60\n"
+      "param custom.event_rate=0.45\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      9236.7 },
+    { "Inner Girder", "Dub", "Tribal", "2 hours, Closing: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1854697647\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.24\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.76\n"
+      "param set.fx_breaks=0.34\n"
+      "param set.dj_hand=0.43\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.50\n"
+      "param custom.reroll=0.12\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.61\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=56.69\n"
+      "param custom.swing_high=58.65\n"
+      "param custom.event_rate=0.45\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      7322.9 },
+    { "Lucid Extension", "Dub", "Bare", "75 min, Sunday: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=239604194\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.06\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.89\n"
+      "param set.fx_breaks=0.50\n"
+      "param set.dj_hand=0.51\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.09\n"
+      "param custom.reroll=0.06\n"
+      "param custom.polymeter=0.51\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.17\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-11.50\n",
+      4633.8 },
+    { "Welded Sediment", "Dub", "Bare", "90 min, Flat: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1105366468\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.10\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.23\n"
+      "param set.fx_breaks=0.62\n"
+      "param set.dj_hand=0.81\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.08\n"
+      "param custom.reroll=0.02\n"
+      "param custom.polymeter=0.76\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.07\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      5754.6 },
+    { "Forged Repetition", "Dub", "Bare", "90 min, Closing: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1319803899\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.60\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.47\n"
+      "param set.fx_breaks=0.64\n"
+      "param set.dj_hand=0.85\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.03\n"
+      "param custom.reroll=0.00\n"
+      "param custom.polymeter=0.79\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.06\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-11.50\n",
+      5645.6 },
+    { "Upper Friction", "Dub", "Bare", "90 min, Peak: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1471089441\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.71\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.08\n"
+      "param set.fx_breaks=0.60\n"
+      "param set.dj_hand=0.45\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.02\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.21\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.20\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-11.50\n",
+      5536.5 },
+    { "Weightless Staircase", "Dub", "Bare", "90 min, Closing: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=810193778\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.96\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.32\n"
+      "param set.fx_breaks=0.07\n"
+      "param set.dj_hand=0.19\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.07\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.21\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.09\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=6.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-11.50\n",
+      5647.4 },
+    { "Diesel Interval", "Dub", "Bare", "75 min, Cruise: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1727956075\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.75\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.19\n"
+      "param set.fx_breaks=0.42\n"
+      "param set.dj_hand=0.14\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.02\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.76\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.10\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=7.00\n"
+      "param custom.similarity=0.98\n"
+      "param custom.peak_lufs=-11.50\n",
+      4732.6 },
+    { "Welded Rotor", "Dub", "Restless", "150 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=8231190\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.72\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.93\n"
+      "param set.fx_breaks=0.37\n"
+      "param set.dj_hand=0.86\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.70\n"
+      "param custom.reroll=0.51\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.53\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.72\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.78\n"
+      "param custom.peak_lufs=-11.50\n",
+      9179.7 },
+    { "Narrow Courtyard", "Dub", "Restless", "75 min, Flat: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=2087314186\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.58\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.54\n"
+      "param set.fx_breaks=0.55\n"
+      "param set.dj_hand=0.61\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.72\n"
+      "param custom.reroll=0.69\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.49\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.82\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.82\n"
+      "param custom.peak_lufs=-11.50\n",
+      4568.5 },
+    { "Welded Interval", "Dub", "Restless", "75 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=442519309\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.08\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.83\n"
+      "param set.fx_breaks=0.29\n"
+      "param set.dj_hand=0.02\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.58\n"
+      "param custom.reroll=0.74\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.46\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.81\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.75\n"
+      "param custom.peak_lufs=-11.50\n",
+      4653.9 },
+    { "Porous Curfew", "Dub", "Restless", "75 min, Marathon: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=529096919\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.70\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.78\n"
+      "param set.fx_breaks=0.63\n"
+      "param set.dj_hand=0.08\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.63\n"
+      "param custom.reroll=0.50\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.31\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.83\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.75\n"
+      "param custom.peak_lufs=-11.50\n",
+      4714.6 },
+    { "Frozen Entropy", "Dub", "Restless", "90 min, Marathon: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=421788274\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.35\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.88\n"
+      "param set.fx_breaks=0.78\n"
+      "param set.dj_hand=0.19\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.66\n"
+      "param custom.reroll=0.48\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.35\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.72\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.75\n"
+      "param custom.peak_lufs=-11.50\n",
+      5487.4 },
+    { "Salt Method", "Dub", "Restless", "75 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1772012176\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.02\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.17\n"
+      "param set.fx_breaks=0.74\n"
+      "param set.dj_hand=0.35\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=124.00\n"
+      "param custom.bpm_high=129.00\n"
+      "param custom.arc=0.70\n"
+      "param custom.peak=0.10\n"
+      "param custom.endless=0.20\n"
+      "param custom.sub_chance=0.80\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.60\n"
+      "param custom.reroll=0.59\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.49\n"
+      "param custom.edge=0.60\n"
+      "param custom.max_reduction=32.00\n"
+      "param custom.swing_low=51.00\n"
+      "param custom.swing_high=54.00\n"
+      "param custom.event_rate=0.73\n"
+      "param custom.throw_share=0.80\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.77\n"
+      "param custom.peak_lufs=-11.50\n",
+      4770.1 },
+    { "Oblique Repetition", "Dub", "Between two styles", "45 min, Cruise: half way between Dub and Hypnotic",
+      "# Totality set\n"
+      "seed=2019487772\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.17\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.74\n"
+      "param set.fx_breaks=0.34\n"
+      "param set.dj_hand=0.18\n"
+      "param compose.morph_to=Hypnotic\n"
+      "param compose.morph=0.52\n",
+      2844.6 },
+    { "Weightless Erosion", "Dub", "Between two styles", "45 min, Peak: half way between Dub and Raw Peak",
+      "# Totality set\n"
+      "seed=578875844\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.04\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.55\n"
+      "param set.fx_breaks=0.05\n"
+      "param set.dj_hand=0.17\n"
+      "param compose.morph_to=Raw Peak\n"
+      "param compose.morph=0.47\n",
+      2980.6 },
+    { "Tidal Lattice", "Dub", "Between two styles", "45 min, Warm-up: half way between Dub and Hypnotic",
+      "# Totality set\n"
+      "seed=1835802138\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.42\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.05\n"
+      "param set.fx_breaks=0.25\n"
+      "param set.dj_hand=0.37\n"
+      "param compose.morph_to=Hypnotic\n"
+      "param compose.morph=0.46\n",
+      2948.6 },
+    { "Tidal Variation", "Dub", "Between two styles", "90 min, Marathon: half way between Dub and Raw Peak",
+      "# Totality set\n"
+      "seed=987858343\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.88\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.21\n"
+      "param set.fx_breaks=0.57\n"
+      "param set.dj_hand=0.72\n"
+      "param compose.morph_to=Raw Peak\n"
+      "param compose.morph=0.59\n",
+      5477.0 },
+    { "Plain Interval", "Dub", "Between two styles", "45 min, Sunday: half way between Dub and Hypnotic",
+      "# Totality set\n"
+      "seed=1564119289\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.18\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.79\n"
+      "param set.fx_breaks=0.30\n"
+      "param set.dj_hand=0.44\n"
+      "param compose.morph_to=Hypnotic\n"
+      "param compose.morph=0.44\n",
+      2879.5 },
+    { "Salt Interval", "Dub", "Between two styles", "75 min, Flat: half way between Dub and Ostgut",
+      "# Totality set\n"
+      "seed=428983480\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.20\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.36\n"
+      "param set.fx_breaks=0.03\n"
+      "param set.dj_hand=0.37\n"
+      "param compose.morph_to=Ostgut\n"
+      "param compose.morph=0.55\n",
+      4615.8 },
+    { "Heavy Resonance", "Dub", "All four styles", "45 min, Closing: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=2107241493\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.41\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.91\n"
+      "param set.fx_breaks=0.48\n"
+      "param set.dj_hand=0.18\n",
+      2987.0 },
+    { "Chalk Filament", "Dub", "All four styles", "2 hours, Flat: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=127304037\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=All\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=4.75\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.03\n"
+      "param set.fx_breaks=0.76\n"
+      "param set.dj_hand=0.69\n",
+      7531.9 },
+    { "Porous Interval", "Dub", "All four styles", "75 min, Warm-up: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1123403202\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=All\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.80\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.81\n"
+      "param set.fx_breaks=0.65\n"
+      "param set.dj_hand=0.11\n",
+      4707.2 },
+    { "Narrow Alloy", "Dub", "All four styles", "150 min, Closing: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1951960978\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=All\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.93\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.36\n"
+      "param set.fx_breaks=0.07\n"
+      "param set.dj_hand=0.94\n",
+      9066.4 },
+    { "Brutal Passage", "Dub", "All four styles", "45 min, Flat: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=878370643\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.79\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.53\n"
+      "param set.fx_breaks=0.07\n"
+      "param set.dj_hand=0.89\n",
+      2876.0 },
+    { "Crude Repetition", "Dub", "All four styles", "45 min, Closing: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1252245828\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.59\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.19\n"
+      "param set.fx_breaks=0.29\n"
+      "param set.dj_hand=0.58\n",
+      2780.1 },
+    { "Radial Afterhours", "Dub", "Long night", "7 hours, Marathon: the whole night",
+      "# Totality set\n"
+      "seed=2095176754\n"
+      "minutes=0\n"
+      "set=420\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=420\n"
+      "param set.track_minutes=2.86\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.58\n"
+      "param set.fx_breaks=0.72\n"
+      "param set.dj_hand=0.05\n",
+      25327.9 },
+    { "Salt Compline", "Dub", "Long night", "7 hours, Sunday: the whole night",
+      "# Totality set\n"
+      "seed=2136160616\n"
+      "minutes=0\n"
+      "set=420\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=420\n"
+      "param set.track_minutes=3.77\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.11\n"
+      "param set.fx_breaks=0.61\n"
+      "param set.dj_hand=0.20\n",
+      25356.1 },
+    { "Buried Method", "Dub", "Long night", "9 hours, Marathon: the whole night",
+      "# Totality set\n"
+      "seed=1062922957\n"
+      "minutes=0\n"
+      "set=540\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=540\n"
+      "param set.track_minutes=4.25\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.07\n"
+      "param set.fx_breaks=0.09\n"
+      "param set.dj_hand=0.96\n",
+      32537.0 },
+    { "Cast Depot", "Dub", "Long night", "7 hours, Sunday: the whole night",
+      "# Totality set\n"
+      "seed=1267108244\n"
+      "minutes=0\n"
+      "set=420\n"
+      "param compose.style=Dub\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=420\n"
+      "param set.track_minutes=2.87\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.98\n"
+      "param set.fx_breaks=0.22\n"
+      "param set.dj_hand=0.93\n",
+      25357.6 },
     { "Endless Horizon", "Raw Peak", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1574712055\n"
@@ -2959,7 +7135,7 @@
       "param set.fx_breaks=0.51\n"
       "param set.dj_hand=0.21\n"
       "param compose.hypnotic_share=0.18\n",
-      3776.9 },
+      3720.9 },
     { "Tunnel Signal", "Raw Peak", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=430819032\n"
@@ -2976,7 +7152,7 @@
       "param set.dj_hand=0.44\n"
       "param compose.dub_share=0.15\n"
       "param compose.hypnotic_share=0.27\n",
-      5674.8 },
+      5676.6 },
     { "Steel Momentum", "Raw Peak", "Warm-up", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1142392745\n"
@@ -2991,7 +7167,7 @@
       "param set.loops=0.54\n"
       "param set.fx_breaks=0.40\n"
       "param set.dj_hand=0.43\n",
-      7447.4 },
+      7449.2 },
     { "Shadow Sermon", "Raw Peak", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1143124420\n"
@@ -3006,7 +7182,7 @@
       "param set.loops=0.40\n"
       "param set.fx_breaks=0.16\n"
       "param set.dj_hand=0.35\n",
-      3879.8 },
+      3826.2 },
     { "Silent Labyrinth", "Raw Peak", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1598664127\n"
@@ -3021,7 +7197,7 @@
       "param set.loops=0.53\n"
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.29\n",
-      5561.1 },
+      5677.6 },
     { "Strobe Drift", "Raw Peak", "Warm-up", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1264384352\n"
@@ -3037,7 +7213,7 @@
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.43\n"
       "param compose.hypnotic_share=0.38\n",
-      7446.2 },
+      7276.6 },
     { "Night Frequency", "Raw Peak", "Warm-up", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1925422982\n"
@@ -3053,7 +7229,7 @@
       "param set.fx_breaks=0.49\n"
       "param set.dj_hand=0.36\n"
       "param compose.dub_share=0.33\n",
-      3715.8 },
+      3774.0 },
     { "Fluorescent Sermon", "Raw Peak", "Warm-up", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1937140934\n"
@@ -3068,7 +7244,7 @@
       "param set.loops=0.74\n"
       "param set.fx_breaks=0.23\n"
       "param set.dj_hand=0.32\n",
-      5504.7 },
+      5619.2 },
     { "Pressure Motion", "Raw Peak", "Warm-up", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=904565461\n"
@@ -3083,7 +7259,7 @@
       "param set.loops=0.28\n"
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.43\n",
-      7391.4 },
+      7392.7 },
     { "Steel Vigil", "Raw Peak", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=87527518\n"
@@ -3099,7 +7275,7 @@
       "param set.fx_breaks=0.38\n"
       "param set.dj_hand=0.70\n"
       "param compose.dub_share=0.41\n",
-      3810.6 },
+      3756.4 },
     { "Neon Pulse", "Raw Peak", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=2024667079\n"
@@ -3114,7 +7290,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.43\n"
       "param set.dj_hand=0.52\n",
-      5509.2 },
+      5564.8 },
     { "Chrome Furnace", "Raw Peak", "Peak", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1285655185\n"
@@ -3130,7 +7306,7 @@
       "param set.fx_breaks=0.15\n"
       "param set.dj_hand=0.77\n"
       "param compose.hypnotic_share=0.35\n",
-      7285.2 },
+      7340.1 },
     { "Granite Sequence", "Raw Peak", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1046741823\n"
@@ -3145,7 +7321,7 @@
       "param set.loops=0.54\n"
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.71\n",
-      3675.2 },
+      3838.0 },
     { "Cellar Engine", "Raw Peak", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=569792848\n"
@@ -3161,7 +7337,7 @@
       "param set.fx_breaks=0.15\n"
       "param set.dj_hand=0.80\n"
       "param compose.dub_share=0.17\n",
-      5671.2 },
+      5562.4 },
     { "Graphite Gravity", "Raw Peak", "Peak", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=764820264\n"
@@ -3177,7 +7353,7 @@
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.66\n"
       "param compose.hypnotic_share=0.23\n",
-      7376.6 },
+      7271.8 },
     { "Hollow Liturgy", "Raw Peak", "Peak", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1437513828\n"
@@ -3192,7 +7368,7 @@
       "param set.loops=0.27\n"
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.62\n",
-      3784.3 },
+      3786.4 },
     { "Sublevel Sermon", "Raw Peak", "Peak", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1244113286\n"
@@ -3208,7 +7384,7 @@
       "param set.fx_breaks=0.36\n"
       "param set.dj_hand=0.70\n"
       "param compose.hypnotic_share=0.26\n",
-      5645.8 },
+      5700.4 },
     { "Deep Rite", "Raw Peak", "Peak", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=508098635\n"
@@ -3224,7 +7400,7 @@
       "param set.fx_breaks=0.45\n"
       "param set.dj_hand=0.77\n"
       "param compose.hypnotic_share=0.19\n",
-      7316.4 },
+      7319.1 },
     { "Raw Horizon", "Raw Peak", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1202466226\n"
@@ -3239,7 +7415,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.27\n"
       "param set.dj_hand=0.47\n",
-      3756.6 },
+      3816.0 },
     { "Grey Spiral", "Raw Peak", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=954122749\n"
@@ -3254,7 +7430,7 @@
       "param set.loops=0.64\n"
       "param set.fx_breaks=0.31\n"
       "param set.dj_hand=0.47\n",
-      5633.4 },
+      5571.7 },
     { "Hollow Gravity", "Raw Peak", "Closing", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1067512414\n"
@@ -3270,7 +7446,7 @@
       "param set.fx_breaks=0.41\n"
       "param set.dj_hand=0.68\n"
       "param compose.dub_share=0.38\n",
-      7297.0 },
+      7474.4 },
     { "Ozone Mechanism", "Raw Peak", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=1908311621\n"
@@ -3287,7 +7463,7 @@
       "param set.dj_hand=0.44\n"
       "param compose.dub_share=0.27\n"
       "param compose.hypnotic_share=0.23\n",
-      3692.7 },
+      3812.0 },
     { "Low Procession", "Raw Peak", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=620436771\n"
@@ -3304,7 +7480,7 @@
       "param set.dj_hand=0.56\n"
       "param compose.dub_share=0.12\n"
       "param compose.hypnotic_share=0.13\n",
-      5679.3 },
+      5619.1 },
     { "Hollow Transmission", "Raw Peak", "Closing", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=540339766\n"
@@ -3320,7 +7496,7 @@
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.51\n"
       "param compose.hypnotic_share=0.34\n",
-      7424.8 },
+      7481.3 },
     { "Cobalt Sequence", "Raw Peak", "Closing", "1 hour, the styles following the energy",
       "# Totality set\n"
       "seed=142808915\n"
@@ -3336,7 +7512,7 @@
       "param set.fx_breaks=0.44\n"
       "param set.dj_hand=0.61\n"
       "param compose.dub_share=0.24\n",
-      3746.5 },
+      3684.3 },
     { "Electric Vigil", "Raw Peak", "Closing", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=2057852452\n"
@@ -3351,7 +7527,7 @@
       "param set.loops=0.57\n"
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.66\n",
-      5696.0 },
+      5631.6 },
     { "Ozone Assembly", "Raw Peak", "Closing", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=92935643\n"
@@ -3366,7 +7542,7 @@
       "param set.loops=0.55\n"
       "param set.fx_breaks=0.41\n"
       "param set.dj_hand=0.54\n",
-      7374.3 },
+      7487.9 },
     { "Granite Rite", "Raw Peak", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1446426713\n"
@@ -3382,7 +7558,7 @@
       "param set.fx_breaks=0.31\n"
       "param set.dj_hand=0.49\n"
       "param compose.dub_share=0.33\n",
-      7351.2 },
+      7410.3 },
     { "Sodium Chamber", "Raw Peak", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=94402780\n"
@@ -3397,7 +7573,7 @@
       "param set.loops=0.66\n"
       "param set.fx_breaks=0.19\n"
       "param set.dj_hand=0.32\n",
-      11094.6 },
+      11037.9 },
     { "Static Sequence", "Raw Peak", "Sunday", "4 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1822971688\n"
@@ -3413,7 +7589,7 @@
       "param set.fx_breaks=0.55\n"
       "param set.dj_hand=0.36\n"
       "param compose.dub_share=0.11\n",
-      14703.0 },
+      14647.7 },
     { "Cold Hours", "Raw Peak", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=383653528\n"
@@ -3428,7 +7604,7 @@
       "param set.loops=0.28\n"
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.49\n",
-      7398.8 },
+      7396.7 },
     { "Steel Transmission", "Raw Peak", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=405397102\n"
@@ -3443,7 +7619,7 @@
       "param set.loops=0.36\n"
       "param set.fx_breaks=0.45\n"
       "param set.dj_hand=0.51\n",
-      11034.0 },
+      10980.4 },
     { "Pressure Undertow", "Raw Peak", "Sunday", "4 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=2022816778\n"
@@ -3459,7 +7635,7 @@
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.49\n"
       "param compose.hypnotic_share=0.37\n",
-      14663.6 },
+      14607.1 },
     { "Endless System", "Raw Peak", "Sunday", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1522803158\n"
@@ -3476,7 +7652,7 @@
       "param set.dj_hand=0.57\n"
       "param compose.dub_share=0.43\n"
       "param compose.hypnotic_share=0.41\n",
-      7428.8 },
+      7312.8 },
     { "Neon Vigil", "Raw Peak", "Sunday", "3 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1454066728\n"
@@ -3491,7 +7667,7 @@
       "param set.loops=0.42\n"
       "param set.fx_breaks=0.35\n"
       "param set.dj_hand=0.50\n",
-      11093.1 },
+      10865.2 },
     { "Graphite Loop", "Raw Peak", "Sunday", "4 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1852330315\n"
@@ -3507,7 +7683,7 @@
       "param set.fx_breaks=0.38\n"
       "param set.dj_hand=0.54\n"
       "param compose.dub_share=0.15\n",
-      14620.5 },
+      14562.9 },
     { "Distant Engine", "Raw Peak", "Flat", "1 hour, Raw Peak all night",
       "# Totality set\n"
       "seed=2002887998\n"
@@ -3539,7 +7715,7 @@
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.57\n"
       "param compose.hypnotic_share=0.44\n",
-      5536.1 },
+      5592.6 },
     { "Steel Cathedral", "Raw Peak", "Flat", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1019341740\n"
@@ -3569,7 +7745,7 @@
       "param set.loops=0.66\n"
       "param set.fx_breaks=0.52\n"
       "param set.dj_hand=0.38\n",
-      3814.0 },
+      3870.0 },
     { "Mercury Static", "Raw Peak", "Flat", "90 min, Raw Peak all night",
       "# Totality set\n"
       "seed=473533229\n"
@@ -3585,7 +7761,7 @@
       "param set.fx_breaks=0.14\n"
       "param set.dj_hand=0.48\n"
       "param compose.hypnotic_share=0.32\n",
-      5649.1 },
+      5592.6 },
     { "Static Loop", "Raw Peak", "Flat", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=873227078\n"
@@ -3600,7 +7776,7 @@
       "param set.loops=0.44\n"
       "param set.fx_breaks=0.26\n"
       "param set.dj_hand=0.53\n",
-      7457.8 },
+      7345.6 },
     { "Chrome Current", "Raw Peak", "Flat", "1 hour, Raw Peak all night",
       "# Totality set\n"
       "seed=151141715\n"
@@ -3631,7 +7807,7 @@
       "param set.loops=0.75\n"
       "param set.fx_breaks=0.36\n"
       "param set.dj_hand=0.33\n",
-      5495.7 },
+      5720.0 },
     { "Signal Rite", "Raw Peak", "Flat", "2 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1712450550\n"
@@ -3646,7 +7822,7 @@
       "param set.loops=0.76\n"
       "param set.fx_breaks=0.42\n"
       "param set.dj_hand=0.31\n",
-      7345.6 },
+      7289.6 },
     { "Fog Doctrine", "Raw Peak", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=32008248\n"
@@ -3662,7 +7838,7 @@
       "param set.fx_breaks=0.33\n"
       "param set.dj_hand=0.48\n"
       "param compose.dub_share=0.24\n",
-      5553.7 },
+      5500.1 },
     { "Ozone Machine", "Raw Peak", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1058237848\n"
@@ -3679,7 +7855,7 @@
       "param set.dj_hand=0.31\n"
       "param compose.dub_share=0.38\n"
       "param compose.hypnotic_share=0.31\n",
-      7420.3 },
+      7309.0 },
     { "Strobe Current", "Raw Peak", "Cruise", "3 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=635344338\n"
@@ -3696,7 +7872,7 @@
       "param set.dj_hand=0.52\n"
       "param compose.dub_share=0.12\n"
       "param compose.hypnotic_share=0.16\n",
-      10943.6 },
+      10946.9 },
     { "Tunnel Vigil", "Raw Peak", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=1268432817\n"
@@ -3712,7 +7888,7 @@
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.48\n"
       "param compose.hypnotic_share=0.34\n",
-      5626.9 },
+      5464.5 },
     { "Low Motion", "Raw Peak", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1365270986\n"
@@ -3729,7 +7905,7 @@
       "param set.dj_hand=0.31\n"
       "param compose.dub_share=0.39\n"
       "param compose.hypnotic_share=0.30\n",
-      7367.6 },
+      7369.5 },
     { "Granite Motion", "Raw Peak", "Cruise", "3 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1536085331\n"
@@ -3744,7 +7920,7 @@
       "param set.loops=0.73\n"
       "param set.fx_breaks=0.25\n"
       "param set.dj_hand=0.41\n",
-      10907.6 },
+      10910.4 },
     { "Velvet Momentum", "Raw Peak", "Cruise", "90 min, the styles following the energy",
       "# Totality set\n"
       "seed=787443159\n"
@@ -3759,7 +7935,7 @@
       "param set.loops=0.32\n"
       "param set.fx_breaks=0.34\n"
       "param set.dj_hand=0.33\n",
-      5538.1 },
+      5485.5 },
     { "Silent Sequence", "Raw Peak", "Cruise", "2 hours, the styles following the energy",
       "# Totality set\n"
       "seed=2089155488\n"
@@ -3775,7 +7951,7 @@
       "param set.fx_breaks=0.20\n"
       "param set.dj_hand=0.47\n"
       "param compose.hypnotic_share=0.17\n",
-      7351.4 },
+      7297.4 },
     { "Shadow Hymn", "Raw Peak", "Cruise", "3 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=1756300168\n"
@@ -3790,7 +7966,7 @@
       "param set.loops=0.30\n"
       "param set.fx_breaks=0.13\n"
       "param set.dj_hand=0.53\n",
-      11069.9 },
+      10910.3 },
     { "Pressure Patrol", "Raw Peak", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=365894329\n"
@@ -3806,7 +7982,7 @@
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.64\n"
       "param compose.dub_share=0.40\n",
-      21674.1 },
+      21673.6 },
     { "Ashen Hymn", "Raw Peak", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1100155955\n"
@@ -3821,7 +7997,7 @@
       "param set.loops=0.75\n"
       "param set.fx_breaks=0.21\n"
       "param set.dj_hand=0.64\n",
-      28941.0 },
+      28933.8 },
     { "Cold Orbit", "Raw Peak", "Marathon", "10 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=552498605\n"
@@ -3837,7 +8013,7 @@
       "param set.fx_breaks=0.32\n"
       "param set.dj_hand=0.48\n"
       "param compose.dub_share=0.44\n",
-      36126.0 },
+      36068.9 },
     { "Raw Circuit", "Raw Peak", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=384799559\n"
@@ -3852,7 +8028,7 @@
       "param set.loops=0.26\n"
       "param set.fx_breaks=0.14\n"
       "param set.dj_hand=0.49\n",
-      21717.7 },
+      21834.6 },
     { "Grey Momentum", "Raw Peak", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=2069312161\n"
@@ -3868,7 +8044,7 @@
       "param set.fx_breaks=0.17\n"
       "param set.dj_hand=0.69\n"
       "param compose.hypnotic_share=0.17\n",
-      28971.7 },
+      29085.2 },
     { "Ozone Frequency", "Raw Peak", "Marathon", "10 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=2131390946\n"
@@ -3885,7 +8061,7 @@
       "param set.dj_hand=0.69\n"
       "param compose.dub_share=0.32\n"
       "param compose.hypnotic_share=0.30\n",
-      36080.8 },
+      36136.5 },
     { "Iron Heartbeat", "Raw Peak", "Marathon", "6 hours, the styles following the energy",
       "# Totality set\n"
       "seed=2083948507\n"
@@ -3900,7 +8076,7 @@
       "param set.loops=0.45\n"
       "param set.fx_breaks=0.36\n"
       "param set.dj_hand=0.71\n",
-      21834.7 },
+      21833.3 },
     { "Cellar Session", "Raw Peak", "Marathon", "8 hours, the styles following the energy",
       "# Totality set\n"
       "seed=1942350037\n"
@@ -3916,7 +8092,7 @@
       "param set.fx_breaks=0.22\n"
       "param set.dj_hand=0.70\n"
       "param compose.hypnotic_share=0.18\n",
-      28976.6 },
+      28916.1 },
     { "Shadow Labyrinth", "Raw Peak", "Marathon", "10 hours, Raw Peak all night",
       "# Totality set\n"
       "seed=2070573374\n"
@@ -3931,7 +8107,7 @@
       "param set.loops=0.66\n"
       "param set.fx_breaks=0.24\n"
       "param set.dj_hand=0.60\n",
-      36268.8 },
+      36328.9 },
     { "Midnight Descent", "Raw Peak", "Marathon", "12 hours, the styles following the energy",
       "# Totality set\n"
       "seed=933020287\n"
@@ -3947,4 +8123,1396 @@
       "param set.fx_breaks=0.31\n"
       "param set.dj_hand=0.49\n"
       "param compose.hypnotic_share=0.36\n",
-      43434.1 },
+      43435.4 },
+    { "Lower Variation", "Raw Peak", "Three decks", "75 min, Flat: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=792636836\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.53\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.99\n"
+      "param set.fx_breaks=0.08\n"
+      "param set.dj_hand=0.29\n",
+      4823.0 },
+    { "Crude Daybreak", "Raw Peak", "Three decks", "90 min, Peak: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=132134300\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=5.29\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.05\n"
+      "param set.dj_hand=0.31\n",
+      5679.6 },
+    { "Narrow Canon", "Raw Peak", "Three decks", "75 min, Marathon: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=1021732815\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.85\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.02\n"
+      "param set.dj_hand=0.26\n",
+      4696.2 },
+    { "Ether Threshold", "Raw Peak", "Three decks", "75 min, Warm-up: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=772993987\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=5.48\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.93\n"
+      "param set.fx_breaks=0.16\n"
+      "param set.dj_hand=0.19\n",
+      4680.3 },
+    { "Elastic Lattice", "Raw Peak", "Three decks", "150 min, Marathon: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=127531520\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=5.68\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.99\n"
+      "param set.fx_breaks=0.08\n"
+      "param set.dj_hand=0.14\n",
+      9261.7 },
+    { "Salt Staircase", "Raw Peak", "Three decks", "150 min, Cruise: records of six minutes, two or three always running",
+      "# Totality set\n"
+      "seed=882456431\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=5.91\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.90\n"
+      "param set.fx_breaks=0.19\n"
+      "param set.dj_hand=0.23\n",
+      9121.8 },
+    { "Polished Silo", "Raw Peak", "Quick changes", "30 min, Flat: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1063658785\n"
+      "minutes=0\n"
+      "set=30\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=30\n"
+      "param set.track_minutes=2.32\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.13\n"
+      "param set.fx_breaks=0.63\n"
+      "param set.dj_hand=0.78\n",
+      1964.0 },
+    { "Narrow Rotor", "Raw Peak", "Quick changes", "45 min, Cruise: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=267487021\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.14\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.11\n"
+      "param set.fx_breaks=0.69\n"
+      "param set.dj_hand=0.77\n",
+      2908.6 },
+    { "Radial Membrane", "Raw Peak", "Quick changes", "75 min, Marathon: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=924047339\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.10\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.15\n"
+      "param set.fx_breaks=0.56\n"
+      "param set.dj_hand=0.97\n",
+      4683.0 },
+    { "Frozen Vespers", "Raw Peak", "Quick changes", "75 min, Closing: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1188485340\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.07\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.10\n"
+      "param set.fx_breaks=0.98\n"
+      "param set.dj_hand=1.00\n",
+      4593.5 },
+    { "Woven Repetition", "Raw Peak", "Quick changes", "1 hour, Cruise: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1096181211\n"
+      "minutes=0\n"
+      "set=60\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=60\n"
+      "param set.track_minutes=2.25\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.31\n"
+      "param set.fx_breaks=0.54\n"
+      "param set.dj_hand=0.85\n",
+      3692.4 },
+    { "Weightless Courtyard", "Raw Peak", "Quick changes", "1 hour, Sunday: a new record every three minutes, the hand on the mixer",
+      "# Totality set\n"
+      "seed=1223074307\n"
+      "minutes=0\n"
+      "set=60\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=60\n"
+      "param set.track_minutes=2.01\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.19\n"
+      "param set.fx_breaks=0.64\n"
+      "param set.dj_hand=0.89\n",
+      3700.7 },
+    { "Eastern Curfew", "Raw Peak", "Tools", "75 min, Flat: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=2096248594\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.73\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.02\n"
+      "param set.fx_breaks=0.34\n"
+      "param set.dj_hand=0.23\n"
+      "param compose.archetype=Roller\n",
+      4767.0 },
+    { "Frozen Matins", "Raw Peak", "Tools", "150 min, Peak: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1650862831\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.19\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.10\n"
+      "param set.fx_breaks=0.39\n"
+      "param set.dj_hand=0.73\n"
+      "param compose.archetype=Roller\n",
+      9237.1 },
+    { "Outer Vespers", "Raw Peak", "Tools", "2 hours, Flat: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1561548642\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=2.52\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.53\n"
+      "param set.fx_breaks=0.49\n"
+      "param set.dj_hand=0.33\n"
+      "param compose.archetype=Tool\n",
+      7345.6 },
+    { "Vertical Antiphon", "Raw Peak", "Tools", "75 min, Cruise: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=2051315014\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.70\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.36\n"
+      "param set.fx_breaks=0.71\n"
+      "param set.dj_hand=0.75\n"
+      "param compose.archetype=Tool\n",
+      4590.6 },
+    { "Second Return", "Raw Peak", "Tools", "45 min, Marathon: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1980656144\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.39\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.51\n"
+      "param set.fx_breaks=0.10\n"
+      "param set.dj_hand=0.59\n"
+      "param compose.archetype=Tool\n",
+      2986.5 },
+    { "Lower Interval", "Raw Peak", "Tools", "210 min, Marathon: nothing but tools and rollers",
+      "# Totality set\n"
+      "seed=1460091655\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=2.96\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.42\n"
+      "param set.fx_breaks=0.71\n"
+      "param set.dj_hand=0.27\n"
+      "param compose.archetype=Tool\n",
+      12808.8 },
+    { "Porous Matins", "Raw Peak", "Chords", "45 min, Warm-up: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1041504759\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.60\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.35\n"
+      "param set.fx_breaks=0.33\n"
+      "param set.dj_hand=0.35\n"
+      "param compose.archetype=Dub Chord\n",
+      2785.5 },
+    { "Rigid Alloy", "Raw Peak", "Chords", "210 min, Peak: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=2056883583\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=3.02\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.82\n"
+      "param set.fx_breaks=0.67\n"
+      "param set.dj_hand=0.51\n"
+      "param compose.archetype=Dub Chord\n",
+      12745.0 },
+    { "Elastic Rotor", "Raw Peak", "Chords", "75 min, Sunday: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1247695610\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.88\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.42\n"
+      "param set.fx_breaks=0.66\n"
+      "param set.dj_hand=0.08\n"
+      "param compose.archetype=Stab\n",
+      4684.3 },
+    { "Plain Repetition", "Raw Peak", "Chords", "90 min, Closing: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1802722662\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=2.85\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.78\n"
+      "param set.fx_breaks=0.11\n"
+      "param set.dj_hand=0.80\n"
+      "param compose.archetype=Stab\n",
+      5634.7 },
+    { "Hydraulic Entropy", "Raw Peak", "Chords", "90 min, Peak: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=1763432429\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.89\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.21\n"
+      "param set.fx_breaks=0.06\n"
+      "param set.dj_hand=0.70\n"
+      "param compose.archetype=Stab\n",
+      5567.5 },
+    { "Hammered Platform", "Raw Peak", "Chords", "90 min, Marathon: stabs and dub chords all night",
+      "# Totality set\n"
+      "seed=434446590\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.55\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.99\n"
+      "param set.fx_breaks=0.15\n"
+      "param set.dj_hand=0.42\n"
+      "param compose.archetype=Stab\n",
+      5655.2 },
+    { "Diesel Hangar", "Raw Peak", "303", "45 min, Marathon: the acid line all night",
+      "# Totality set\n"
+      "seed=1907395192\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.14\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=1.00\n"
+      "param set.fx_breaks=0.53\n"
+      "param set.dj_hand=0.92\n"
+      "param compose.archetype=Acid\n",
+      3080.9 },
+    { "Heavy Passage", "Raw Peak", "303", "90 min, Warm-up: the acid line all night",
+      "# Totality set\n"
+      "seed=2095183476\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.31\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.90\n"
+      "param set.fx_breaks=0.05\n"
+      "param set.dj_hand=0.34\n"
+      "param compose.archetype=Acid\n",
+      5488.5 },
+    { "Magnetic Lattice", "Raw Peak", "303", "210 min, Peak: the acid line all night",
+      "# Totality set\n"
+      "seed=2016357282\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=4.37\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.29\n"
+      "param set.fx_breaks=0.41\n"
+      "param set.dj_hand=0.09\n"
+      "param compose.archetype=Acid\n",
+      12854.7 },
+    { "Hammered Interval", "Raw Peak", "303", "150 min, Flat: the acid line all night",
+      "# Totality set\n"
+      "seed=1053323599\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=4.59\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.82\n"
+      "param set.fx_breaks=0.63\n"
+      "param set.dj_hand=0.04\n"
+      "param compose.archetype=Acid\n",
+      9251.6 },
+    { "Buried Alloy", "Raw Peak", "303", "75 min, Warm-up: the acid line all night",
+      "# Totality set\n"
+      "seed=1723759777\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.82\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.08\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.39\n"
+      "param compose.archetype=Acid\n",
+      4564.4 },
+    { "Polished Courtyard", "Raw Peak", "303", "90 min, Marathon: the acid line all night",
+      "# Totality set\n"
+      "seed=2093265337\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.58\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.07\n"
+      "param set.fx_breaks=0.66\n"
+      "param set.dj_hand=0.24\n"
+      "param compose.archetype=Acid\n",
+      5537.8 },
+    { "Ether Variation", "Raw Peak", "Tribal", "150 min, Peak: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1109117063\n"
+      "minutes=0\n"
+      "set=150\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=150\n"
+      "param set.track_minutes=3.63\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.80\n"
+      "param set.fx_breaks=0.66\n"
+      "param set.dj_hand=0.91\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.41\n"
+      "param custom.reroll=0.30\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.59\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=55.65\n"
+      "param custom.swing_high=60.03\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=10.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      9221.3 },
+    { "Outer Exit", "Raw Peak", "Tribal", "210 min, Marathon: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=336615510\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=2.93\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.33\n"
+      "param set.fx_breaks=0.60\n"
+      "param set.dj_hand=0.28\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.33\n"
+      "param custom.reroll=0.30\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.46\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=57.33\n"
+      "param custom.swing_high=59.59\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=10.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      12728.2 },
+    { "Northern Depot", "Raw Peak", "Tribal", "2 hours, Cruise: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1013775707\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.98\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.80\n"
+      "param set.fx_breaks=0.68\n"
+      "param set.dj_hand=0.71\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.47\n"
+      "param custom.reroll=0.30\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.39\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=57.07\n"
+      "param custom.swing_high=60.18\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=10.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      7413.7 },
+    { "Hammered Repetition", "Raw Peak", "Tribal", "2 hours, Flat: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=929675449\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.56\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.38\n"
+      "param set.fx_breaks=0.16\n"
+      "param set.dj_hand=0.34\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.25\n"
+      "param custom.reroll=0.30\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.35\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=55.02\n"
+      "param custom.swing_high=59.61\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=10.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      7316.3 },
+    { "Polished Vespers", "Raw Peak", "Tribal", "2 hours, Sunday: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1619741995\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.65\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.39\n"
+      "param set.fx_breaks=0.75\n"
+      "param set.dj_hand=0.79\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.39\n"
+      "param custom.reroll=0.30\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.42\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=55.30\n"
+      "param custom.swing_high=58.99\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=10.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      7284.5 },
+    { "Crude Passage", "Raw Peak", "Tribal", "45 min, Warm-up: toms, rims and a deep swing",
+      "# Totality set\n"
+      "seed=1277349175\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.45\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.94\n"
+      "param set.fx_breaks=0.63\n"
+      "param set.dj_hand=0.63\n"
+      "param compose.archetype=Tribal\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.37\n"
+      "param custom.reroll=0.30\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.41\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=55.36\n"
+      "param custom.swing_high=60.16\n"
+      "param custom.event_rate=0.30\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=10.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      2901.2 },
+    { "Crude Litany", "Raw Peak", "Bare", "45 min, Warm-up: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=374012176\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.37\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.47\n"
+      "param set.fx_breaks=0.42\n"
+      "param set.dj_hand=0.69\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.02\n"
+      "param custom.reroll=0.01\n"
+      "param custom.polymeter=0.60\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.10\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.98\n"
+      "param custom.peak_lufs=-9.50\n",
+      2959.3 },
+    { "August Staircase", "Raw Peak", "Bare", "90 min, Warm-up: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1101474217\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.41\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.90\n"
+      "param set.fx_breaks=0.76\n"
+      "param set.dj_hand=0.64\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.01\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.50\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.18\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.97\n"
+      "param custom.peak_lufs=-9.50\n",
+      5514.5 },
+    { "Heavy Canon", "Raw Peak", "Bare", "45 min, Flat: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=632856685\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.14\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.59\n"
+      "param set.fx_breaks=0.41\n"
+      "param set.dj_hand=0.29\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.09\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.46\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.15\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      2815.2 },
+    { "Radial Silo", "Raw Peak", "Bare", "75 min, Closing: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1712342270\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.12\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.61\n"
+      "param set.fx_breaks=0.72\n"
+      "param set.dj_hand=0.77\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.02\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.31\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.15\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      4612.0 },
+    { "Forged Antiphon", "Raw Peak", "Bare", "45 min, Warm-up: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=2076237921\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.56\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.55\n"
+      "param set.fx_breaks=0.25\n"
+      "param set.dj_hand=0.09\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.02\n"
+      "param custom.reroll=0.05\n"
+      "param custom.polymeter=0.78\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.19\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.96\n"
+      "param custom.peak_lufs=-9.50\n",
+      2959.0 },
+    { "Polished Platform", "Raw Peak", "Bare", "90 min, Cruise: a few voices, and they stay",
+      "# Totality set\n"
+      "seed=1986186914\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.45\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.35\n"
+      "param set.fx_breaks=0.36\n"
+      "param set.dj_hand=0.52\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=1.00\n"
+      "param custom.peak=0.00\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.03\n"
+      "param custom.reroll=0.04\n"
+      "param custom.polymeter=0.56\n"
+      "param custom.fill=0.00\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.18\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=8.00\n"
+      "param custom.similarity=0.95\n"
+      "param custom.peak_lufs=-9.50\n",
+      5614.7 },
+    { "Oblique Canon", "Raw Peak", "Restless", "2 hours, Flat: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1890503860\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.60\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.78\n"
+      "param set.fx_breaks=0.43\n"
+      "param set.dj_hand=0.99\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.75\n"
+      "param custom.reroll=0.71\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.49\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.90\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.81\n"
+      "param custom.peak_lufs=-9.50\n",
+      7372.5 },
+    { "Oblique Oscillation", "Raw Peak", "Restless", "210 min, Sunday: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=799174904\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=2.97\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.62\n"
+      "param set.fx_breaks=0.63\n"
+      "param set.dj_hand=0.88\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.80\n"
+      "param custom.reroll=0.72\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.46\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.70\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.79\n"
+      "param custom.peak_lufs=-9.50\n",
+      12772.6 },
+    { "Sunken Crossing", "Raw Peak", "Restless", "90 min, Cruise: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1180093960\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=3.71\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.61\n"
+      "param set.fx_breaks=0.61\n"
+      "param set.dj_hand=0.02\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.71\n"
+      "param custom.reroll=0.68\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.54\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.84\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.77\n"
+      "param custom.peak_lufs=-9.50\n",
+      5671.2 },
+    { "Magnetic Rotor", "Raw Peak", "Restless", "2 hours, Sunday: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=2073589438\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.14\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.01\n"
+      "param set.fx_breaks=0.13\n"
+      "param set.dj_hand=0.60\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.79\n"
+      "param custom.reroll=0.56\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.59\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.79\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.80\n"
+      "param custom.peak_lufs=-9.50\n",
+      7282.8 },
+    { "Forged Interval", "Raw Peak", "Restless", "75 min, Warm-up: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=613916145\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.64\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.14\n"
+      "param set.fx_breaks=0.39\n"
+      "param set.dj_hand=0.75\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.86\n"
+      "param custom.reroll=0.47\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.59\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.98\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=11.00\n"
+      "param custom.similarity=0.76\n"
+      "param custom.peak_lufs=-9.50\n",
+      4699.0 },
+    { "Seventh Hangar", "Raw Peak", "Restless", "90 min, Closing: every layer there is, and none stays",
+      "# Totality set\n"
+      "seed=1141658913\n"
+      "minutes=0\n"
+      "set=90\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=90\n"
+      "param set.track_minutes=4.09\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.24\n"
+      "param set.fx_breaks=0.28\n"
+      "param set.dj_hand=0.85\n"
+      "param custom.use=1\n"
+      "param custom.bpm_low=136.00\n"
+      "param custom.bpm_high=140.00\n"
+      "param custom.arc=0.80\n"
+      "param custom.peak=0.20\n"
+      "param custom.endless=0.00\n"
+      "param custom.sub_chance=0.20\n"
+      "param custom.blocks_low=6.00\n"
+      "param custom.blocks_high=8.00\n"
+      "param custom.mutation=0.70\n"
+      "param custom.reroll=0.58\n"
+      "param custom.polymeter=1.00\n"
+      "param custom.fill=0.49\n"
+      "param custom.edge=0.10\n"
+      "param custom.max_reduction=8.00\n"
+      "param custom.swing_low=52.00\n"
+      "param custom.swing_high=56.00\n"
+      "param custom.event_rate=0.95\n"
+      "param custom.throw_share=0.30\n"
+      "param custom.density_cap=12.00\n"
+      "param custom.similarity=0.80\n"
+      "param custom.peak_lufs=-9.50\n",
+      5521.0 },
+    { "August Passage", "Raw Peak", "Between two styles", "75 min, Warm-up: half way between Raw Peak and Hypnotic",
+      "# Totality set\n"
+      "seed=1998690093\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Warm-up\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=2.74\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.51\n"
+      "param set.fx_breaks=0.72\n"
+      "param set.dj_hand=0.74\n"
+      "param compose.morph_to=Hypnotic\n"
+      "param compose.morph=0.42\n",
+      4773.5 },
+    { "Blind Silo", "Raw Peak", "Between two styles", "75 min, Cruise: half way between Raw Peak and Dub",
+      "# Totality set\n"
+      "seed=818231038\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.07\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.85\n"
+      "param set.fx_breaks=0.24\n"
+      "param set.dj_hand=0.71\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.53\n",
+      4722.3 },
+    { "Plain Erosion", "Raw Peak", "Between two styles", "75 min, Flat: half way between Raw Peak and Dub",
+      "# Totality set\n"
+      "seed=1176820998\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Flat\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.72\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.15\n"
+      "param set.fx_breaks=0.09\n"
+      "param set.dj_hand=0.79\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.56\n",
+      4621.5 },
+    { "Elastic Ordinance", "Raw Peak", "Between two styles", "210 min, Marathon: half way between Raw Peak and Dub",
+      "# Totality set\n"
+      "seed=616030172\n"
+      "minutes=0\n"
+      "set=210\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=210\n"
+      "param set.track_minutes=4.40\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.62\n"
+      "param set.fx_breaks=0.22\n"
+      "param set.dj_hand=0.82\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.59\n",
+      12813.6 },
+    { "Wide Daybreak", "Raw Peak", "Between two styles", "75 min, Sunday: half way between Raw Peak and Ostgut",
+      "# Totality set\n"
+      "seed=1075556673\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=4.24\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.11\n"
+      "param set.fx_breaks=0.71\n"
+      "param set.dj_hand=0.86\n"
+      "param compose.morph_to=Ostgut\n"
+      "param compose.morph=0.49\n",
+      4670.6 },
+    { "Upper Rotor", "Raw Peak", "Between two styles", "45 min, Sunday: half way between Raw Peak and Dub",
+      "# Totality set\n"
+      "seed=1971159755\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.32\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.90\n"
+      "param set.fx_breaks=0.14\n"
+      "param set.dj_hand=0.35\n"
+      "param compose.morph_to=Dub\n"
+      "param compose.morph=0.47\n",
+      2895.9 },
+    { "Lucid Oscillation", "Raw Peak", "All four styles", "45 min, Peak: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=628785392\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=4.23\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.54\n"
+      "param set.fx_breaks=0.18\n"
+      "param set.dj_hand=0.85\n",
+      2807.1 },
+    { "Hydraulic Return", "Raw Peak", "All four styles", "2 hours, Marathon: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1521134262\n"
+      "minutes=0\n"
+      "set=120\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=All\n"
+      "param set.minutes=120\n"
+      "param set.track_minutes=3.88\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.97\n"
+      "param set.fx_breaks=0.05\n"
+      "param set.dj_hand=0.25\n",
+      7337.3 },
+    { "Second Resonance", "Raw Peak", "All four styles", "45 min, Sunday: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1128596861\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=2.51\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.66\n"
+      "param set.fx_breaks=0.55\n"
+      "param set.dj_hand=0.54\n",
+      2781.2 },
+    { "Wide Alloy", "Raw Peak", "All four styles", "75 min, Peak: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1143850553\n"
+      "minutes=0\n"
+      "set=75\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Peak\n"
+      "param set.journey=All\n"
+      "param set.minutes=75\n"
+      "param set.track_minutes=3.43\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.78\n"
+      "param set.fx_breaks=0.16\n"
+      "param set.dj_hand=0.87\n",
+      4639.0 },
+    { "Blind Variation", "Raw Peak", "All four styles", "45 min, Cruise: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=562692688\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=3.02\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.38\n"
+      "param set.fx_breaks=0.75\n"
+      "param set.dj_hand=0.14\n",
+      2912.7 },
+    { "Elastic Sediment", "Raw Peak", "All four styles", "45 min, Marathon: from Dub to Raw Peak along the energy",
+      "# Totality set\n"
+      "seed=1418364243\n"
+      "minutes=0\n"
+      "set=45\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Marathon\n"
+      "param set.journey=All\n"
+      "param set.minutes=45\n"
+      "param set.track_minutes=5.06\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.26\n"
+      "param set.fx_breaks=0.27\n"
+      "param set.dj_hand=0.75\n",
+      2838.9 },
+    { "Tidal Piston", "Raw Peak", "Long night", "5 hours, Closing: the whole night",
+      "# Totality set\n"
+      "seed=967106575\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=3.35\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.23\n"
+      "param set.fx_breaks=0.70\n"
+      "param set.dj_hand=0.56\n",
+      18083.3 },
+    { "Second Torque", "Raw Peak", "Long night", "5 hours, Closing: the whole night",
+      "# Totality set\n"
+      "seed=1300086967\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Closing\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=5.03\n"
+      "param set.blend=32 bars\n"
+      "param set.loops=0.73\n"
+      "param set.fx_breaks=0.57\n"
+      "param set.dj_hand=0.53\n",
+      18078.2 },
+    { "Hydraulic Method", "Raw Peak", "Long night", "11 hours, Cruise: the whole night",
+      "# Totality set\n"
+      "seed=1098828731\n"
+      "minutes=0\n"
+      "set=660\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Cruise\n"
+      "param set.journey=Wander\n"
+      "param set.minutes=660\n"
+      "param set.track_minutes=5.17\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.27\n"
+      "param set.fx_breaks=0.29\n"
+      "param set.dj_hand=0.91\n",
+      39877.1 },
+    { "Vertical Variation", "Raw Peak", "Long night", "5 hours, Sunday: the whole night",
+      "# Totality set\n"
+      "seed=475102445\n"
+      "minutes=0\n"
+      "set=300\n"
+      "param compose.style=Raw Peak\n"
+      "param set.dramaturgy=Sunday\n"
+      "param set.journey=Stay\n"
+      "param set.minutes=300\n"
+      "param set.track_minutes=2.94\n"
+      "param set.blend=16 bars\n"
+      "param set.loops=0.61\n"
+      "param set.fx_breaks=0.07\n"
+      "param set.dj_hand=0.15\n",
+      18179.7 },

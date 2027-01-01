@@ -45,8 +45,8 @@ behind them, the room taken back where the mids would stand over the records' --
 loudness; the status says "levelling" until the corrections have glided in.
 
 A DJ mix of that many minutes is a set: a dramaturgy of tempo and energy,
-tracks in neighbouring keys, blends of 16 or 32 bars with the bass swapped on the 32-bar line where the incoming
-track's figure lands -- its first body block runs under the outgoing track's full groove --, loops of the last track
+tracks in neighbouring keys, five ways from one track to the next -- from a long blend with the bass swapped on a 32-bar
+line to a cut --, loops of the last track
 under the next on the third deck, breaks from the mixer's effects.
 
 In a DAW, Totality is an instrument plugin that follows the host's transport: it plays when the host plays, jumps when
@@ -125,7 +125,11 @@ its groove over its first blocks -- a main entry on each block's first bar and f
 kick-out and returns into its densest block. The Endless is full from the first bar and changes only by exchanging layers, as the
 hypnotic records do. Every block has exactly one operation (add, remove, swap) on its first bar -- a hat or a perc may
 come in on the block's 8- or 16-bar line instead --, every change falls on a 4-bar line and a return on a 16-bar line;
-nothing tonal plays in the first and last 32 bars, so two tracks can be mixed without a clash.
+the first and last 32 bars leave room for the track before or after.
+
+A track's figure and its bass need not wait for the body. The figure may open the track alone with its filter closed, come
+in with the first bars, or after the bass; or the bass comes first. A track may end as the DJ tool does, on 32 bars of
+drums, layer by layer, with a tail behind the last kick, or at once with everything playing.
 
 Every track is of a kind as well as of a style, its archetype: a Tool (the groove and its automation), a Roller (toms,
 shaker and rim in polymeters, the percussion up front), a Stab, an Acid or a Bleep track (the chord's stabs, a 303
@@ -146,9 +150,13 @@ the profile; without it the knobs decide. Minutes is the track's length, rounded
 
 A set is mixed the way the Berghain residents describe their nights: as one long recomposition, not a row of
 crossfades. Each track is heard for about three minutes of its own (Track Time) and a third of it lies under its
-neighbours -- about twenty tracks an hour. The incoming track comes in with its first body block, its highs first and its mids
-over the last 16 bars, its low band killed; on a 32-bar line the bass goes over in one move; the outgoing track keeps
-its hats a while, loses its mids and highs and fades. The third deck borrows: the hats and percussion of the track
+neighbours -- about twenty tracks an hour. In the long blend the incoming track comes in with its
+first body block, its highs first and its mids over the last 16 bars, its low band killed; on a 32-bar line the bass goes
+over in one move; the outgoing track keeps its hats a while, loses its mids and highs and fades. There are four more
+ways: the incoming track's figure comes first and its bass at the swap; its bass comes first and its figure after it; it
+enters over the outgoing track's tail; or it is there at once, with a cut. Each style mixes with its own weights -- Raw
+Peak cuts most, Dub never --, and where two keys lie far apart only the tail and the cut are left. The marks on the
+Arrange page name the way. The third deck borrows: the hats and percussion of the track
 that just left carry on under the new one, the next track's figure is teased in, high-passed, before its blend (where
 the keys agree), or a percussion loop of the track before last is layered under the one playing. Between the blends
 the DJ's hand works the channel on the 16-bar lines -- a low kill before the line so the kick slams back, the highs
@@ -161,6 +169,11 @@ of tempo and energy over its length), whether the styles wander with the energy 
 often a break comes from the mixer's effects, the blend's length, a track's own time (Track Time) and how busy the
 DJ's hand is (DJ Hand). The mixer's effects are one send per deck into a tape echo and a long hall, which the set's
 breaks throw into and the Perform page's throw uses.
+
+The Sets button in the header opens the factory's DJ sets, 512 in all, and your own; the one taken is composed and plays.
+The first half goes by the style a set starts in and its dramaturgy. The second half goes by its character, ten in each
+style: Three decks (records of six minutes, two or three always running), Quick changes, Tools, Chords, 303, Tribal, Bare,
+Restless, Between two styles and All four styles, and the long nights.
 
 == Sounds and presets | | - ==
 

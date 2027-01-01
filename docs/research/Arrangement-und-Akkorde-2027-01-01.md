@@ -13,8 +13,8 @@ geprüft, **B** Aussage von Produzenten oder Fachpresse, **C** Ratgeber und Einz
 * höchstens eine Akkordform je Stück, in keinem ein zweiter Akkord;
 * Kicklöcher von 4 bis 24 Takten bei 104 bis 125 in 14 von 24 Stücken, auch in Dub.
 
-Das ist die Vorlage für ein DJ-Werkzeug aus der Literatur der ersten Runde. Für die Stücke eines Sets ist sie richtig, als
-einzige Form nicht.
+Das ist die Vorlage für ein DJ-Werkzeug aus der Literatur der ersten Runde. Als einzige Form ist sie nicht richtig, weder
+für einzelne Stücke noch im Set.
 
 ## 2. Was die Platten und die Literatur zeigen
 
@@ -46,7 +46,11 @@ einzige Form nicht.
   ganzes Stück gehalten reibt sie.
 * **Tempo** (`Style.cpp`, `Set.cpp`): Hypnotic 131 bis 138, Ostgut 128 bis 137, Dub 124 bis 129, Raw 136 bis 142; ein Set
   folgt zu 0,6 dem Tempo seines Stils.
-* **Sets** behalten die Vorlage: Bass mit dem Körper, Figur danach, 32 Takte Schlagzeug am Ende.
+* **Sets** (`Set.cpp`, `BlendE`): fünf Wege von einem Stück zum nächsten statt einem, je Stil anders gewichtet: lange
+  Überblendung mit Basstausch, Figur zuerst, Bass zuerst, über den Ausklang, Schnitt. Der Weg bestimmt Einsatz und Schluss der
+  beiden Stücke; weit entfernte Tonarten bekommen nur Ausklang oder Schnitt. Überblendungen von 8 bis 48 Takten: in 20.765
+  Übergängen aus 1.557 Mixen häufen sich die Längen bei Vielfachen von 32 Schlägen
+  ([Kim u. a. 2020](https://arxiv.org/abs/2008.10267)). Die Anteile der Wege sind eine Setzung, keine Messung.
 * **Schlagzeugmuster und -klänge** sind unverändert.
 
 Nachher, 40 Stücke je Stil: Längen 160 bis 320 Takte, Figur im Median ab Takt 17 (Hypnotic, Dub) und 33 (Ostgut, Raw),

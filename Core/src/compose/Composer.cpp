@@ -641,6 +641,9 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     if ( req.m_mixable && form == FormTypeE::ENDLESS ) form = FormTypeE::ARC;
     // 01.01.2027: a track on its own has a course of its own -- its length about the knob's, its entries, its ending.
     const bool  alone = !req.m_mixable && !req.m_quickStart;
+    // A set's track whose swap lies on its body's second block, the first running under the track before (Set.h: BlendE).
+    const bool  lateSwap = !alone && !req.m_quickStart &&
+                          ( req.m_entry < 0 || req.m_entry == static_cast<int>( EntryE::LATE ) );
     Rng         cr = streamOf( tseed, cur, unit, "course" );
     const float uLength = cr.uniform(), uEntry = cr.uniform(), uFigureAt = cr.uniform(), uBassAt = cr.uniform(),
                 uEnding = cr.uniform(), uLeadStays = cr.uniform(), uTail = cr.uniform(), uChordsFrom = cr.uniform();
@@ -678,7 +681,11 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         blocks = std::clamp( blocks + static_cast<int>( std::lround( more * blocks / 7.0 ) ), 4, 15 );
     }
     const int bars = blocks * 32;
-    int       introBlocks = form == FormTypeE::ENDLESS ? 0 : ( uIntro < prof.m_intro64Chance * ( alone ? 0.5f : 1.0f ) && blocks >= 8 ? 2 : 1 );
+    // (01.01.2027: of 32 bars in a set, always: with 64 under each neighbour a track could still be running on its deck when
+    // the one after the next began there.)
+    int       introBlocks = form == FormTypeE::ENDLESS                                           ? 0
+                            : alone && uIntro < prof.m_intro64Chance * 0.5f && blocks >= 8 ? 2
+                                                                                            : 1;
     int       outroBlocks = introBlocks;
     while ( introBlocks > 1 && blocks - introBlocks - outroBlocks < 3 )
     {
@@ -735,7 +742,7 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
         // (Set.h): 0.85 under the other, everything from the swap on -- the swap is its drop. The template's climb (0.6,
         // 0.85, 1.0) is a track's alone. The set's first track the same from its body's first block: nothing lies under it.
         if ( ( req.m_mixable || req.m_quickStart ) && b >= bodyFirst && b < bodyEnd )
-            d = ( b == bodyFirst && !req.m_quickStart ) ? 0.85f : 1.0f;
+            d = ( b == bodyFirst && !req.m_quickStart && lateSwap ) ? 0.85f : 1.0f;
         density[static_cast<size_t>( b )] = d;
     }
 
@@ -890,10 +897,14 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                                                   0.15f, 0.35f, 0.45f, 0.05f, 0.25f, 0.20f, 0.35f, 0.20f };
             entry = static_cast<EntryE>( drawn( Entries, 4, uEntry ) );
             ending = static_cast<EndingE>( drawn( Endings, 4, uEnding ) );
-            if ( req.m_opening < 0 && entry == EntryE::FIGURE_FIRST && opening == OpeningE::ATMOSPHERE &&
-                 figure != LayerIdE::BASS )
-                opening = OpeningE::FIGURE;
         }
+        if ( req.m_entry >= 0 && req.m_entry < static_cast<int>( EntryE::COUNT ) ) entry = static_cast<EntryE>( req.m_entry );
+        if ( req.m_ending >= 0 && req.m_ending < static_cast<int>( EndingE::COUNT ) )
+            ending = static_cast<EndingE>( req.m_ending );
+        // (In a set the figure that leads is the first thing heard of its track, whatever the style's opening.)
+        if ( req.m_opening < 0 && entry == EntryE::FIGURE_FIRST && ( !alone || opening == OpeningE::ATMOSPHERE ) &&
+             figure != LayerIdE::BASS )
+            opening = OpeningE::FIGURE;
         if ( opening != OpeningE::DRUMS ) kickIn = ( uKickIn < 0.6f ? 8 : 16 ) / ( req.m_quickStart ? 2 : 1 );
         // Phase 20: the ending, from the reference records' last 64 bars (Tools, outro measurement): 22 of 30 end without
         // the kick -- it leaves 4 to 36 bars before the end, a third of them earlier still; Hypnotic never has it in its
@@ -1297,8 +1308,8 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
             figureBar = bodyFirst * 32;   // (Phase 19: the set's first track at once)
         else
             figureBar = std::min( bodyFirst + 1, bodyEnd - 1 ) * 32;
-        // 01.01.2027: a track on its own brings them earlier, by its EntryE.
-        if ( alone && form != FormTypeE::ENDLESS && entry != EntryE::LATE )
+        // 01.01.2027: a track on its own brings them earlier, by its EntryE; a set's track where its blend asks for it.
+        if ( form != FormTypeE::ENDLESS && entry != EntryE::LATE )
         {
             const bool riff = figure == LayerIdE::BASS;
             if ( entry == EntryE::FIGURE_FIRST )
@@ -1318,12 +1329,22 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
                 figureBar = riff ? bassIn : uFigureAt < 0.5f ? bodyFirst * 32 : bodyFirst * 32 + 16;
             }
             if ( riff ) bassIn = figureBar;
+            if ( !alone )
+            {
+                // In a set the low end waits for the body, where the mixer swaps it: two bass lines at once rub, the low
+                // band killed or not. The voice that comes after the bass is there within 16 bars.
+                bassIn = bodyFirst * 32;
+                if ( riff )
+                    figureBar = bassIn;
+                else if ( entry == EntryE::BASS_FIRST )
+                    figureBar = bassIn + ( uFigureAt < 0.5f ? 8 : 16 );
+            }
         }
     }
     const int figureBlock = figureBar >= 0 ? figureBar / 32 : -1;
     // What enters off the first bar of a body block comes by itself, not as the block's operation.
     std::vector<std::pair<int, LayerIdE>> ahead;
-    if ( alone && form != FormTypeE::ENDLESS )
+    if ( form != FormTypeE::ENDLESS )
     {
         const auto plain = [&]( int bar ) { return bar % 32 == 0 && bar / 32 >= bodyFirst; };
         if ( figureBar >= 0 && !plain( figureBar ) ) ahead.emplace_back( figureBar, figure );
@@ -1510,19 +1531,19 @@ Score composeTrack( const ParamStore &p, uint64_t seed, const TrackRequest &req,
     if ( drawMotion( plan, ask, chordSeed ) )
     {
         // A chord figure may have it from its entry (0.45: two chords are what the track is); else the track shows its one
-        // chord first, and the motion starts where a wave lands. In a set it waits until the track has the floor and is
-        // home again before the next one comes in under it.
-        const int body = std::max( figureBar, bodyFirst * 32 );
+        // chord first, and the motion starts where a wave lands. In a set it waits until the track before is gone, 32 bars
+        // after the swap, and is home again before the next one comes in under it.
+        const int body = alone ? std::max( figureBar, bodyFirst * 32 ) : ( bodyFirst + ( lateSwap ? 1 : 0 ) ) * 32;
         int       from = -1;
         if ( figure == LayerIdE::CHORD && alone && uChordsFrom < 0.45f )
             from = figureBar;
         else
             for ( const Wave &w : waves )
-                if ( from < 0 && w.m_land >= body + ( alone ? 32 : 64 ) ) from = w.m_land;
-        plan.m_moveTo = form == FormTypeE::ENDLESS || ending == EndingE::ABRUPT ? bars
-                        : !alone                                                ? bodyEnd * 32 - 32
-                        : ending == EndingE::DRUMS                              ? bodyEnd * 32
-                                                                                : bars - 16;
+                if ( from < 0 && w.m_land >= body + 32 ) from = w.m_land;
+        plan.m_moveTo = form == FormTypeE::ENDLESS || ending == EndingE::ABRUPT            ? bars
+                        : !alone && ( ending == EndingE::DRUMS || ending == EndingE::STRIP ) ? bodyEnd * 32 - 32
+                        : ending == EndingE::DRUMS                                           ? bodyEnd * 32
+                                                                                             : bars - 16;
         if ( from < 0 || plan.m_moveTo - from < 2 * plan.m_moveN * plan.m_moveBars )
             plan.m_moveN = 1;
         else

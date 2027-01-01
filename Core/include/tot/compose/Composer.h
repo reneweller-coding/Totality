@@ -120,8 +120,8 @@ extern const char *const OpeningNames[];   ///< "drums", "percussion first", "at
 /**
  * @brief When a track on its own brings its low end and its signature voice (01.01.2027). Until then every one had the bass at
  *        bar 33 and the figure at bar 65, a template for DJs' intros; the 222 records a producer measured bring both early
- *        and the tops between (docs/research/Arrangement-und-Akkorde-2027-01-01.md). A set's tracks keep the template: the
- *        mixer lays one under the other.
+ *        and the tops between (docs/research/Arrangement-und-Akkorde-2027-01-01.md). In a set the blend decides (Set.h:
+ *        BlendE, TrackRequest::m_entry).
  */
 enum class EntryE : int
 {
@@ -176,6 +176,8 @@ struct TrackRequest
     bool m_quickStart = false;
     int  m_archetype = -1;   ///< Phase 13: -1 drawn (compose.archetype, else by the style), else an Archetype
     int  m_opening = -1;     ///< Phase 20: -1 drawn by the style, else an Opening
+    int  m_entry = -1;       ///< 01.01.2027: an EntryE; -1: drawn for a track alone, LATE in a set
+    int  m_ending = -1;      ///< 01.01.2027: an EndingE; -1: drawn for a track alone, DRUMS in a set
     const Preferences *m_prefs =
         nullptr;   ///< Phase 17: the ratings' weights (the player's, when compose.use_ratings), or null
 };

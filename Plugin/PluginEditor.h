@@ -525,7 +525,7 @@ public:
      */
     void browsePresets( tot::ModuleE m, int instance, std::function<void( int )> chosen );
     /**
-     * @brief Opens the preset browser on the DJ sets: the factory's 256 (tot/FactorySets.h, by the style they start
+     * @brief Opens the preset browser on the DJ sets: the factory's 512 (tot/FactorySets.h, by the style they start
      *        in and their arc) and the player's own (.totset in Documents/Totality). The one taken is composed.
      */
     void browseSets();

@@ -1685,6 +1685,93 @@ void testCuration()
            "a .totset keeps seed, rerolls and changed knobs", error );
 }
 
+/**
+ * Whether the two tracks of a blend lie as its way wants them (Set.h: BlendE).
+ * @param[in] o  the outgoing track
+ * @param[in] k  the incoming one
+ * @return true if they do
+ */
+bool blendFits( const SetTrack &o, const SetTrack &k )
+{
+    const bool   end = k.m_way == BlendE::TAIL || k.m_way == BlendE::CUT;
+    const bool   early = k.m_way == BlendE::FIGURE_FIRST || k.m_way == BlendE::BASS_FIRST;
+    const double voice = k.m_start + k.m_info.m_figureBar * 4.0 - k.m_swapIn;
+    if ( k.m_info.m_figure < 0 || voice > ( k.m_way == BlendE::BASS_FIRST ? 64.0 : 0.0 ) + 1e-9 ) return false;
+    if ( std::fabs( k.m_swapIn - k.m_start - ( k.m_info.m_bassBar + ( early ? 0 : 32 ) ) * 4.0 ) > 1e-9 ) return false;
+    return std::fabs( o.m_start + ( end ? o.m_info.m_bars : o.m_info.m_outroBar ) * 4.0 - k.m_swapIn ) < 1e-9;
+}
+
+/**
+ * 01.01.2027: the ways from one track to the next over many sets -- all of them come, each pair lies as its way wants it, no
+ * track runs into the next on its deck, a far key is never laid over the old one, and a voice is heard at every swap.
+ */
+void testBlends()
+{
+    section( "the ways from one track to the next" );
+    auto p = std::make_unique<ParamStore>();
+    int  ways[static_cast<int>( BlendE::COUNT )] = {}, pairs = 0, bad = 0, overlap = 0, distant = 0, silent = 0;
+    std::string where;
+    for ( int k = 0; k < 24; ++k )
+    {
+        static const char *const Styles[4] = { "Hypnotic", "Ostgut", "Dub", "Raw Peak" };
+        p->parseText( fmt( "compose.style=%s; set.journey=0; set.loops=0; set.track_minutes=%d; set.blend=%s", Styles[k % 4],
+                           2 + k % 5, k % 3 == 0 ? "16 bars" : "32 bars" ) );
+        SetInfo        si;
+        const SetScore s = composeSet( *p, 700 + static_cast<uint64_t>( k ), 60.0, nullptr, &si );
+        for ( size_t i = 1; i < si.m_tracks.size(); ++i )
+        {
+            const SetTrack &o = si.m_tracks[i - 1], &t = si.m_tracks[i];
+            ++pairs;
+            ++ways[static_cast<int>( t.m_way )];
+            bad += blendFits( o, t ) ? 0 : 1;
+            overlap += i >= 2 && si.m_tracks[i - 2].m_end > t.m_start + 1e-9 ? 1 : 0;
+            const int dk = ( t.m_info.m_key - o.m_info.m_key + 12 ) % 12;
+            distant += dk != 0 && dk != 5 && dk != 7 && t.m_way != BlendE::TAIL && t.m_way != BlendE::CUT ? 1 : 0;
+            // A pitched voice in every eight bars from the blend's opening to 32 bars behind the swap, on a channel that is
+            // open (its fader above -20 dB); a bass counts on the deck that owns the low band.
+            for ( double at = t.m_swapIn - 64.0; at < t.m_swapIn + 128.0; at += 32.0 )
+            {
+                bool heard = false;
+                for ( const SetTrack *x : { &o, &t } )
+                {
+                    const int   id = p->id( ModuleE::DECK, x->m_deck, deck::FADER );
+                    const Score &d = s.m_decks[x->m_deck];
+                    for ( const NoteEvent &n : d.m_notes )
+                    {
+                        const bool pitched = n.m_part == PartE::PING || n.m_part == PartE::ACID || n.m_part == PartE::CHORD ||
+                                             n.m_part == PartE::DRONE ||
+                                             ( n.m_part == PartE::BASS &&
+                                               ( x->m_info.m_figure == static_cast<int>( LayerIdE::BASS ) ||
+                                                 ( x == &t ) == ( at >= t.m_swapIn ) ) );
+                        if ( heard || !pitched || n.m_beat >= at + 32.0 || n.m_beat + n.m_length <= at ) continue;
+                        const double when = std::max( n.m_beat, at );
+                        heard = p->fromNormalised( id, p->toNormalised( id, p->get( id ) ) + d.gestureOffset( id, when ) ) >
+                                -20.0f;
+                    }
+                }
+                if ( !heard )
+                {
+                    ++silent;
+                    if ( where.empty() )
+                        where = fmt( "set %d, track %zu (%s), %.0f bars from the swap", k, i + 1,
+                                     BlendWayNames[static_cast<int>( t.m_way )], ( at - t.m_swapIn ) / 4.0 );
+                }
+            }
+        }
+    }
+    bool all = true;
+    for ( int w : ways ) all = all && w * 20 >= pairs;
+    check( all, "every way comes, none under a twentieth of the pairs",
+           fmt( "%d pairs: long %d, voice first %d, bass first %d, tail %d, cut %d", pairs, ways[0], ways[1], ways[2],
+                ways[3], ways[4] ) );
+    check( bad == 0, "each pair lies as its way wants it", fmt( "%d", bad ) );
+    check( overlap == 0, "no track runs into the next on its deck", fmt( "%d", overlap ) );
+    check( distant == 0, "a far key is only cut to or reached over the tail", fmt( "%d", distant ) );
+    // (One in twenty-five: inside a body, too, the figure breathes out for eight bars now and then, where nothing else sings.)
+    check( silent * 25 <= pairs * 6, "a pitched voice in nearly every eight bars around the swaps",
+           fmt( "%d of %d without; first: %s", silent, pairs * 6, where.c_str() ) );
+}
+
 /** The set (PLAN 7.7): deterministic; tracks alternating on two decks without overlapping on one; every swap on a 32-bar
  *  line of both tracks; the tempo monotonic within 1 BPM a track; only one deck ever owns the low band. */
 void testSet()
@@ -1719,11 +1806,8 @@ void testSet()
                  std::fabs( std::fmod( k.m_swapIn - o.m_start, 128.0 ) ) > 1e-9 )
                 ++badLine;
             // Phase 19: the swap on the incoming track's figure, a body block after its bass; the outgoing track's
-            // outro begins there.
-            if ( k.m_info.m_figure < 0 || k.m_start + k.m_info.m_figureBar * 4.0 > k.m_swapIn + 1e-9 ||
-                 std::fabs( k.m_swapIn - k.m_start - ( k.m_info.m_bassBar + 32 ) * 4.0 ) > 1e-9 ||
-                 std::fabs( o.m_start + o.m_info.m_outroBar * 4.0 - k.m_swapIn ) > 1e-9 )
-                ++badDrop;
+            // outro begins there. (01.01.2027: or by the way it comes in.)
+            if ( !blendFits( o, k ) ) ++badDrop;
             if ( k.m_info.m_bpm < o.m_info.m_bpm - 1e-6 || k.m_info.m_bpm > o.m_info.m_bpm + 1.0f + 1e-6 )
                 ++badTempo;   // Peak: rising, at most 1 BPM
         }
@@ -1731,7 +1815,7 @@ void testSet()
     check( badDeck == 0, "the tracks alternate between the decks and never overlap on one", fmt( "%d", badDeck ) );
     check( badLine == 0, "every bass swap on a 32-bar line of both tracks", fmt( "%d", badLine ) );
     check( badDrop == 0,
-           "every swap where the incoming track's figure lands, a block after its bass, on the outgoing track's outro",
+           "every swap where the two tracks' entry and ending want it, the incoming voice there within 16 bars",
            fmt( "%d", badDrop ) );
     check( badTempo == 0, "the tempo rises by at most 1 BPM a track (Peak)", fmt( "%d", badTempo ) );
     // The low band: at the middle of every bar, at most one deck with a track sounding has it open.
@@ -1764,8 +1848,12 @@ void testSet()
         e->params().parseText( "set.loops=1; set.fx_breaks=1" );
         e->prepare( 48000.0, 512 );
         e->loadSet( s );
-        const SetTrack &in = a.m_tracks[1];
-        const SetTrack &out = a.m_tracks[0];
+        size_t k = 1;   // (01.01.2027: the first swap the low band is led into, no cut and no tail)
+        while ( k + 1 < a.m_tracks.size() &&
+                ( a.m_tracks[k].m_way == BlendE::TAIL || a.m_tracks[k].m_way == BlendE::CUT ) )
+            ++k;
+        const SetTrack &in = a.m_tracks[k];
+        const SetTrack &out = a.m_tracks[k - 1];
         const int64_t   swap =
             static_cast<int64_t>( std::ceil( s.m_decks[0].m_tempo.secondsAt( in.m_swapIn ) * 48000.0 ) );
         e->seek( in.m_swapIn - 8.0 );
@@ -2607,14 +2695,15 @@ void testMix()
         for ( size_t i = 0; i < a.m_tracks.size(); ++i )
         {
             const SetTrack &t = a.m_tracks[i];
-            const double    from = i == 0 ? t.m_start : t.m_swapIn - 128.0,
-                            to = i + 1 < a.m_tracks.size() ? t.m_swapOut + 96.0 : t.m_end;
+            const double    from = i == 0 ? t.m_start : t.m_swapIn - t.m_blendBars * 4.0,
+                            to = i + 1 < a.m_tracks.size() ? std::min( t.m_end, t.m_swapOut + 96.0 ) : t.m_end;
             heard += beat >= from && beat < to ? 1 : 0;
         }
         for ( const SetLoop &l : a.m_loops ) heard += beat >= l.m_start && beat < l.m_end ? 1 : 0;
         two += heard >= 2 ? 1 : 0;
     }
-    check( two * 2 >= bars, "two sources or more in half the set at least (Mix-Dok. 6)",
+    // (A third; until 01.01.2027 half, when every blend was the long one. A cut and a tail do not overlap.)
+    check( two * 3 >= bars, "two sources or more in a third of the set at least (Mix-Dok. 6)",
            fmt( "%d of %d bars", two, bars ) );
     // The third deck: one thing at a time, of more than one kind; a tease only where the keys agree.
     bool          apart = true, keys = true;
@@ -3258,13 +3347,14 @@ void testKeySplit()
            fmt( "%.3g after, %.3g held", named.second, named.first ) );
 }
 
-/** The factory's DJ sets (FactorySets.h, 17.10.2026): 256, every name unique, every one a set that reads, starts in a
- *  style and has an arc of the composer's; every eighth composed -- about as long as it says, and most of those whose
+/** The factory's DJ sets (FactorySets.h, 17.10.2026): 512, every name unique, every one a set that reads, starts in a
+ *  style and has an arc of the composer's or a character; every sixteenth composed -- about as long as it says, and most of those whose
  *  styles follow the energy (set.journey) move through two or more (a Raw Peak set at its peak stays where it is). */
 void testFactorySets()
 {
     section( "the factory's DJ sets" );
-    std::set<std::string> names;
+    std::set<std::string>      names;
+    std::map<std::string, int> characters;
     int                   unread = 0, unknown = 0;
     std::string           firstError;
     for ( int i = 0; i < numFactorySets(); ++i )
@@ -3286,17 +3376,21 @@ void testFactorySets()
         for ( int k = 0; k < 7; ++k )
             arc = arc || ( std::string( DramaturgyNames[k] ) == f.m_group &&
                            p->getInt( p->id( ModuleE::SET, 0, set::DRAMATURGY ) ) == k );
-        if ( !style || !arc ) ++unknown;
+        bool named = false;
+        for ( int k = 0; k < 7; ++k ) named = named || std::string( DramaturgyNames[k] ) == f.m_group;
+        if ( !style || ( named && !arc ) ) ++unknown;
+        if ( !named ) ++characters[f.m_group];
     }
-    check( numFactorySets() == 256 && static_cast<int>( names.size() ) == numFactorySets() && unread == 0 &&
-               unknown == 0,
-           "256 factory sets, every name its own, every one a set of a style and an arc",
-           fmt( "%d sets, %zu names, %d unread, %d with a style or arc not their own %s", numFactorySets(),
-                names.size(), unread, unknown, firstError.c_str() ) );
+    check( numFactorySets() == 512 && static_cast<int>( names.size() ) == numFactorySets() && unread == 0 &&
+               unknown == 0 && characters.size() == 11,
+           "512 factory sets, every name its own, every one a set of a style, half by their arc and half in ten characters "
+           "and the long nights",
+           fmt( "%d sets, %zu names, %d unread, %d with a style or arc not their own, %zu characters %s", numFactorySets(),
+                names.size(), unread, unknown, characters.size(), firstError.c_str() ) );
     int         composed = 0, offLength = 0, wandering = 0, moved = 0;
     std::string worst;
     double      worstRatio = 1.0;
-    for ( int i = 0; i < numFactorySets(); i += 8 )
+    for ( int i = 0; i < numFactorySets(); i += 16 )
     {
         const FactorySet &f = factorySet( i );
         auto              p = std::make_unique<ParamStore>();
@@ -3322,14 +3416,15 @@ void testFactorySets()
             worstRatio = ratio;
             worst = fmt( "%s: %.0f of %.0f min", f.m_name, minutes, sf.m_set );
         }
-        if ( p->getInt( p->id( ModuleE::SET, 0, set::JOURNEY ) ) == 1 )
+        // (A set from Raw Peak stays there at its peak; only the others have to move.)
+        if ( p->getInt( p->id( ModuleE::SET, 0, set::JOURNEY ) ) == 1 && std::string( f.m_section ) != "Raw Peak" )
         {
             ++wandering;
             moved += styles.size() >= 2 ? 1 : 0;
         }
     }
     check( composed == 32 && offLength == 0 && moved * 3 >= wandering * 2,
-           "every eighth factory set composed: as long as it says, the styles following the energy",
+           "every sixteenth factory set composed: as long as it says, the styles following the energy",
            fmt( "%d composed, %d off their length (the farthest %s), %d of %d following the energy moved", composed,
                 offLength, worst.c_str(), moved, wandering ) );
 }
@@ -4271,6 +4366,7 @@ const TestSection Sections[] = {
     { "testGroove", testGroove },
     { "testCuration", testCuration },
     { "testSet", testSet },
+    { "testBlends", testBlends },
     { "testMix", testMix },
     { "testRekordbox", testRekordbox },
     { "testRatings", testRatings },

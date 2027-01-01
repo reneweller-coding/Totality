@@ -26,12 +26,14 @@
 #include "tot/compose/Set.h"
 #include "tot/compose/Study.h"
 #include "tot/pattern/Rack.h"
+#include "../sets/Describe.h"
 #include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
+#include <fstream>
 #include <memory>
 #include <string>
 #include <vector>
@@ -52,6 +54,7 @@ void usage()
         "           [--loops dir] [--score-json f.json] [--decks dir] [--plan]\n"
         "           [--out track.wav] [--midi track.mid] [--stems dir] [--rate 48000] [--block 512]\n"
         "           [--bench] [--quality desktop|quest] [--list] [--dump-params f.json] [--version] [--stats] "
+        "[--describe sets.txt] "
         "[--patterns]\n" );
 }
 
@@ -203,6 +206,69 @@ std::string balanceText( const LevelReading &r )
 }
 
 /**
+ * @brief The sets of a list, one after the other (Tools/sets/make_sets.py writes them so).
+ * @param[in] path   the list
+ * @param[in] first  how a set's first line begins
+ * @return their texts
+ */
+std::vector<std::string> readSetList( const char *path, const std::string &first )
+{
+    std::vector<std::string> sets;
+    std::ifstream            f( path );
+    std::string              line;
+    while ( std::getline( f, line ) )
+    {
+        if ( line.rfind( first, 0 ) == 0 ) sets.emplace_back();
+        if ( !sets.empty() ) sets.back() += line + "\n";
+    }
+    return sets;
+}
+
+/**
+ * @brief --describe: a line of JSON for each set of a list (Describe.h), null for one that cannot be read; beside the notes
+ *        the shares of the archetypes, the forms and the ways from one track to the next.
+ * @param[in] path  the list
+ * @return the exit code
+ */
+int describeSets( const char *path )
+{
+    for ( const std::string &text : readSetList( path, "# Totality set" ) )
+    {
+        auto    p = std::make_unique<ParamStore>();
+        SetFile sf;
+        SetInfo si;
+        if ( !loadSetText( text, sf, *p ) || sf.m_set <= 0.0 )
+        {
+            std::printf( "null\n" );
+            continue;
+        }
+        const SetScore set = composeSet( *p, sf.m_seed, sf.m_set, &sf.m_curation, &si );
+        const Score    s = flattenSet( set );
+        SetDescriber   d( NumParts, static_cast<int>( s.m_lengthBeats / 4.0 ), si.m_tracks[0].m_info.m_key );
+        for ( const NoteEvent &n : s.m_notes )
+            d.note( n.m_beat, n.m_length, static_cast<int>( n.m_part ), n.m_pitch,
+                    n.m_part >= PartE::PING && n.m_part != PartE::TEXTURE );
+        std::vector<double> kinds( static_cast<size_t>( ArchetypeE::COUNT ) ),
+            forms( static_cast<size_t>( FormTypeE::COUNT ) ), ways( static_cast<size_t>( BlendE::COUNT ) );
+        double              sub = 0.0;
+        const double        share = 1.0 / static_cast<double>( si.m_tracks.size() );
+        for ( size_t i = 0; i < si.m_tracks.size(); ++i )
+        {
+            const SetTrack &t = si.m_tracks[i];
+            kinds[static_cast<size_t>( t.m_info.m_archetype )] += share;
+            forms[static_cast<size_t>( t.m_info.m_form )] += share;
+            if ( i > 0 ) ways[static_cast<size_t>( t.m_way )] += share;
+            sub += t.m_info.m_subOwns ? share : 0.0;
+        }
+        std::printf( "{%s,\"pieces\":%zu,\"kinds\":%s,\"forms\":%s,\"ways\":%s,\"sub\":%.4f,\"loops\":%zu,\"moves\":%zu}\n",
+                     d.json( s.m_tempo.secondsAt( s.m_lengthBeats ), [&]( double b ) { return s.m_tempo.bpmAt( b ); } ).c_str(),
+                     si.m_tracks.size(), SetDescriber::list( kinds ).c_str(), SetDescriber::list( forms ).c_str(),
+                     SetDescriber::list( ways ).c_str(), sub, si.m_loops.size(), si.m_moves.size() );
+    }
+    return 0;
+}
+
+/**
  * @brief Renders what the command line asks for; the exit code is 0 on success.
  * @param[in]     argc  the number of arguments
  * @param[in,out] argv  the arguments
@@ -293,6 +359,8 @@ int main( int argc, char **argv )
             stats = true;
         else if ( !std::strcmp( a, "--dump-params" ) )
             dump = next();
+        else if ( !std::strcmp( a, "--describe" ) )
+            return describeSets( next() );
         else if ( !std::strcmp( a, "--version" ) )
         {
             std::printf( "Totality %s\n", TOT_VERSION );
@@ -609,13 +677,15 @@ int main( int argc, char **argv )
             const SetTrack &t = si.m_tracks[i];
             std::printf( "  T%-2zu deck %c  %6.2f min  %5.1f BPM  %-10s %-9s %-7s %-2s %-16s %-4s  %d bars, swap in "
                          "%6.2f, energy %.2f; "
-                         "opening: %s, the kick from bar %d, leaving %d bars before the end\n",
+                         "opening: %s, the kick from bar %d, leaving %d bars before the end; in: %s, %d bars\n",
                          i + 1, 'A' + t.m_deck, tm.secondsAt( t.m_start ) / 60.0, t.m_info.m_bpm,
                          t.m_info.m_style.c_str(), ArchetypeNames[t.m_info.m_archetype],
                          FormNames[static_cast<int>( t.m_info.m_form )], KeyNames[t.m_info.m_key],
                          ScaleNames[t.m_info.m_scale], t.m_info.m_camelot.c_str(), t.m_info.m_bars,
                          tm.secondsAt( t.m_swapIn ) / 60.0, t.m_energy, OpeningNames[t.m_info.m_opening],
-                         t.m_info.m_kickBar + 1, t.m_info.m_kickLeaves );
+                         t.m_info.m_kickBar + 1, t.m_info.m_kickLeaves,
+                         i == 0 ? "the set's start" : BlendWayNames[static_cast<int>( t.m_way )],
+                         i == 0 ? 0 : t.m_blendBars );
         }
         for ( const SetLoop &l : si.m_loops )
             std::printf( "  %s of T%d (%d bars) on deck C from %.2f to %.2f min\n",

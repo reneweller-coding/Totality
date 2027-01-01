@@ -1661,8 +1661,8 @@ TotalityEditor::TotalityEditor( TotalityProcessor &p )
     m_compose.onClick = [this] { m_proc.compose(); };
     m_sets.onClick = [this] { browseSets(); };
     m_sets.setTooltip(
-        "The DJ sets: the factory's 256 -- by the style they start in and their arc, from a warm-up to a "
-        "night of twelve hours -- and yours. The one taken is composed and plays." );
+        "The DJ sets: the factory's 512 -- by the style they start in and their arc, from a warm-up to a "
+        "night of twelve hours, or their character, from Three decks to Quick changes -- and yours. The one taken is composed and plays." );
     m_body.addAndMakeVisible( m_sets );
     m_seed.onClick = [this] { m_proc.newSeed(); };
     m_play.onClick = [this] { m_proc.setPlaying( !m_proc.isPlaying() ); };
